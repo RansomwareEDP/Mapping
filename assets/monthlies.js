@@ -29,6 +29,12 @@
 
 const EDP_MONTHLIES = [
   {
+    ym: "2026-11", month: "NOV", name: "November 2026",
+    title: "November 2026 Activity Summary",
+    desc: "The US cut-off of the MEXC exchange from American finance, Ukrainian charges against the core of the crew behind Chaos ransomware, an alleged INC and Lynx affiliate extradited to the United States, a second Operation Endgame action against the StealC stealer, and record leak-site claims inflated by one brand",
+    html: "briefs/edp-monthly-2026-11.html"
+  },
+  {
     ym: "2026-10", month: "OCT", name: "October 2026",
     title: "October 2026 Activity Summary",
     desc: "The UK designation of the Kyrgyz payment rails beside Grinex and A7, the FBI and Dutch seizure of the Virtualine bulletproof host, a Qilin core member in German custody, the $6.3 billion Binance theft, and a 22 percent rise in leak-site claims on the N0n debut",
