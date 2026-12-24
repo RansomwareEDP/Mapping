@@ -2,15 +2,15 @@ window.ENFORCEMENT = {
  "meta": {
   "title": "Sanctions and Indictment Tracker",
   "pillar": "Disruption",
-  "version": "1.0",
-  "asOf": "2026-07-03",
+  "version": "1.1",
+  "asOf": "2026-12-24",
   "counts": {
-   "actions": 75,
-   "actions2526": 48,
-   "individuals": 119,
-   "atLarge": 71,
-   "outcomes": 25,
-   "entities": 41
+   "actions": 104,
+   "actions2526": 75,
+   "individuals": 147,
+   "atLarge": 96,
+   "outcomes": 26,
+   "entities": 52
   }
  },
  "actions": [
@@ -210,6 +210,19 @@ window.ENFORCEMENT = {
    "source": "https://www.nationalcrimeagency.gov.uk/news/nca-leads-international-investigation-targeting-worlds-most-harmful-ransomware-group"
   },
   {
+   "date": "2024-03-25",
+   "authority": "OFAC",
+   "type": "Sanctions designation",
+   "operation": "",
+   "targets": "Bitpapa IC FZC LLC (with Netex24/TOEP and 11 other entities)",
+   "targetType": "Exchange",
+   "pages": "exchanges/bitpapa.html",
+   "summary": "Designated under E.O. 14024 for operating in the Russian financial services sector; transacted millions with Hydra Market and Garantex.",
+   "outcome": "Designated (US); operating",
+   "confidence": "Confirmed",
+   "source": "https://home.treasury.gov/news/press-releases/jy2204"
+  },
+  {
    "date": "2024-05-01",
    "authority": "DOJ (N.D. Tex.)",
    "type": "Sentencing",
@@ -336,6 +349,19 @@ window.ENFORCEMENT = {
    "pages": "None (Phobos, no page)",
    "summary": "Phobos ransomware administrator extradited from South Korea to D. Maryland.",
    "outcome": "Extradited to US",
+   "confidence": "Confirmed",
+   "source": "https://www.justice.gov/opa/pr/phobos-ransomware-administrator-extradited-south-korea-face-cybercrime-charges"
+  },
+  {
+   "date": "2024-11-18",
+   "authority": "DOJ (D. Md.) + South Korea",
+   "type": "Extradition",
+   "operation": "",
+   "targets": "Evgenii Ptitsyn (Phobos administrator)",
+   "targetType": "Individual",
+   "pages": "groups/8base.html",
+   "summary": "Phobos administrator Ptitsyn (derxan/zimmermanx), arrested in South Korea June 2024, extradited to the US; 13-count indictment unsealed in the District of Maryland.",
+   "outcome": "In US custody; later pleaded guilty",
    "confidence": "Confirmed",
    "source": "https://www.justice.gov/opa/pr/phobos-ransomware-administrator-extradited-south-korea-face-cybercrime-charges"
   },
@@ -834,6 +860,19 @@ window.ENFORCEMENT = {
    "source": "https://www.justice.gov/usao-md/pr/russian-ransomware-administrator-pleads-guilty-wire-fraud-conspiracy"
   },
   {
+   "date": "2026-03-04",
+   "authority": "DOJ (D. Md.)",
+   "type": "Guilty plea",
+   "operation": "",
+   "targets": "Evgenii Ptitsyn (Phobos administrator)",
+   "targetType": "Individual",
+   "pages": "groups/8base.html",
+   "summary": "Ptitsyn pleaded guilty to wire fraud conspiracy tied to a Phobos operation with 1,000+ victims and ~$39M extorted ecosystem-wide.",
+   "outcome": "Sentencing scheduled July 15, 2026 (max 20 years)",
+   "confidence": "Confirmed",
+   "source": "https://www.justice.gov/opa/pr/phobos-ransomware-administrator-pleads-guilty"
+  },
+  {
    "date": "2026-03-12",
    "authority": "DOJ (S.D. Ind.)",
    "type": "Sentencing",
@@ -988,6 +1027,344 @@ window.ENFORCEMENT = {
    "outcome": "In US custody pending trial",
    "confidence": "Confirmed",
    "source": "https://www.justice.gov/opa/pr/alleged-member-criminal-cyber-hacking-group-scattered-spider-arrested-finland-and-extradited"
+  },
+  {
+   "date": "2026-07-08",
+   "authority": "DOJ (D. Or.)",
+   "type": "Guilty plea",
+   "operation": "",
+   "targets": "Karen Vardanyan",
+   "targetType": "Individual",
+   "pages": "groups/conti.html",
+   "summary": "Armenian national extradited from Ukraine pleaded guilty over Ryuk attacks carried out in 2019 and 2020.",
+   "outcome": "Pleaded guilty",
+   "confidence": "Confirmed",
+   "source": "https://www.justice.gov/usao-or/pr/armenian-national-extradited-united-states-sentenced-federal-prison-ransomware-extortion"
+  },
+  {
+   "date": "2026-07-10",
+   "authority": "DOJ",
+   "type": "Sentencing",
+   "operation": "",
+   "targets": "Angelo Martino",
+   "targetType": "Individual",
+   "pages": "groups/alphv.html",
+   "summary": "Former ransomware negotiator sentenced for passing client negotiation strategy and insurance limits to BlackCat.",
+   "outcome": "Sentenced to 70 months",
+   "confidence": "Confirmed",
+   "source": "https://securityaffairs.com/195081/cyber-crime/former-ransomware-negotiator-sentenced-to-70-months-in-prison-for-secretly-helping-blackcat-gang.html"
+  },
+  {
+   "date": "2026-07-13",
+   "authority": "European Union (Council)",
+   "type": "Sanctions designation",
+   "operation": "Joint EU/UK cyber package",
+   "targets": "EU package: Media Land LLC, ML.Cloud, Z-Pentest, LLC Impuls (entities); Volosovik, Kovalev (Stern), Voronin, Gordienko (LummaC2), Pankratova, Degtyarenko (CARR), Bashev (GRU Unit 29155), Kasyanenko (GRU SSD)",
+   "targetType": "Package: BPH, malware developers, hacktivists, GRU-linked",
+   "pages": "bphs/medialand.html, groups/conti.html, most-wanted.html",
+   "summary": "Full EU package: 9 individuals and 4 entities under the cyber regime (Decision (CFSP) 2026/1713; Reg. (EU) 2026/1714) and the destabilising-activities regime (2026/1707; 2026/1710). Covers Media Land and ML.Cloud with owner Volosovik, LummaC2 developers Voronin and Gordienko, Trickbot and Conti developer Kovalev (EU first authority to list the Stern moniker), Z-Pentest plus CARR figures Pankratova and Degtyarenko, LLC Impuls and owner Bashev (GRU Unit 29155), and Kasyanenko (GRU SSD, destabilising regime). First simultaneous EU and UK action under their respective cyber regimes. Press release names 8 of the 9 individuals; the ninth requires the OJ legal act (unresolved).",
+   "outcome": "All designated: asset freezes plus travel bans; all at large",
+   "confidence": "Confirmed",
+   "source": "https://www.consilium.europa.eu/en/press/press-releases/2026/07/13/russian-cyber-attacks-and-destabilising-activities-council-sanctions-nine-individuals-and-four-entities/"
+  },
+  {
+   "date": "2026-07-13",
+   "authority": "UK FCDO",
+   "type": "Sanctions designation",
+   "operation": "Joint EU/UK cyber package",
+   "targets": "24 designations: GRU officers Stafeyev, Senin, Kasyanenko; Unit 29155-linked Shepelev, Puntus, Voronov, Omarov; OOO Impuls plus Bashev; CARR figures Pankratova, Degtyarenko; Lumma-linked Voronin, Gordienko, Zhurkin; 10 Rybar LLC-linked individuals",
+   "targetType": "Package: GRU, hacktivists, malware developers, disinformation",
+   "pages": "None (Lumma and CARR candidate pages)",
+   "summary": "Largest coordinated UK cyber action to date: 24 individuals and entities, full list published in the FCDO sanctions notice. Includes the UK-only third Lumma designee Zhurkin and 10 individuals behind Rybar LLC (the entity itself was not newly listed). Announced with joint UK and EU attribution of the failed attack on the Polish energy grid to FSB Centre 16. NCA: at least 2,100 UK Lumma Stealer victims in the prior six months. Kovalev is not on the UK list; his UK and US designations date to Feb 2023.",
+   "outcome": "All designated: asset freezes plus travel bans; all at large",
+   "confidence": "Confirmed",
+   "source": "https://www.gov.uk/government/news/uk-and-eu-strike-russian-cyber-networks-with-new-sanctions"
+  },
+  {
+   "date": "2026-07-13",
+   "authority": "OFAC",
+   "type": "Sanctions designation",
+   "operation": "Coordinated with UK FCDO",
+   "targets": "First VPN Service (1VPNS), Dmytro Rashevskyi, Yevgeniy Silayev",
+   "targetType": "Ransomware enablers: VPN provider plus individuals",
+   "pages": "None (no page)",
+   "summary": "Designation of VPN provider 1VPNS (ransomware clients since 2014, no-logs policy, refuses law enforcement cooperation), its administrator Rashevskyi (aliases Maksim Sorin, Roman Chabanenko), and Belarusian cryptor provider Silayev, under E.O. 13694 as amended and in furtherance of E.O. 14390. Follows the May 2026 European takedown of 1VPNS infrastructure supported by FBI Boston. Chainalysis reports wallet addresses identified for 1VPNS and Rashevskyi across Bitcoin, Ethereum, Litecoin, Zcash, Dash, TRON, Dogecoin, and Solana.",
+   "outcome": "Designated; property blocked; individuals at large",
+   "confidence": "Confirmed",
+   "source": "https://home.treasury.gov/news/press-releases/sb0559"
+  },
+  {
+   "date": "2026-07-14",
+   "authority": "DOJ (N.D. Ohio) + State Dept RFJ",
+   "type": "Indictment unsealed",
+   "operation": "Operation Riptide",
+   "targets": "Alexander Volosovik, Kirill Zatolokin, Yulia Pankova, Medialand LLC, ML.Cloud LLC",
+   "targetType": "BPH + individuals",
+   "pages": "bphs/medialand.html",
+   "summary": "Indictment returned under seal 5 Dec 2024 (Case 1:24-CR-001161), unsealed 14 Jul 2026. Conspiracy to commit and aid and abet computer fraud, conspiracy to commit wire fraud, wire fraud, conspiracy to commit money laundering (18 U.S.C. 371, 1343, 1349, 1956, 2). 44 victims enumerated, over $62M in losses. Concurrent Rewards for Justice offer of up to $10M for information on foreign-government-linked associates or foreign-government-linked use of the companies.",
+   "outcome": "Indicted; all three at large in Russia; no extradition treaty",
+   "confidence": "Confirmed",
+   "source": "https://www.justice.gov/opa/pr/three-russian-nationals-and-two-companies-indicted-international-cybercrimes-resulting-more"
+  },
+  {
+   "date": "2026-07-16",
+   "authority": "UK CPS/NCA (Woolwich Crown Court)",
+   "type": "Sentencing",
+   "operation": "",
+   "targets": "Thalha Jubair, Owen Flowers",
+   "targetType": "Individuals",
+   "pages": "groups/dragonforce.html, groups/scatteredspider.html",
+   "summary": "Sentenced for the 2024 Transport for London attack. Jubair also faces charges in New Jersey.",
+   "outcome": "Sentenced to 5 years 6 months each",
+   "confidence": "Confirmed",
+   "source": "https://www.securityweek.com/two-scattered-spider-hackers-sentenced-to-jail-in-uk/"
+  },
+  {
+   "date": "2026-08-05",
+   "authority": "DOJ (E.D. Va.) + Spain",
+   "type": "Sentencing",
+   "operation": "",
+   "targets": "Maksim Silnikau",
+   "targetType": "Individual",
+   "pages": "None (no page)",
+   "summary": "Belarusian creator and administrator of the Ransom Cartel ransomware service.",
+   "outcome": "Sentenced to 16 years",
+   "confidence": "Confirmed",
+   "source": "https://www.justice.gov/usao-edva/pr/belarusian-leader-international-ransomware-scheme-known-ransom-cartel-sentenced-16"
+  },
+  {
+   "date": "2026-08-23",
+   "authority": "European Union (Council)",
+   "type": "Transaction ban in force",
+   "operation": "EU Russia sanctions, July 2026 listings",
+   "targets": "HTX, Exmo, Rapira, Bitpapa, Aifory Pro, ABCEX and other platforms",
+   "targetType": "Exchanges",
+   "pages": "exchanges/exmo.html, exchanges/rapira.html, exchanges/bitpapa.html, exchanges/abcex.html",
+   "summary": "The EU ban on transactions with the listed platforms took effect. Binance and Bitget announced that they would stop processing transactions with them.",
+   "outcome": "Ban in force; cut off by two large exchanges",
+   "confidence": "Confirmed",
+   "source": "https://www.theblock.co/news/regulation/2026-08-14-binance-block-transactions-htx-10-other-exchanges-eu-russia-sanctions-411858"
+  },
+  {
+   "date": "2026-08-31",
+   "authority": "DOJ (C.D. Cal.) + Europol + partners",
+   "type": "Infrastructure takedown",
+   "operation": "",
+   "targets": "Sality botnet",
+   "targetType": "Malware infrastructure",
+   "pages": "None (no page)",
+   "summary": "Peer-to-peer botnet active for more than 20 years cut off from its operators, with domain seizures in several countries. Used mainly for cryptocurrency theft.",
+   "outcome": "Sinkholed; no arrests announced",
+   "confidence": "Confirmed",
+   "source": "https://justice.gov/usao-cdca/pr/sality-malware-disrupted-international-cyber-takedown"
+  },
+  {
+   "date": "2026-09-10",
+   "authority": "DOJ (M.D. Tenn.)",
+   "type": "Sentencing",
+   "operation": "",
+   "targets": "Oleksii Lytvynenko",
+   "targetType": "Individual",
+   "pages": "groups/conti.html",
+   "summary": "Ukrainian member of the Conti conspiracy, extradited from Ireland in October 2025.",
+   "outcome": "Sentenced to 4 years",
+   "confidence": "Confirmed",
+   "source": "https://cyberscoop.com/conti-ransomware-developer-sentenced/"
+  },
+  {
+   "date": "2026-09-15",
+   "authority": "Dutch Police + FBI",
+   "type": "Arrest",
+   "operation": "",
+   "targets": "Pepijn van der Stap",
+   "targetType": "Individual",
+   "pages": "groups/shinyhunters.html",
+   "summary": "Arrested in the ShinyHunters investigation. The FBI calls him an alleged leader; ShinyHunters denies any link to him.",
+   "outcome": "In Dutch custody at last report; not convicted",
+   "confidence": "Confirmed",
+   "source": "https://krebsonsecurity.com/2026/09/dutch-police-arrest-reformed-hacker-in-shiny-hunters-investigation/"
+  },
+  {
+   "date": "2026-09-22",
+   "authority": "DOJ (D. Or.)",
+   "type": "Sentencing",
+   "operation": "",
+   "targets": "Karen Vardanyan",
+   "targetType": "Individual",
+   "pages": "groups/conti.html",
+   "summary": "Sentenced for his role in Ryuk attacks, with three years of supervised release and more than $1.2 million in restitution.",
+   "outcome": "Sentenced to 24 months",
+   "confidence": "Confirmed",
+   "source": "https://www.justice.gov/usao-or/pr/armenian-national-extradited-united-states-sentenced-federal-prison-ransomware-extortion"
+  },
+  {
+   "date": "2026-09-30",
+   "authority": "Germany (Hamburg) + Europol + FBI + partners",
+   "type": "Takedown + arrests",
+   "operation": "Operation KillSwitch",
+   "targets": "KillSec leak site and servers",
+   "targetType": "Group",
+   "pages": "None (no page)",
+   "summary": "Police took over the KillSec leak site and servers. The group is outside the Russia/CIS core.",
+   "outcome": "Leak site and servers seized; three provisional arrests",
+   "confidence": "Confirmed",
+   "source": "https://www.europol.europa.eu/media-press/newsroom/news/teenager-suspected-of-leading-killsec-ransomware-group-law-enforcement-seizes-servers-and-leak-site"
+  },
+  {
+   "date": "2026-10-01",
+   "authority": "OFAC + FinCEN",
+   "type": "Sanctions + proposed rule",
+   "operation": "",
+   "targets": "A7 Network; six Sub-Agents named in the proposed rule",
+   "targetType": "Exchange network",
+   "pages": "exchanges/post-garantex-network.html",
+   "summary": "A7 Network designated as a transnational criminal organisation. FinCEN proposed cutting six Sub-Agents off from US banks.",
+   "outcome": "Designated; rule proposed, not final as of 30 Nov 2026",
+   "confidence": "Confirmed",
+   "source": "https://home.treasury.gov/news/press-releases/sb0644"
+  },
+  {
+   "date": "2026-10-02",
+   "authority": "Japan + Germany",
+   "type": "Extradition",
+   "operation": "",
+   "targets": "Unnamed Russian national, 28, described in Japanese reporting as a core Qilin member",
+   "targetType": "Individual",
+   "pages": "groups/qilin.html",
+   "summary": "Detained in Osaka and handed to Germany over a September 2024 attack on a logistics company. His role rests on unnamed sources.",
+   "outcome": "In German custody; pre-trial",
+   "confidence": "Credible",
+   "source": "https://www.japantimes.co.jp/news/2026/10/06/japan/qilin-hacker-group-japan-germany/"
+  },
+  {
+   "date": "2026-10-08",
+   "authority": "UK FCDO",
+   "type": "Sanctions designation",
+   "operation": "",
+   "targets": "Xeltox Enterprises (Cryptomus, Heleket), TokenSpot, Tsunami Payments, Processing KG and others",
+   "targetType": "Exchanges and payment firms",
+   "pages": "exchanges/post-garantex-network.html",
+   "summary": "UK listing of crypto and Kyrgyz payment firms under its Russia regime.",
+   "outcome": "Designated: UK asset freeze",
+   "confidence": "Confirmed",
+   "source": "https://assets.publishing.service.gov.uk/media/6ac767c6e8ef5609e7c93369/Sanctions_Notice__Russia__8_October_2026.pdf"
+  },
+  {
+   "date": "2026-10-27",
+   "authority": "DOJ (E.D.N.Y.)",
+   "type": "Sentencing",
+   "operation": "",
+   "targets": "Artem Stryzhak",
+   "targetType": "Individual",
+   "pages": "None (no page)",
+   "summary": "Ukrainian affiliate of Nefilim and Hive, extradited from Spain in 2025.",
+   "outcome": "Sentenced to 70 months",
+   "confidence": "Confirmed",
+   "source": "https://www.justice.gov/usao-edny/pr/ukrainian-national-sentenced-70-months-prison-multi-million-dollar-ransomware"
+  },
+  {
+   "date": "2026-10-27",
+   "authority": "DOJ (E.D. Va.) + FBI + Netherlands + Germany + UK NCA",
+   "type": "Infrastructure seizure",
+   "operation": "Operation Omegaline",
+   "targets": "Virtualine (virtualine.net)",
+   "targetType": "BPH",
+   "pages": "bphs/virtualine.html",
+   "summary": "Domain of the Russian-speaking bulletproof host seized and servers in the Netherlands taken offline.",
+   "outcome": "Domain seized; no arrests or charges",
+   "confidence": "Confirmed",
+   "source": "https://www.justice.gov/usao-edva/pr/bulletproof-website-domain-seized-international-law-enforcement-operation"
+  },
+  {
+   "date": "2026-11-06",
+   "authority": "US FinCEN",
+   "type": "Order barring transactions",
+   "operation": "",
+   "targets": "MEXC",
+   "targetType": "Exchange",
+   "pages": "exchanges/garantex.html",
+   "summary": "US financial institutions barred from any transfer to or from the exchange. Treasury ties it to Garantex, Grinex and A7.",
+   "outcome": "Order issued; in force about 10 December 2026",
+   "confidence": "Confirmed",
+   "source": "https://home.treasury.gov/news/press-releases/sb0685"
+  },
+  {
+   "date": "2026-11-13",
+   "authority": "Europol + Eurojust + nine countries",
+   "type": "Infrastructure takedown",
+   "operation": "Operation Endgame",
+   "targets": "Gootloader, CastleRAT, StealC",
+   "targetType": "Malware infrastructure",
+   "pages": "None (no page)",
+   "summary": "Second action against StealC in five months. 235 servers seized and 6.4 million stolen logins recovered.",
+   "outcome": "Infrastructure seized; no arrests",
+   "confidence": "Confirmed",
+   "source": "https://bleepingcomputer.com/news/security/police-dismantles-gootloader-castlerat-stealc-malware-infrastructure"
+  },
+  {
+   "date": "2026-11-16",
+   "authority": "DOJ (E.D. Tenn.) + Italy",
+   "type": "Extradition",
+   "operation": "",
+   "targets": "Roman Khlynovskiy",
+   "targetType": "Individual",
+   "pages": "groups/lynx.html",
+   "summary": "Kazakh national alleged to be part of the 8-Digits Team, which prosecutors link to INC and Lynx. First US court appearance 16 November.",
+   "outcome": "In US custody; trial set for 19 January 2027",
+   "confidence": "Confirmed",
+   "source": "https://www.justice.gov/usao-edtn/pr/alleged-member-8-digits-team-ransomware-group-extradited-italy-role-major-data"
+  },
+  {
+   "date": "2026-11-17",
+   "authority": "DOJ (C.D. Cal.)",
+   "type": "Sentencing",
+   "operation": "",
+   "targets": "Tyler Buchanan",
+   "targetType": "Individual",
+   "pages": "groups/scatteredspider.html",
+   "summary": "Last of five defendants sentenced in the US Scattered Spider case.",
+   "outcome": "Sentenced to 6 years",
+   "confidence": "Confirmed",
+   "source": "https://www.securityweek.com/last-of-five-defendants-sentenced-in-us-scattered-spider-hacking-case/"
+  },
+  {
+   "date": "2026-11-18",
+   "authority": "Ukraine National Police + Prosecutor General + FBI",
+   "type": "Domestic charges",
+   "operation": "",
+   "targets": "Four unnamed members of the crew behind Chaos ransomware",
+   "targetType": "Individuals",
+   "pages": "groups/royal.html",
+   "summary": "Four people described as key members charged after 66 searches. Police say 28 companies paid more than $40.5 million.",
+   "outcome": "Four in custody",
+   "confidence": "Confirmed",
+   "source": "https://bleepingcomputer.com/news/security/ukraine-fbi-arrest-ransomware-gang-members-tied-to-40m-in-ransoms"
+  },
+  {
+   "date": "2026-12-09",
+   "authority": "DOJ + FBI + Europol + Eurojust + 12 countries",
+   "type": "Infrastructure takedown + arrest",
+   "operation": "Operation Dystopia",
+   "targets": "Akira infrastructure; one unnamed hosting provider arrested in Romania",
+   "targetType": "Group",
+   "pages": "groups/akira.html",
+   "summary": "More than 300 servers and domains seized or disrupted, more than 750 servers copied and about $3 million in cryptocurrency seized. Announced 14 December. No Akira member was named or charged.",
+   "outcome": "Disrupted, not dismantled; leak site still posting after the action",
+   "confidence": "Confirmed",
+   "source": "https://www.justice.gov/opa/pr/us-and-foreign-partners-disrupt-one-worlds-largest-ransomware-networks"
+  },
+  {
+   "date": "2026-12-17",
+   "authority": "European Union (Council)",
+   "type": "Transaction ban",
+   "operation": "22nd Russia sanctions package",
+   "targets": "KuCoin (Peken Global Limited), Cryptomus, Heleket, TokenSpot and other crypto and payment firms",
+   "targetType": "Exchanges and payment firms",
+   "pages": "exchanges/post-garantex-network.html",
+   "summary": "EU persons barred from transactions with the listed firms from 18 December 2026. This is a transaction ban, not an asset freeze. KuCoin disputes the decision and says it will seek a review.",
+   "outcome": "Ban in force 18 December 2026",
+   "confidence": "Confirmed",
+   "source": "https://www.trmlabs.com/resources/blog/eu-s-22nd-sanctions-package-targets-crypto-businesses-including-kucoin-and-applies-its-third"
   }
  ],
  "individuals": [
@@ -1002,7 +1379,8 @@ window.ENFORCEMENT = {
    "status": "At large (Russia)",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html, groups/lockbit.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not on RU MVD wanted list (checked Oct 2026)"
   },
   {
    "name": "Mikhail Pavlovich Matveev",
@@ -1015,7 +1393,8 @@ window.ENFORCEMENT = {
    "status": "US fugitive; Russian malware case: claimed fines and release on bail, no confirmed verdict",
    "confidence": "Credible (own claims)",
    "pages": "most-wanted.html, groups/lockbit.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Charged in Russia (Kaliningrad, Dec 2024); not on MVD wanted list (checked Oct 2026)"
   },
   {
    "name": "Maksim Viktorovich Yakubets",
@@ -1028,7 +1407,8 @@ window.ENFORCEMENT = {
    "status": "At large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not on RU MVD wanted list (checked Oct 2026)"
   },
   {
    "name": "Igor Olegovich Turashev",
@@ -1041,7 +1421,8 @@ window.ENFORCEMENT = {
    "status": "At large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Aleksandr Ryzhenkov",
@@ -1054,7 +1435,8 @@ window.ENFORCEMENT = {
    "status": "At large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html, groups/lockbit.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Yevgeniy Igorevich Polyanin",
@@ -1067,7 +1449,8 @@ window.ENFORCEMENT = {
    "status": "At large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Evgeniy Mikhailovich Bogachev",
@@ -1080,7 +1463,8 @@ window.ENFORCEMENT = {
    "status": "At large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not on RU MVD wanted list (checked Oct 2026)"
   },
   {
    "name": "Volodymyr Viktorovych Tymoshchuk",
@@ -1093,7 +1477,8 @@ window.ENFORCEMENT = {
    "status": "Fugitive",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Artur Sungatov",
@@ -1106,7 +1491,8 @@ window.ENFORCEMENT = {
    "status": "At large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html, groups/lockbit.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Ivan Gennadievich Kondratyev",
@@ -1119,7 +1505,8 @@ window.ENFORCEMENT = {
    "status": "At large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html, groups/lockbit.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Oleg Evgenievich Nefedov",
@@ -1132,7 +1519,8 @@ window.ENFORCEMENT = {
    "status": "At large (Russia); EU Most Wanted and INTERPOL Red Notice since Jan 2026",
    "confidence": "Confirmed",
    "pages": "most-wanted.html, groups/blackbasta.html, groups/conti.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Aleksandr Gennadievich Ermakov",
@@ -1145,7 +1533,8 @@ window.ENFORCEMENT = {
    "status": "Sanctioned; detained in Russia 2024 (SugarLocker case), outcome unknown",
    "confidence": "Credible",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Mansour Ahmadi",
@@ -1158,20 +1547,22 @@ window.ENFORCEMENT = {
    "status": "At large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Vitalii Nikolaevich Kovalev",
    "aliases": "Stern, Ben, Bentley, Bergen, Alex Konor",
    "category": "Operator / Leadership / Affiliate",
    "affiliation": "Conti (alleged leader 'Stern'); Trickbot",
-   "sources": "EU Most Wanted (Endgame), USSS",
-   "sanctions": "None",
+   "sources": "EU Most Wanted (Endgame), USSS, EU Council",
+   "sanctions": "OFAC / UK (Feb 2023); EU (Jul 2026)",
    "reward": "None",
-   "status": "At large (Russia); publicly identified as Stern by BKA May 2025, German arrest warrant",
+   "status": "At large (Russia); EU-sanctioned Jul 2026 as Stern; identified as Stern by BKA May 2025, German arrest warrant",
    "confidence": "Confirmed",
    "pages": "most-wanted.html, groups/conti.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not on RU MVD wanted list (checked Oct 2026)"
   },
   {
    "name": "Maksim Sergeevich Galochkin",
@@ -1184,7 +1575,8 @@ window.ENFORCEMENT = {
    "status": "At large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html, groups/conti.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Mikhail Mikhailovich Tsarev",
@@ -1197,7 +1589,8 @@ window.ENFORCEMENT = {
    "status": "At large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html, groups/conti.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Dmitrii Sergeevich Kiselev",
@@ -1210,7 +1603,8 @@ window.ENFORCEMENT = {
    "status": "At large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Danil Raisowitsch Khalitov",
@@ -1223,7 +1617,8 @@ window.ENFORCEMENT = {
    "status": "At large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Konstantin Pavlovich Koniukhov",
@@ -1236,7 +1631,8 @@ window.ENFORCEMENT = {
    "status": "At large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Artem Igorevich Kurov",
@@ -1249,7 +1645,8 @@ window.ENFORCEMENT = {
    "status": "At large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Aleksei Valerevich Kovalskii",
@@ -1262,7 +1659,8 @@ window.ENFORCEMENT = {
    "status": "At large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Maksim Sergeevich Mikhailov",
@@ -1275,7 +1673,8 @@ window.ENFORCEMENT = {
    "status": "At large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html, groups/conti.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Oleg Vasilevich Osipov",
@@ -1288,7 +1687,8 @@ window.ENFORCEMENT = {
    "status": "At large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Roman Mikhailovich Prokop",
@@ -1301,7 +1701,8 @@ window.ENFORCEMENT = {
    "status": "At large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Iskander Rifkatovich Sharafetdinov",
@@ -1314,7 +1715,8 @@ window.ENFORCEMENT = {
    "status": "At large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Valerii Sedletskii",
@@ -1327,7 +1729,8 @@ window.ENFORCEMENT = {
    "status": "At large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Danil Alekseevich Shupliakov",
@@ -1340,7 +1743,8 @@ window.ENFORCEMENT = {
    "status": "At large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Ivan Vakhromeev",
@@ -1353,7 +1757,8 @@ window.ENFORCEMENT = {
    "status": "At large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Vadim Firdavisovich Valiakhmetov",
@@ -1366,7 +1771,8 @@ window.ENFORCEMENT = {
    "status": "At large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Aleksandr Mikhailovich Vasilchenko",
@@ -1379,7 +1785,8 @@ window.ENFORCEMENT = {
    "status": "At large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Aleksandr Vadimovich Zhukov",
@@ -1392,7 +1799,8 @@ window.ENFORCEMENT = {
    "status": "At large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Artem Kalinin",
@@ -1405,7 +1813,8 @@ window.ENFORCEMENT = {
    "status": "At large (Russia); DOJ May 2025 DanaBot indictment spells surname Kalinkin",
    "confidence": "Confirmed",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Aleksandr Stepanov",
@@ -1418,7 +1827,8 @@ window.ENFORCEMENT = {
    "status": "At large (Russia); indicted May 2025 (DanaBot, C.D. Cal.)",
    "confidence": "Confirmed",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Alexander Lefterov",
@@ -1431,7 +1841,8 @@ window.ENFORCEMENT = {
    "status": "At large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Volodymyr Iuriyovych Kadariya",
@@ -1444,7 +1855,8 @@ window.ENFORCEMENT = {
    "status": "At large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Andrei Vladimirovich Tarasov",
@@ -1457,7 +1869,8 @@ window.ENFORCEMENT = {
    "status": "At large (per USSS)",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Sergey Sergeevich Ivanov",
@@ -1470,7 +1883,8 @@ window.ENFORCEMENT = {
    "status": "In Russian custody (Cryptex/UAPS case, Oct 2024); US fugitive",
    "confidence": "Confirmed",
    "pages": "most-wanted.html, exchanges/cryptex.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Minh Quoc Nguyen",
@@ -1483,7 +1897,8 @@ window.ENFORCEMENT = {
    "status": "At large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Alexander Igorevich Mishin",
@@ -1496,7 +1911,8 @@ window.ENFORCEMENT = {
    "status": "At large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html, groups/lockbit.html, bphs/zservers.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Aleksandr Sergeyevich Bolshakov",
@@ -1509,46 +1925,50 @@ window.ENFORCEMENT = {
    "status": "At large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html, groups/lockbit.html, bphs/zservers.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Aleksandr Volosovik",
    "aliases": "Yalishanda",
    "category": "Hosting / Infrastructure",
    "affiliation": "Media Land (LockBit, Black Basta, Play, BlackSuit, Evil Corp)",
-   "sources": "OFAC, NCA, AU",
-   "sanctions": "OFAC / UK / AU (Nov 2025)",
-   "reward": "None",
-   "status": "At large",
+   "sources": "OFAC, NCA, AU, EU, DOJ",
+   "sanctions": "OFAC / UK / AU (Nov 2025); EU (Jul 2026)",
+   "reward": "Up to $10M (State Dept RFJ, Jul 2026, for foreign-government-linked information)",
+   "status": "Indicted (N.D. Ohio, Jul 2026); at large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html, groups/lockbit.html, groups/blackbasta.html, bphs/medialand.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not on RU MVD wanted list (checked Oct 2026)"
   },
   {
    "name": "Kirill Zatolokin",
    "aliases": "",
    "category": "Hosting / Infrastructure",
    "affiliation": "Media Land",
-   "sources": "OFAC, NCA, AU",
+   "sources": "OFAC, NCA, AU, DOJ",
    "sanctions": "OFAC / UK / AU (Nov 2025)",
-   "reward": "None",
-   "status": "At large",
+   "reward": "Up to $10M (State Dept RFJ, Jul 2026, for foreign-government-linked information)",
+   "status": "Indicted (N.D. Ohio, Jul 2026); at large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html, bphs/medialand.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not on RU MVD wanted list (checked Oct 2026)"
   },
   {
    "name": "Yulia Pankova",
    "aliases": "",
    "category": "Hosting / Infrastructure",
-   "affiliation": "Media Land",
-   "sources": "OFAC, NCA, AU",
+   "affiliation": "Media Land; owner of ML.Cloud LLC at time of investigation and indictment",
+   "sources": "OFAC, NCA, AU, DOJ",
    "sanctions": "OFAC / UK / AU (Nov 2025)",
-   "reward": "None",
-   "status": "At large",
+   "reward": "Up to $10M (State Dept RFJ, Jul 2026, for foreign-government-linked information)",
+   "status": "Indicted (N.D. Ohio, Jul 2026); at large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html, bphs/medialand.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not on RU MVD wanted list (checked Oct 2026)"
   },
   {
    "name": "Arsenii Aleksandrovich Penzev",
@@ -1561,7 +1981,8 @@ window.ENFORCEMENT = {
    "status": "In Russian pretrial detention (BlackSprut case); no verdict as of Jul 2026",
    "confidence": "Confirmed",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Yurii Meruzhanovich Bozoyan",
@@ -1574,7 +1995,8 @@ window.ENFORCEMENT = {
    "status": "In Russian pretrial detention (BlackSprut case); no verdict as of Jul 2026",
    "confidence": "Confirmed",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Vladimir Vyacheslavovich Gast",
@@ -1587,7 +2009,8 @@ window.ENFORCEMENT = {
    "status": "At large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Igor Anatolyevich Knyazev",
@@ -1600,7 +2023,8 @@ window.ENFORCEMENT = {
    "status": "At large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Eduard Benderskiy",
@@ -1613,7 +2037,8 @@ window.ENFORCEMENT = {
    "status": "At large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Viktor Grigoryevich Yakubets",
@@ -1626,7 +2051,8 @@ window.ENFORCEMENT = {
    "status": "At large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Artem Viktorovich Yakubets",
@@ -1639,7 +2065,8 @@ window.ENFORCEMENT = {
    "status": "At large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Sergey Viktorovich Ryzhenkov",
@@ -1652,7 +2079,8 @@ window.ENFORCEMENT = {
    "status": "At large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Aleksey Yevgenevich Shchetinin",
@@ -1665,7 +2093,8 @@ window.ENFORCEMENT = {
    "status": "At large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Beyat Enverovich Ramazanov",
@@ -1678,7 +2107,8 @@ window.ENFORCEMENT = {
    "status": "At large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Vadim Gennadievich Pogodin",
@@ -1691,7 +2121,8 @@ window.ENFORCEMENT = {
    "status": "At large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Aleksei Bashlikov",
@@ -1704,7 +2135,8 @@ window.ENFORCEMENT = {
    "status": "Sanctioned (Moscow)",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Azamat Safarov",
@@ -1717,7 +2149,8 @@ window.ENFORCEMENT = {
    "status": "Sanctioned (Moscow)",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Ruslan Zamulko",
@@ -1730,7 +2163,8 @@ window.ENFORCEMENT = {
    "status": "Sanctioned (Moscow)",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Tatiana Shevchuk",
@@ -1743,7 +2177,8 @@ window.ENFORCEMENT = {
    "status": "Sanctioned (Moscow)",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Gulsara Burkhonova",
@@ -1756,7 +2191,8 @@ window.ENFORCEMENT = {
    "status": "Sanctioned (Moscow)",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Carlos Alvares",
@@ -1769,7 +2205,8 @@ window.ENFORCEMENT = {
    "status": "Sanctioned (Moscow)",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "David Guberman",
@@ -1782,7 +2219,8 @@ window.ENFORCEMENT = {
    "status": "Sanctioned (Moscow)",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Georgios Manidis",
@@ -1795,7 +2233,8 @@ window.ENFORCEMENT = {
    "status": "Sanctioned (Moscow)",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Kirill Slobodskoy",
@@ -1808,7 +2247,8 @@ window.ENFORCEMENT = {
    "status": "Sanctioned",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Dmitriy Slobodskoy",
@@ -1821,7 +2261,8 @@ window.ENFORCEMENT = {
    "status": "Sanctioned",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Alexey Dmitrievich Bron",
@@ -1834,7 +2275,8 @@ window.ENFORCEMENT = {
    "status": "At large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Ivan Viktorovich Klepikov",
@@ -1847,7 +2289,8 @@ window.ENFORCEMENT = {
    "status": "At large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Alexey Tikonov",
@@ -1860,7 +2303,8 @@ window.ENFORCEMENT = {
    "status": "At large",
    "confidence": "Confirmed (site baseline)",
    "pages": "most-wanted.html",
-   "sourceUrl": "See most-wanted.html profile"
+   "sourceUrl": "See most-wanted.html profile",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Rostislav Panev",
@@ -1873,7 +2317,8 @@ window.ENFORCEMENT = {
    "status": "In US custody awaiting trial; extradited from Israel Mar 2025; no plea or sentencing publicly reported",
    "confidence": "Confirmed",
    "pages": "groups/lockbit.html",
-   "sourceUrl": "https://www.justice.gov/usao-nj/pr/dual-russian-and-israeli-national-extradited-united-states-his-role-lockbit-ransomware"
+   "sourceUrl": "https://www.justice.gov/usao-nj/pr/dual-russian-and-israeli-national-extradited-united-states-his-role-lockbit-ransomware",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Ruslan Astamirov",
@@ -1886,7 +2331,8 @@ window.ENFORCEMENT = {
    "status": "Convicted by plea Jul 2024; sentencing set Jan 2025, outcome not publicly reported",
    "confidence": "Confirmed (plea); status gap",
    "pages": "groups/lockbit.html",
-   "sourceUrl": "https://www.justice.gov/usao-nj/lockbit"
+   "sourceUrl": "https://www.justice.gov/usao-nj/lockbit",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Mikhail Vasiliev",
@@ -1899,7 +2345,8 @@ window.ENFORCEMENT = {
    "status": "Convicted by plea (US, Jul 2024) after ~4y Canadian sentence; US sentencing outcome not publicly reported",
    "confidence": "Confirmed (plea); status gap",
    "pages": "groups/lockbit.html",
-   "sourceUrl": "https://www.justice.gov/usao-nj/lockbit"
+   "sourceUrl": "https://www.justice.gov/usao-nj/lockbit",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Yaroslav Vasinskyi",
@@ -1912,46 +2359,8 @@ window.ENFORCEMENT = {
    "status": "Sentenced May 2024: 13 years 7 months + $16M restitution; in US BOP custody",
    "confidence": "Confirmed",
    "pages": "None (REvil, no page)",
-   "sourceUrl": "https://www.justice.gov/opa/pr/sodinokibirevil-affiliate-sentenced-role-700m-ransomware-scheme"
-  },
-  {
-   "name": "Evgenii Ptitsyn",
-   "aliases": "derxan",
-   "category": "Operator / Leadership / Affiliate",
-   "affiliation": "Phobos (administrator)",
-   "sources": "DOJ (D. Md.)",
-   "sanctions": "None",
-   "reward": "None",
-   "status": "Pleaded guilty Mar 2026; sentencing Jul 15, 2026; extradited from South Korea Nov 2024",
-   "confidence": "Confirmed",
-   "pages": "None (Phobos, no page)",
-   "sourceUrl": "https://www.justice.gov/usao-md/pr/russian-ransomware-administrator-pleads-guilty-wire-fraud-conspiracy"
-  },
-  {
-   "name": "Roman Berezhnoy",
-   "aliases": "",
-   "category": "Operator / Leadership / Affiliate",
-   "affiliation": "Phobos / 8Base",
-   "sources": "DOJ (D. Md.), Europol",
-   "sanctions": "None",
-   "reward": "None",
-   "status": "Arrested Thailand Feb 2025; in Thai custody; US extradition unresolved publicly",
-   "confidence": "Confirmed (arrest)",
-   "pages": "None (Phobos, no page)",
-   "sourceUrl": "https://www.justice.gov/opa/pr/phobos-ransomware-affiliates-arrested-coordinated-international-disruption"
-  },
-  {
-   "name": "Egor Glebov",
-   "aliases": "",
-   "category": "Operator / Leadership / Affiliate",
-   "affiliation": "Phobos / 8Base",
-   "sources": "DOJ (D. Md.), Europol",
-   "sanctions": "None",
-   "reward": "None",
-   "status": "Arrested Thailand Feb 2025; in Thai custody; US extradition unresolved publicly",
-   "confidence": "Confirmed (arrest)",
-   "pages": "None (Phobos, no page)",
-   "sourceUrl": "https://www.justice.gov/opa/pr/phobos-ransomware-affiliates-arrested-coordinated-international-disruption"
+   "sourceUrl": "https://www.justice.gov/opa/pr/sodinokibirevil-affiliate-sentenced-role-700m-ransomware-scheme",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Aleksej Besciokov",
@@ -1964,7 +2373,8 @@ window.ENFORCEMENT = {
    "status": "Arrested India Mar 2025 on US request; extradition to US not confirmed as of Jul 2026; on USSS Most Wanted",
    "confidence": "Confirmed (arrest); extradition status gap",
    "pages": "exchanges/garantex.html",
-   "sourceUrl": "https://techcrunch.com/2025/03/12/garantex-administrator-arrested-in-india-under-extradition-law/"
+   "sourceUrl": "https://techcrunch.com/2025/03/12/garantex-administrator-arrested-in-india-under-extradition-law/",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Aleksandr Mira Serda",
@@ -1977,7 +2387,8 @@ window.ENFORCEMENT = {
    "status": "At large (believed UAE/Russia)",
    "confidence": "Confirmed",
    "pages": "exchanges/garantex.html",
-   "sourceUrl": "https://www.justice.gov/opa/media/1392316/dl"
+   "sourceUrl": "https://www.justice.gov/opa/media/1392316/dl",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Sergey Mendeleev",
@@ -1990,7 +2401,8 @@ window.ENFORCEMENT = {
    "status": "Sanctioned; at large (Russia)",
    "confidence": "Confirmed",
    "pages": "exchanges/garantex.html, exchanges/post-garantex-network.html",
-   "sourceUrl": "https://home.treasury.gov/news/press-releases/sb0225"
+   "sourceUrl": "https://home.treasury.gov/news/press-releases/sb0225",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Pavel Karavatskii",
@@ -2003,7 +2415,8 @@ window.ENFORCEMENT = {
    "status": "Sanctioned; at large",
    "confidence": "Confirmed",
    "pages": "exchanges/garantex.html",
-   "sourceUrl": "https://home.treasury.gov/news/press-releases/sb0225"
+   "sourceUrl": "https://home.treasury.gov/news/press-releases/sb0225",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Anatoly Legkodymov",
@@ -2016,7 +2429,8 @@ window.ENFORCEMENT = {
    "status": "Sentenced Jul 2024 (time served); released; Jul 2025 report of pardon request amid foreign extradition interest (single source)",
    "confidence": "Confirmed (sentence)",
    "pages": "None (Bitzlato, no page)",
-   "sourceUrl": "https://www.bloomberg.com/news/articles/2024-07-18/crypto-exchange-head-gets-no-more-jail-time-in-700-million-scam"
+   "sourceUrl": "https://www.bloomberg.com/news/articles/2024-07-18/crypto-exchange-head-gets-no-more-jail-time-in-700-million-scam",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Rustam Gallyamov",
@@ -2029,7 +2443,8 @@ window.ENFORCEMENT = {
    "status": "At large (Russia); indicted May 2025; ~$24M crypto forfeiture action",
    "confidence": "Confirmed",
    "pages": "groups/conti.html, groups/blackbasta.html",
-   "sourceUrl": "https://www.justice.gov/usao-cdca/pr/russian-national-and-leader-qakbot-malware-conspiracy-indicted-long-running-global"
+   "sourceUrl": "https://www.justice.gov/usao-cdca/pr/russian-national-and-leader-qakbot-malware-conspiracy-indicted-long-running-global",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Karen Vardanyan",
@@ -2039,10 +2454,11 @@ window.ENFORCEMENT = {
    "sources": "DOJ (D. Or.)",
    "sanctions": "None",
    "reward": "None",
-   "status": "Extradited from Ukraine Jun 2025; pleaded not guilty; trial set Aug 2025, outcome not publicly reported",
-   "confidence": "Confirmed (extradition); status gap",
+   "status": "Sentenced Sep 2026: 24 months + $1.2M restitution",
+   "confidence": "Confirmed",
    "pages": "groups/conti.html",
-   "sourceUrl": "https://www.justice.gov/usao-or/pr/armenian-national-extradited-united-states-faces-federal-charges-ransomware-extortion"
+   "sourceUrl": "https://www.justice.gov/usao-or/pr/armenian-national-extradited-united-states-sentenced-federal-prison-ransomware-extortion",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Oleksii Lytvynenko",
@@ -2052,10 +2468,11 @@ window.ENFORCEMENT = {
    "sources": "DOJ",
    "sanctions": "None",
    "reward": "None",
-   "status": "Extradited from Ireland Oct 2025; pleaded guilty early 2026; sentencing Sept 10, 2026",
+   "status": "Sentenced Sep 2026: 4 years",
    "confidence": "Confirmed",
    "pages": "groups/conti.html",
-   "sourceUrl": "https://www.justice.gov/opa/pr/ukrainian-national-pleads-guilty-wire-fraud-conspiracy-connection-conti-ransomware"
+   "sourceUrl": "https://cyberscoop.com/conti-ransomware-developer-sentenced/",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Deniss Zolotarjovs",
@@ -2068,7 +2485,8 @@ window.ENFORCEMENT = {
    "status": "Sentenced Jul 2025: 8.5 years",
    "confidence": "Confirmed",
    "pages": "groups/conti.html",
-   "sourceUrl": "https://www.justice.gov/usao-sdoh/pr/global-ransomware-group-negotiator-involved-56-million-cyberattacks-sentenced-85-years"
+   "sourceUrl": "https://www.justice.gov/usao-sdoh/pr/global-ransomware-group-negotiator-involved-56-million-cyberattacks-sentenced-85-years",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Ianis Antropenko",
@@ -2081,20 +2499,22 @@ window.ENFORCEMENT = {
    "status": "Indicted Aug 2025; on pretrial release in California awaiting trial; $2.8M crypto seized",
    "confidence": "Confirmed",
    "pages": "None (Zeppelin, no page)",
-   "sourceUrl": "https://www.securityweek.com/us-seizes-2-8-million-from-zeppelin-ransomware-operator/"
+   "sourceUrl": "https://www.securityweek.com/us-seizes-2-8-million-from-zeppelin-ransomware-operator/",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Artem Stryzhak",
    "aliases": "",
    "category": "Operator / Leadership / Affiliate",
-   "affiliation": "Nefilim (affiliate)",
+   "affiliation": "Nefilim, Hive (affiliate)",
    "sources": "DOJ (E.D.N.Y.)",
    "sanctions": "None",
    "reward": "None",
-   "status": "Extradited from Spain Apr 2025; pleaded guilty Nov 2025; sentencing set May 2026, outcome not publicly reported",
-   "confidence": "Confirmed (plea); status gap",
+   "status": "Sentenced Oct 2026: 70 months",
+   "confidence": "Confirmed",
    "pages": "None (Nefilim, no page)",
-   "sourceUrl": "https://www.justice.gov/opa/pr/ukrainian-national-pleads-guilty-conspiracy-use-nefilim-ransomware-attack-companies-united"
+   "sourceUrl": "https://www.justice.gov/usao-edny/pr/ukrainian-national-sentenced-70-months-prison-multi-million-dollar-ransomware",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Aleksei Volkov",
@@ -2107,7 +2527,8 @@ window.ENFORCEMENT = {
    "status": "Sentenced Mar 2026: 81 months",
    "confidence": "Confirmed",
    "pages": "None (Yanluowang, no page)",
-   "sourceUrl": "https://www.justice.gov/opa/pr/russian-citizen-sentenced-prison-hacking-us-companies-and-enabling-major-cybercrime-groups"
+   "sourceUrl": "https://www.justice.gov/opa/pr/russian-citizen-sentenced-prison-hacking-us-companies-and-enabling-major-cybercrime-groups",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Noah Urban",
@@ -2120,7 +2541,8 @@ window.ENFORCEMENT = {
    "status": "Sentenced Aug 2025: 10 years + $13M restitution",
    "confidence": "Confirmed",
    "pages": "None (Scattered Spider, no page)",
-   "sourceUrl": "https://thehackernews.com/2025/08/scattered-spider-hacker-gets-10-years.html"
+   "sourceUrl": "https://thehackernews.com/2025/08/scattered-spider-hacker-gets-10-years.html",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Tyler Buchanan",
@@ -2130,10 +2552,11 @@ window.ENFORCEMENT = {
    "sources": "DOJ (C.D. Cal.)",
    "sanctions": "None",
    "reward": "None",
-   "status": "Extradited from Spain Apr 2025; pleaded guilty Apr 2026; sentencing Aug 21, 2026",
+   "status": "Sentenced Nov 2026: 6 years",
    "confidence": "Confirmed",
-   "pages": "None (Scattered Spider, no page)",
-   "sourceUrl": "https://krebsonsecurity.com/2026/04/scattered-spider-member-tylerb-pleads-guilty/"
+   "pages": "groups/scatteredspider.html",
+   "sourceUrl": "https://www.securityweek.com/last-of-five-defendants-sentenced-in-us-scattered-spider-hacking-case/",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Thalha Jubair",
@@ -2143,10 +2566,11 @@ window.ENFORCEMENT = {
    "sources": "UK NCA/CPS; DOJ (D.N.J.) complaint",
    "sanctions": "None",
    "reward": "None",
-   "status": "Pleaded guilty (UK) Jun 2026; awaiting UK sentencing; outstanding US charges",
+   "status": "Sentenced (UK) Jul 2026: 5.5 years; US charges outstanding",
    "confidence": "Confirmed",
    "pages": "groups/dragonforce.html",
-   "sourceUrl": "https://krebsonsecurity.com/2026/06/scattered-spider-hackers-plead-guilty-on-day-1-of-trial/"
+   "sourceUrl": "https://www.securityweek.com/two-scattered-spider-hackers-sentenced-to-jail-in-uk/",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Owen Flowers",
@@ -2156,10 +2580,11 @@ window.ENFORCEMENT = {
    "sources": "UK NCA/CPS",
    "sanctions": "None",
    "reward": "None",
-   "status": "Pleaded guilty (UK) Jun 2026; awaiting UK sentencing",
+   "status": "Sentenced (UK) Jul 2026: 5.5 years",
    "confidence": "Confirmed",
    "pages": "groups/dragonforce.html",
-   "sourceUrl": "https://krebsonsecurity.com/2026/06/scattered-spider-hackers-plead-guilty-on-day-1-of-trial/"
+   "sourceUrl": "https://www.securityweek.com/two-scattered-spider-hackers-sentenced-to-jail-in-uk/",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Peter Stokes",
@@ -2172,7 +2597,8 @@ window.ENFORCEMENT = {
    "status": "Extradited from Finland Jul 2026; in US custody pending trial",
    "confidence": "Confirmed",
    "pages": "None (Scattered Spider, no page)",
-   "sourceUrl": "https://www.justice.gov/opa/pr/alleged-member-criminal-cyber-hacking-group-scattered-spider-arrested-finland-and-extradited"
+   "sourceUrl": "https://www.justice.gov/opa/pr/alleged-member-criminal-cyber-hacking-group-scattered-spider-arrested-finland-and-extradited",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Timur Shakhmametov",
@@ -2185,7 +2611,8 @@ window.ENFORCEMENT = {
    "status": "At large; not reported among Russian Cryptex detainees",
    "confidence": "Confirmed",
    "pages": "exchanges/cryptex.html",
-   "sourceUrl": "https://www.justice.gov/usao-edva/pr/two-russian-nationals-charged-connection-operating-billion-dollar-money-laundering"
+   "sourceUrl": "https://www.justice.gov/usao-edva/pr/two-russian-nationals-charged-connection-operating-billion-dollar-money-laundering",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Roman Ostapenko",
@@ -2198,7 +2625,8 @@ window.ENFORCEMENT = {
    "status": "Arrested Dec 2024; indicted Jan 2025; custody status not publicly detailed",
    "confidence": "Confirmed (indictment)",
    "pages": "None (mixers, no page)",
-   "sourceUrl": "https://www.helpnetsecurity.com/2025/01/13/alleged-blender-sinbad-cryptomixer-operators-arrested-indicted/"
+   "sourceUrl": "https://www.helpnetsecurity.com/2025/01/13/alleged-blender-sinbad-cryptomixer-operators-arrested-indicted/",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Alexander Oleynik",
@@ -2211,7 +2639,8 @@ window.ENFORCEMENT = {
    "status": "Arrested Dec 2024; indicted Jan 2025; custody status not publicly detailed",
    "confidence": "Confirmed (indictment)",
    "pages": "None (mixers, no page)",
-   "sourceUrl": "https://www.helpnetsecurity.com/2025/01/13/alleged-blender-sinbad-cryptomixer-operators-arrested-indicted/"
+   "sourceUrl": "https://www.helpnetsecurity.com/2025/01/13/alleged-blender-sinbad-cryptomixer-operators-arrested-indicted/",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Anton Tarasov (mixer case)",
@@ -2224,7 +2653,8 @@ window.ENFORCEMENT = {
    "status": "At large",
    "confidence": "Confirmed",
    "pages": "None (mixers, no page)",
-   "sourceUrl": "https://www.helpnetsecurity.com/2025/01/13/alleged-blender-sinbad-cryptomixer-operators-arrested-indicted/"
+   "sourceUrl": "https://www.helpnetsecurity.com/2025/01/13/alleged-blender-sinbad-cryptomixer-operators-arrested-indicted/",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Ruslan Tkachuk",
@@ -2237,7 +2667,8 @@ window.ENFORCEMENT = {
    "status": "Arrested in Georgia Jun 2026; US extradition sought",
    "confidence": "Confirmed",
    "pages": "exchanges/audia6.html",
-   "sourceUrl": "https://thehackernews.com/2026/06/europol-disrupts-audia6-crypto.html"
+   "sourceUrl": "https://thehackernews.com/2026/06/europol-disrupts-audia6-crypto.html",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Alexander Ledenev",
@@ -2250,7 +2681,8 @@ window.ENFORCEMENT = {
    "status": "Arrested in Georgia Jun 2026; US extradition sought",
    "confidence": "Confirmed",
    "pages": "exchanges/audia6.html",
-   "sourceUrl": "https://thehackernews.com/2026/06/europol-disrupts-audia6-crypto.html"
+   "sourceUrl": "https://thehackernews.com/2026/06/europol-disrupts-audia6-crypto.html",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Maksim Makarov",
@@ -2263,7 +2695,8 @@ window.ENFORCEMENT = {
    "status": "Sanctioned; at large",
    "confidence": "Confirmed",
    "pages": "None (Aeza, candidate page)",
-   "sourceUrl": "https://home.treasury.gov/news/press-releases/sb0319"
+   "sourceUrl": "https://home.treasury.gov/news/press-releases/sb0319",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Ilya Zakirov",
@@ -2276,7 +2709,8 @@ window.ENFORCEMENT = {
    "status": "Sanctioned; at large",
    "confidence": "Confirmed",
    "pages": "None (Aeza, candidate page)",
-   "sourceUrl": "https://home.treasury.gov/news/press-releases/sb0319"
+   "sourceUrl": "https://home.treasury.gov/news/press-releases/sb0319",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Andrei Kozlov",
@@ -2289,7 +2723,8 @@ window.ENFORCEMENT = {
    "status": "Sanctioned; at large",
    "confidence": "Credible (role unclear)",
    "pages": "bphs/medialand.html",
-   "sourceUrl": "https://assets.publishing.service.gov.uk/media/691c8a5a0dcbf6343e9a29a3/Notice_Russia_191125.pdf"
+   "sourceUrl": "https://assets.publishing.service.gov.uk/media/691c8a5a0dcbf6343e9a29a3/Notice_Russia_191125.pdf",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Iurie Neculiti",
@@ -2302,7 +2737,8 @@ window.ENFORCEMENT = {
    "status": "Sanctioned; at large; firm rebranded to evade (the.hosting)",
    "confidence": "Confirmed",
    "pages": "bphs/stark.html",
-   "sourceUrl": "https://krebsonsecurity.com/2025/09/bulletproof-host-stark-industries-evades-eu-sanctions/"
+   "sourceUrl": "https://krebsonsecurity.com/2025/09/bulletproof-host-stark-industries-evades-eu-sanctions/",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Ivan Neculiti",
@@ -2315,7 +2751,8 @@ window.ENFORCEMENT = {
    "status": "Sanctioned; at large",
    "confidence": "Confirmed",
    "pages": "bphs/stark.html",
-   "sourceUrl": "https://krebsonsecurity.com/2025/09/bulletproof-host-stark-industries-evades-eu-sanctions/"
+   "sourceUrl": "https://krebsonsecurity.com/2025/09/bulletproof-host-stark-industries-evades-eu-sanctions/",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Igor Gorin",
@@ -2328,7 +2765,8 @@ window.ENFORCEMENT = {
    "status": "Sanctioned; at large",
    "confidence": "Confirmed",
    "pages": "exchanges/post-garantex-network.html",
-   "sourceUrl": "https://www.gov.uk/government/publications/list-of-russia-sanctions-designations-26-may-2026"
+   "sourceUrl": "https://www.gov.uk/government/publications/list-of-russia-sanctions-designations-26-may-2026",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Liran Cohen",
@@ -2341,7 +2779,8 @@ window.ENFORCEMENT = {
    "status": "Sanctioned; at large",
    "confidence": "Confirmed",
    "pages": "exchanges/post-garantex-network.html",
-   "sourceUrl": "https://www.gov.uk/government/publications/list-of-russia-sanctions-designations-26-may-2026"
+   "sourceUrl": "https://www.gov.uk/government/publications/list-of-russia-sanctions-designations-26-may-2026",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Irina Akopyan",
@@ -2354,7 +2793,8 @@ window.ENFORCEMENT = {
    "status": "Sanctioned; at large",
    "confidence": "Confirmed",
    "pages": "exchanges/post-garantex-network.html",
-   "sourceUrl": "https://www.gov.uk/government/publications/list-of-russia-sanctions-designations-26-may-2026"
+   "sourceUrl": "https://www.gov.uk/government/publications/list-of-russia-sanctions-designations-26-may-2026",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Leonid Shumakov",
@@ -2367,7 +2807,8 @@ window.ENFORCEMENT = {
    "status": "Sanctioned; at large",
    "confidence": "Confirmed",
    "pages": "exchanges/post-garantex-network.html",
-   "sourceUrl": "https://www.gov.uk/government/news/uk-targets-sanctions-circumvention-and-crypto-networks-exploited-by-russia"
+   "sourceUrl": "https://www.gov.uk/government/news/uk-targets-sanctions-circumvention-and-crypto-networks-exploited-by-russia",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Zhanyshbek Uulu Nazarbek",
@@ -2380,7 +2821,8 @@ window.ENFORCEMENT = {
    "status": "Sanctioned; at large",
    "confidence": "Confirmed",
    "pages": "exchanges/post-garantex-network.html",
-   "sourceUrl": "https://www.gov.uk/government/news/uk-targets-sanctions-circumvention-and-crypto-networks-exploited-by-russia"
+   "sourceUrl": "https://www.gov.uk/government/news/uk-targets-sanctions-circumvention-and-crypto-networks-exploited-by-russia",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Kantemir Chalbayev",
@@ -2393,7 +2835,8 @@ window.ENFORCEMENT = {
    "status": "Sanctioned; at large",
    "confidence": "Confirmed",
    "pages": "exchanges/post-garantex-network.html",
-   "sourceUrl": "https://www.gov.uk/government/news/uk-targets-sanctions-circumvention-and-crypto-networks-exploited-by-russia"
+   "sourceUrl": "https://www.gov.uk/government/news/uk-targets-sanctions-circumvention-and-crypto-networks-exploited-by-russia",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Artem Zayets",
@@ -2406,7 +2849,8 @@ window.ENFORCEMENT = {
    "status": "Convicted (Russia) Oct 2024: 4.5 years",
    "confidence": "Confirmed",
    "pages": "None (REvil, no page)",
-   "sourceUrl": "https://securityaffairs.com/170287/cyber-crime/revil-ransomware-group-member-sentenced.html"
+   "sourceUrl": "https://securityaffairs.com/170287/cyber-crime/revil-ransomware-group-member-sentenced.html",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Alexei Malozemov",
@@ -2419,7 +2863,8 @@ window.ENFORCEMENT = {
    "status": "Convicted (Russia) Oct 2024: 5 years",
    "confidence": "Confirmed",
    "pages": "None (REvil, no page)",
-   "sourceUrl": "https://securityaffairs.com/170287/cyber-crime/revil-ransomware-group-member-sentenced.html"
+   "sourceUrl": "https://securityaffairs.com/170287/cyber-crime/revil-ransomware-group-member-sentenced.html",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Ruslan Khansvyarov",
@@ -2432,7 +2877,8 @@ window.ENFORCEMENT = {
    "status": "Convicted (Russia) Oct 2024: 5.5 years",
    "confidence": "Confirmed",
    "pages": "None (REvil, no page)",
-   "sourceUrl": "https://securityaffairs.com/170287/cyber-crime/revil-ransomware-group-member-sentenced.html"
+   "sourceUrl": "https://securityaffairs.com/170287/cyber-crime/revil-ransomware-group-member-sentenced.html",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Daniil Puzyrevsky",
@@ -2445,7 +2891,8 @@ window.ENFORCEMENT = {
    "status": "Convicted (Russia) Oct 2024: 6 years",
    "confidence": "Confirmed",
    "pages": "None (REvil, no page)",
-   "sourceUrl": "https://securityaffairs.com/170287/cyber-crime/revil-ransomware-group-member-sentenced.html"
+   "sourceUrl": "https://securityaffairs.com/170287/cyber-crime/revil-ransomware-group-member-sentenced.html",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Andrei Bessonov",
@@ -2458,7 +2905,8 @@ window.ENFORCEMENT = {
    "status": "Convicted (Russia) Jun 2025; released for time served",
    "confidence": "Confirmed",
    "pages": "None (REvil, no page)",
-   "sourceUrl": "https://therecord.media/revil-cybercrime-gang-members-released-russia"
+   "sourceUrl": "https://therecord.media/revil-cybercrime-gang-members-released-russia",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Mikhail Golovachuk",
@@ -2471,7 +2919,8 @@ window.ENFORCEMENT = {
    "status": "Convicted (Russia) Jun 2025; released for time served",
    "confidence": "Confirmed",
    "pages": "None (REvil, no page)",
-   "sourceUrl": "https://therecord.media/revil-cybercrime-gang-members-released-russia"
+   "sourceUrl": "https://therecord.media/revil-cybercrime-gang-members-released-russia",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Roman Muromsky",
@@ -2484,7 +2933,8 @@ window.ENFORCEMENT = {
    "status": "Convicted (Russia) Jun 2025; released for time served",
    "confidence": "Confirmed",
    "pages": "None (REvil, no page)",
-   "sourceUrl": "https://therecord.media/revil-cybercrime-gang-members-released-russia"
+   "sourceUrl": "https://therecord.media/revil-cybercrime-gang-members-released-russia",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Dmitry Korotayev",
@@ -2497,7 +2947,8 @@ window.ENFORCEMENT = {
    "status": "Convicted (Russia) Jun 2025; released for time served",
    "confidence": "Confirmed",
    "pages": "None (REvil, no page)",
-   "sourceUrl": "https://therecord.media/revil-cybercrime-gang-members-released-russia"
+   "sourceUrl": "https://therecord.media/revil-cybercrime-gang-members-released-russia",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Ryan Goldberg",
@@ -2510,7 +2961,8 @@ window.ENFORCEMENT = {
    "status": "Sentenced Apr 2026",
    "confidence": "Confirmed",
    "pages": "None (ALPHV, no page)",
-   "sourceUrl": "https://www.justice.gov/opa/pr/two-americans-who-attacked-multiple-us-victims-using-alphv-blackcat-ransomware-sentenced"
+   "sourceUrl": "https://www.justice.gov/opa/pr/two-americans-who-attacked-multiple-us-victims-using-alphv-blackcat-ransomware-sentenced",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Kevin Martin",
@@ -2523,7 +2975,8 @@ window.ENFORCEMENT = {
    "status": "Sentenced Apr 2026",
    "confidence": "Confirmed",
    "pages": "None (ALPHV, no page)",
-   "sourceUrl": "https://www.justice.gov/opa/pr/two-americans-who-attacked-multiple-us-victims-using-alphv-blackcat-ransomware-sentenced"
+   "sourceUrl": "https://www.justice.gov/opa/pr/two-americans-who-attacked-multiple-us-victims-using-alphv-blackcat-ransomware-sentenced",
+   "domesticStatus": "Not checked"
   },
   {
    "name": "Angelo Martino",
@@ -2533,10 +2986,445 @@ window.ENFORCEMENT = {
    "sources": "DOJ",
    "sanctions": "None",
    "reward": "None",
-   "status": "Pleaded guilty Apr 2026; sentencing Jul 9, 2026",
+   "status": "Sentenced Jul 2026: 70 months",
    "confidence": "Confirmed",
-   "pages": "None (ALPHV, no page)",
-   "sourceUrl": "https://cyberscoop.com/digitalmint-ransomware-negotiator-angelo-martino-guilty-plea/"
+   "pages": "groups/alphv.html",
+   "sourceUrl": "https://securityaffairs.com/195081/cyber-crime/former-ransomware-negotiator-sentenced-to-70-months-in-prison-for-secretly-helping-blackcat-gang.html",
+   "domesticStatus": "Not checked"
+  },
+  {
+   "name": "Evgenii Ptitsyn",
+   "aliases": "derxan, zimmermanx",
+   "category": "Operator / Leadership",
+   "affiliation": "Phobos (administrator); 8Base ecosystem",
+   "sources": "DOJ (D. Md.)",
+   "sanctions": "None reported",
+   "reward": "None reported",
+   "status": "Pleaded guilty Mar 2026; sentencing was set for 15 Jul 2026, outcome not found in public reporting (checked Dec 2026)",
+   "confidence": "Confirmed",
+   "pages": "groups/8base.html",
+   "sourceUrl": "https://www.justice.gov/opa/pr/phobos-ransomware-administrator-pleads-guilty",
+   "domesticStatus": "Not checked"
+  },
+  {
+   "name": "Roman Berezhnoy",
+   "aliases": "",
+   "category": "Operator / Leadership",
+   "affiliation": "8Base / Phobos",
+   "sources": "DOJ (D. Md.), Europol",
+   "sanctions": "None reported",
+   "reward": "None reported",
+   "status": "Arrested Phuket Feb 2025; extradition status unreported",
+   "confidence": "Confirmed (arrest); status UNVERIFIED",
+   "pages": "groups/8base.html",
+   "sourceUrl": "https://www.justice.gov/opa/pr/phobos-ransomware-affiliates-arrested-coordinated-international-disruption",
+   "domesticStatus": "Not checked"
+  },
+  {
+   "name": "Egor Nikolaevich Glebov",
+   "aliases": "",
+   "category": "Operator / Leadership",
+   "affiliation": "8Base / Phobos",
+   "sources": "DOJ (D. Md.), Europol",
+   "sanctions": "None reported",
+   "reward": "None reported",
+   "status": "Arrested Phuket Feb 2025; extradition status unreported",
+   "confidence": "Confirmed (arrest); status UNVERIFIED",
+   "pages": "groups/8base.html",
+   "sourceUrl": "https://www.justice.gov/opa/pr/phobos-ransomware-affiliates-arrested-coordinated-international-disruption",
+   "domesticStatus": "Not checked"
+  },
+  {
+   "name": "Maksim Evgeniyevich Voronin",
+   "aliases": "",
+   "category": "Malware developer",
+   "affiliation": "LummaC2 (developer / distributor / seller)",
+   "sources": "EU Council, UK FCDO",
+   "sanctions": "EU + UK (Jul 2026)",
+   "reward": "None",
+   "status": "At large",
+   "confidence": "Confirmed",
+   "pages": "None (Lumma candidate page)",
+   "sourceUrl": "https://www.consilium.europa.eu/en/press/press-releases/2026/07/13/russian-cyber-attacks-and-destabilising-activities-council-sanctions-nine-individuals-and-four-entities/",
+   "domesticStatus": "Not on RU MVD wanted list (checked Oct 2026)"
+  },
+  {
+   "name": "Maksim Aleksandrovich Gordienko",
+   "aliases": "",
+   "category": "Malware developer",
+   "affiliation": "LummaC2 (developer / distributor / seller)",
+   "sources": "EU Council, UK FCDO",
+   "sanctions": "EU + UK (Jul 2026)",
+   "reward": "None",
+   "status": "At large",
+   "confidence": "Confirmed",
+   "pages": "None (Lumma candidate page)",
+   "sourceUrl": "https://www.consilium.europa.eu/en/press/press-releases/2026/07/13/russian-cyber-attacks-and-destabilising-activities-council-sanctions-nine-individuals-and-four-entities/",
+   "domesticStatus": "Not on RU MVD wanted list (checked Oct 2026)"
+  },
+  {
+   "name": "Marat Shaigovich Zhurkin",
+   "aliases": "",
+   "category": "Malware developer",
+   "affiliation": "Lumma Stealer (linked; UK-only designee)",
+   "sources": "UK FCDO",
+   "sanctions": "UK (Jul 2026)",
+   "reward": "None",
+   "status": "At large",
+   "confidence": "Confirmed",
+   "pages": "None (Lumma candidate page)",
+   "sourceUrl": "https://www.gov.uk/government/news/uk-and-eu-strike-russian-cyber-networks-with-new-sanctions",
+   "domesticStatus": "Not on RU MVD wanted list (checked Oct 2026)"
+  },
+  {
+   "name": "Yuliya Vladimirovna Pankratova",
+   "aliases": "",
+   "category": "Hacktivist leadership",
+   "affiliation": "CARR (leader); Z-Pentest-linked",
+   "sources": "OFAC, EU Council, UK FCDO",
+   "sanctions": "OFAC (Jul 2024); EU + UK (Jul 2026)",
+   "reward": "None",
+   "status": "At large",
+   "confidence": "Confirmed",
+   "pages": "None (CARR candidate page)",
+   "sourceUrl": "https://www.consilium.europa.eu/en/press/press-releases/2026/07/13/russian-cyber-attacks-and-destabilising-activities-council-sanctions-nine-individuals-and-four-entities/",
+   "domesticStatus": "Not on RU MVD wanted list (checked Oct 2026)"
+  },
+  {
+   "name": "Denis Olegovich Degtyarenko",
+   "aliases": "",
+   "category": "Hacktivist",
+   "affiliation": "CARR (primary hacker); Z-Pentest-linked",
+   "sources": "OFAC, EU Council, UK FCDO",
+   "sanctions": "OFAC (Jul 2024); EU + UK (Jul 2026)",
+   "reward": "None",
+   "status": "At large",
+   "confidence": "Confirmed",
+   "pages": "None (CARR candidate page)",
+   "sourceUrl": "https://www.consilium.europa.eu/en/press/press-releases/2026/07/13/russian-cyber-attacks-and-destabilising-activities-council-sanctions-nine-individuals-and-four-entities/",
+   "domesticStatus": "Not on RU MVD wanted list (checked Oct 2026)"
+  },
+  {
+   "name": "Evgeniy Viktorovich Bashev",
+   "aliases": "",
+   "category": "State-linked enabler",
+   "affiliation": "GRU Unit 29155; owner of LLC Impuls; facilitated WhisperGate campaign",
+   "sources": "EU Council, UK FCDO",
+   "sanctions": "EU + UK (Jul 2026)",
+   "reward": "None",
+   "status": "At large",
+   "confidence": "Confirmed",
+   "pages": "None (no page)",
+   "sourceUrl": "https://www.consilium.europa.eu/en/press/press-releases/2026/07/13/russian-cyber-attacks-and-destabilising-activities-council-sanctions-nine-individuals-and-four-entities/",
+   "domesticStatus": "Not on RU MVD wanted list (checked Oct 2026)"
+  },
+  {
+   "name": "Dmytro Rashevskyi",
+   "aliases": "Maksim Sorin, Roman Chabanenko",
+   "category": "Infrastructure enabler",
+   "affiliation": "First VPN Service (1VPNS) administrator",
+   "sources": "OFAC",
+   "sanctions": "OFAC (Jul 2026)",
+   "reward": "None",
+   "status": "At large",
+   "confidence": "Confirmed",
+   "pages": "None (no page)",
+   "sourceUrl": "https://home.treasury.gov/news/press-releases/sb0559",
+   "domesticStatus": "Not on RU MVD wanted list (checked Oct 2026)"
+  },
+  {
+   "name": "Yevgeniy Vladimirovich Silayev",
+   "aliases": "Yegeniy (Treasury release spelling)",
+   "category": "Infrastructure enabler",
+   "affiliation": "Cryptor provider to ransomware operators; Belarusian national",
+   "sources": "OFAC",
+   "sanctions": "OFAC (Jul 2026)",
+   "reward": "None",
+   "status": "At large",
+   "confidence": "Confirmed",
+   "pages": "None (no page)",
+   "sourceUrl": "https://home.treasury.gov/news/press-releases/sb0559",
+   "domesticStatus": "Not on RU MVD or Belarus MVD wanted lists (checked Oct 2026)"
+  },
+  {
+   "name": "Vyacheslav Stanislavovich Stafeyev",
+   "aliases": "",
+   "category": "State actor (GRU)",
+   "affiliation": "GRU senior leadership; directs cyber and hybrid threat operations",
+   "sources": "UK FCDO",
+   "sanctions": "UK (Jul 2026)",
+   "reward": "None",
+   "status": "At large",
+   "confidence": "Confirmed",
+   "pages": "None (no page)",
+   "sourceUrl": "https://www.gov.uk/government/news/uk-and-eu-strike-russian-cyber-networks-with-new-sanctions",
+   "domesticStatus": "Not on RU MVD wanted list (checked Oct 2026)"
+  },
+  {
+   "name": "Ivan Alekseyevich Senin",
+   "aliases": "",
+   "category": "State actor (GRU)",
+   "affiliation": "GRU senior leadership; directs cyber and hybrid threat operations",
+   "sources": "UK FCDO",
+   "sanctions": "UK (Jul 2026)",
+   "reward": "None",
+   "status": "At large",
+   "confidence": "Confirmed",
+   "pages": "None (no page)",
+   "sourceUrl": "https://www.gov.uk/government/news/uk-and-eu-strike-russian-cyber-networks-with-new-sanctions",
+   "domesticStatus": "Not on RU MVD wanted list (checked Oct 2026)"
+  },
+  {
+   "name": "Ivan Sergeyevich Kasyanenko",
+   "aliases": "",
+   "category": "State actor (GRU)",
+   "affiliation": "GRU SSD deputy commander; principal organiser and supervisor of Unit 29155 activities",
+   "sources": "EU Council, UK FCDO",
+   "sanctions": "EU + UK (Jul 2026; EU under destabilising regime)",
+   "reward": "None",
+   "status": "At large",
+   "confidence": "Confirmed",
+   "pages": "None (no page)",
+   "sourceUrl": "https://www.consilium.europa.eu/en/press/press-releases/2026/07/13/russian-cyber-attacks-and-destabilising-activities-council-sanctions-nine-individuals-and-four-entities/",
+   "domesticStatus": "Not on RU MVD wanted list (checked Oct 2026)"
+  },
+  {
+   "name": "Aleksandr Vladimirovich Shepelev",
+   "aliases": "",
+   "category": "State-linked (GRU)",
+   "affiliation": "GRU Unit 29155-linked (per FCDO notice grouping)",
+   "sources": "UK FCDO",
+   "sanctions": "UK (Jul 2026)",
+   "reward": "None",
+   "status": "At large",
+   "confidence": "Confirmed designation; role per FCDO grouping",
+   "pages": "None (no page)",
+   "sourceUrl": "https://www.gov.uk/government/news/uk-and-eu-strike-russian-cyber-networks-with-new-sanctions",
+   "domesticStatus": "Not on RU MVD wanted list (checked Oct 2026)"
+  },
+  {
+   "name": "Roman Aleksandrovich Puntus",
+   "aliases": "",
+   "category": "State-linked (GRU)",
+   "affiliation": "GRU Unit 29155-linked (per FCDO notice grouping)",
+   "sources": "UK FCDO",
+   "sanctions": "UK (Jul 2026)",
+   "reward": "None",
+   "status": "At large",
+   "confidence": "Confirmed designation; role per FCDO grouping",
+   "pages": "None (no page)",
+   "sourceUrl": "https://www.gov.uk/government/news/uk-and-eu-strike-russian-cyber-networks-with-new-sanctions",
+   "domesticStatus": "Not on RU MVD wanted list (checked Oct 2026)"
+  },
+  {
+   "name": "Dmitriy Aleksandrovich Voronov",
+   "aliases": "",
+   "category": "State-linked (GRU)",
+   "affiliation": "GRU Unit 29155-linked (per FCDO notice grouping)",
+   "sources": "UK FCDO",
+   "sanctions": "UK (Jul 2026)",
+   "reward": "None",
+   "status": "At large",
+   "confidence": "Confirmed designation; role per FCDO grouping",
+   "pages": "None (no page)",
+   "sourceUrl": "https://www.gov.uk/government/news/uk-and-eu-strike-russian-cyber-networks-with-new-sanctions",
+   "domesticStatus": "Not on RU MVD wanted list (checked Oct 2026)"
+  },
+  {
+   "name": "Sultan Omarovich Omarov",
+   "aliases": "",
+   "category": "State-linked proxy",
+   "affiliation": "Russian Intelligence Services-linked proxy network (per FCDO notice grouping)",
+   "sources": "UK FCDO",
+   "sanctions": "UK (Jul 2026)",
+   "reward": "None",
+   "status": "At large",
+   "confidence": "Confirmed designation; role per FCDO grouping",
+   "pages": "None (no page)",
+   "sourceUrl": "https://www.gov.uk/government/news/uk-and-eu-strike-russian-cyber-networks-with-new-sanctions",
+   "domesticStatus": "Not on RU MVD wanted list (checked Oct 2026)"
+  },
+  {
+   "name": "Aleksandr Klimovich Kan",
+   "aliases": "",
+   "category": "Influence operations",
+   "affiliation": "Rybar LLC (directors, senior management, content designers)",
+   "sources": "UK FCDO",
+   "sanctions": "UK (Jul 2026)",
+   "reward": "None",
+   "status": "At large",
+   "confidence": "Confirmed",
+   "pages": "None (no page)",
+   "sourceUrl": "https://www.gov.uk/government/news/uk-and-eu-strike-russian-cyber-networks-with-new-sanctions",
+   "domesticStatus": "Not on RU MVD wanted list (checked Oct 2026)"
+  },
+  {
+   "name": "Tatiana Petrovna Kosterova",
+   "aliases": "",
+   "category": "Influence operations",
+   "affiliation": "Rybar LLC (directors, senior management, content designers)",
+   "sources": "UK FCDO",
+   "sanctions": "UK (Jul 2026)",
+   "reward": "None",
+   "status": "At large",
+   "confidence": "Confirmed",
+   "pages": "None (no page)",
+   "sourceUrl": "https://www.gov.uk/government/news/uk-and-eu-strike-russian-cyber-networks-with-new-sanctions",
+   "domesticStatus": "Not on RU MVD wanted list (checked Oct 2026)"
+  },
+  {
+   "name": "Olga Sergeevna Kuznetsova",
+   "aliases": "",
+   "category": "Influence operations",
+   "affiliation": "Rybar LLC (directors, senior management, content designers)",
+   "sources": "UK FCDO",
+   "sanctions": "UK (Jul 2026)",
+   "reward": "None",
+   "status": "At large",
+   "confidence": "Confirmed",
+   "pages": "None (no page)",
+   "sourceUrl": "https://www.gov.uk/government/news/uk-and-eu-strike-russian-cyber-networks-with-new-sanctions",
+   "domesticStatus": "Not on RU MVD wanted list (checked Oct 2026)"
+  },
+  {
+   "name": "Natalia Vitalyevna Chebotaeva",
+   "aliases": "",
+   "category": "Influence operations",
+   "affiliation": "Rybar LLC (directors, senior management, content designers)",
+   "sources": "UK FCDO",
+   "sanctions": "UK (Jul 2026)",
+   "reward": "None",
+   "status": "At large",
+   "confidence": "Confirmed",
+   "pages": "None (no page)",
+   "sourceUrl": "https://www.gov.uk/government/news/uk-and-eu-strike-russian-cyber-networks-with-new-sanctions",
+   "domesticStatus": "Not on RU MVD wanted list (checked Oct 2026)"
+  },
+  {
+   "name": "Evgeniia Aleksandrovna Grebneva",
+   "aliases": "",
+   "category": "Influence operations",
+   "affiliation": "Rybar LLC (directors, senior management, content designers)",
+   "sources": "UK FCDO",
+   "sanctions": "UK (Jul 2026)",
+   "reward": "None",
+   "status": "At large",
+   "confidence": "Confirmed",
+   "pages": "None (no page)",
+   "sourceUrl": "https://www.gov.uk/government/news/uk-and-eu-strike-russian-cyber-networks-with-new-sanctions",
+   "domesticStatus": "Not on RU MVD wanted list (checked Oct 2026)"
+  },
+  {
+   "name": "Maksim Vitalyevich Matveev",
+   "aliases": "",
+   "category": "Influence operations",
+   "affiliation": "Rybar LLC (directors, senior management, content designers)",
+   "sources": "UK FCDO",
+   "sanctions": "UK (Jul 2026)",
+   "reward": "None",
+   "status": "At large",
+   "confidence": "Confirmed",
+   "pages": "None (no page)",
+   "sourceUrl": "https://www.gov.uk/government/news/uk-and-eu-strike-russian-cyber-networks-with-new-sanctions",
+   "domesticStatus": "Not on RU MVD wanted list (checked Oct 2026)"
+  },
+  {
+   "name": "Aleksandr Igorevich Minin",
+   "aliases": "",
+   "category": "Influence operations",
+   "affiliation": "Rybar LLC (directors, senior management, content designers)",
+   "sources": "UK FCDO",
+   "sanctions": "UK (Jul 2026)",
+   "reward": "None",
+   "status": "At large",
+   "confidence": "Confirmed",
+   "pages": "None (no page)",
+   "sourceUrl": "https://www.gov.uk/government/news/uk-and-eu-strike-russian-cyber-networks-with-new-sanctions",
+   "domesticStatus": "Not on RU MVD wanted list (checked Oct 2026)"
+  },
+  {
+   "name": "Daria Rosliakova",
+   "aliases": "",
+   "category": "Influence operations",
+   "affiliation": "Rybar LLC (directors, senior management, content designers)",
+   "sources": "UK FCDO",
+   "sanctions": "UK (Jul 2026)",
+   "reward": "None",
+   "status": "At large",
+   "confidence": "Confirmed",
+   "pages": "None (no page)",
+   "sourceUrl": "https://www.gov.uk/government/news/uk-and-eu-strike-russian-cyber-networks-with-new-sanctions",
+   "domesticStatus": "Not on RU MVD wanted list (checked Oct 2026)"
+  },
+  {
+   "name": "Valeriia Vladimirovna Zvinchuk",
+   "aliases": "",
+   "category": "Influence operations",
+   "affiliation": "Rybar LLC (directors, senior management, content designers)",
+   "sources": "UK FCDO",
+   "sanctions": "UK (Jul 2026)",
+   "reward": "None",
+   "status": "At large",
+   "confidence": "Confirmed",
+   "pages": "None (no page)",
+   "sourceUrl": "https://www.gov.uk/government/news/uk-and-eu-strike-russian-cyber-networks-with-new-sanctions",
+   "domesticStatus": "Not on RU MVD wanted list (checked Oct 2026)"
+  },
+  {
+   "name": "Denis Valeryevich Vulf",
+   "aliases": "",
+   "category": "Influence operations",
+   "affiliation": "Rybar LLC (directors, senior management, content designers)",
+   "sources": "UK FCDO",
+   "sanctions": "UK (Jul 2026)",
+   "reward": "None",
+   "status": "At large",
+   "confidence": "Confirmed",
+   "pages": "None (no page)",
+   "sourceUrl": "https://www.gov.uk/government/news/uk-and-eu-strike-russian-cyber-networks-with-new-sanctions",
+   "domesticStatus": "Not on RU MVD wanted list (checked Oct 2026)"
+  },
+  {
+   "name": "Maksim Silnikau",
+   "aliases": "",
+   "category": "Operator / Leadership / Affiliate",
+   "affiliation": "Ransom Cartel (creator and administrator)",
+   "sources": "DOJ (E.D. Va.)",
+   "sanctions": "None",
+   "reward": "None",
+   "status": "Sentenced Aug 2026: 16 years",
+   "confidence": "Confirmed",
+   "pages": "None (no page)",
+   "sourceUrl": "https://www.justice.gov/usao-edva/pr/belarusian-leader-international-ransomware-scheme-known-ransom-cartel-sentenced-16",
+   "domesticStatus": "Not checked"
+  },
+  {
+   "name": "Pepijn van der Stap",
+   "aliases": "",
+   "category": "Operator / Leadership / Affiliate",
+   "affiliation": "ShinyHunters (alleged; the group denies any link)",
+   "sources": "Dutch Police, FBI",
+   "sanctions": "None",
+   "reward": "None",
+   "status": "Arrested (Netherlands) Sep 2026; pre-trial at last report",
+   "confidence": "Confirmed (arrest); role alleged",
+   "pages": "groups/shinyhunters.html",
+   "sourceUrl": "https://krebsonsecurity.com/2026/09/dutch-police-arrest-reformed-hacker-in-shiny-hunters-investigation/",
+   "domesticStatus": "Not checked"
+  },
+  {
+   "name": "Roman Khlynovskiy",
+   "aliases": "",
+   "category": "Operator / Leadership / Affiliate",
+   "affiliation": "8-Digits Team (alleged INC and Lynx affiliate)",
+   "sources": "DOJ (E.D. Tenn.)",
+   "sanctions": "None",
+   "reward": "None",
+   "status": "Extradited from Italy; in US custody; trial set for 19 Jan 2027",
+   "confidence": "Confirmed (extradition); charges not proven",
+   "pages": "groups/lynx.html",
+   "sourceUrl": "https://www.justice.gov/usao-edtn/pr/alleged-member-8-digits-team-ransomware-group-extradited-italy-role-major-data",
+   "domesticStatus": "Not checked"
   }
  ],
  "entities": [
@@ -2566,7 +3454,7 @@ window.ENFORCEMENT = {
    "page": "groups/conti.html",
    "sanctions": "US/UK Trickbot designations: 7 (Feb 2023) + 11 (Sep 2023)",
    "leActions": "Operation Endgame phases (2024-2026, Trickbot infra); BKA identified Stern as Vitaly Kovalev (May 2025); Vardanyan extradition (Jun 2025); Lytvynenko extradition + plea (2025-2026); Zolotarjovs sentenced (Jul 2025)",
-   "prosecutions": "18 sanctioned members at large; Kovalev at large; convictions: Zolotarjovs, Lytvynenko (pending sentencing)",
+   "prosecutions": "18 sanctioned members at large; Kovalev at large; Zolotarjovs, Lytvynenko and Vardanyan sentenced",
    "opStatus": "Dissolved 2022; successor brands and members remain active",
    "source": "https://home.treasury.gov/news/press-releases/jy1714"
   },
@@ -2585,19 +3473,19 @@ window.ENFORCEMENT = {
    "type": "Ransomware group",
    "page": "groups/akira.html",
    "sanctions": "No designation",
-   "leActions": "None; FBI victim-reporting solicitation only",
-   "prosecutions": "None",
-   "opStatus": "Fully active; explicit enforcement gap (TRM: no sanctions, indictments or disruption as of Mar 2026)",
-   "source": "https://www.trmlabs.com/resources/intel-library/akira"
+   "leActions": "Operation Dystopia (Dec 2026): 300+ servers and domains seized or disrupted, about $3M seized",
+   "prosecutions": "No member charged; one suspected hosting provider arrested in Romania",
+   "opStatus": "Disrupted Dec 2026; still posting victims",
+   "source": "https://www.justice.gov/opa/pr/us-and-foreign-partners-disrupt-one-worlds-largest-ransomware-networks"
   },
   {
    "entity": "Qilin",
    "type": "Ransomware group",
    "page": "groups/qilin.html",
    "sanctions": "No designation",
-   "leActions": "None",
-   "prosecutions": "None",
-   "opStatus": "Most active RaaS of 2025-2026 (500+ victims in 2026); leading enforcement gap; cartel with LockBit 5.0 and DragonForce",
+   "leActions": "One alleged core member handed from Japan to Germany (Oct 2026)",
+   "prosecutions": "One unnamed suspect in German custody",
+   "opStatus": "Active; no sanctions, no US charges and no action against its infrastructure",
    "source": "https://thehackernews.com/2025/10/lockbit-qilin-and-dragonforce-join.html"
   },
   {
@@ -2606,7 +3494,7 @@ window.ENFORCEMENT = {
    "page": "groups/royal.html",
    "sanctions": "No designation",
    "leActions": "Operation Checkmate (Jul 2025): leak/negotiation sites and 4 servers seized, $1.09M crypto seized",
-   "prosecutions": "None named",
+   "prosecutions": "Four unnamed members of the Chaos crew charged in Ukraine (Nov 2026)",
    "opStatus": "Degraded; assessed partial re-formation as Chaos",
    "source": "https://www.bleepingcomputer.com/news/security/law-enforcement-seizes-blacksuit-ransomware-leak-sites/"
   },
@@ -2616,7 +3504,7 @@ window.ENFORCEMENT = {
    "page": "groups/dragonforce.html",
    "sanctions": "No designation",
    "leActions": "Indirect only: Scattered Spider arrests and UK prosecutions (2025-2026) for attacks deploying DragonForce",
-   "prosecutions": "Jubair, Flowers pleaded guilty (UK) Jun 2026; Urban, Buchanan, Stokes prosecuted (US)",
+   "prosecutions": "Jubair and Flowers sentenced (UK, Jul 2026); Urban and Buchanan sentenced (US); Stokes awaiting trial",
    "opStatus": "Active; cartel model expanding",
    "source": "https://www.nationalcrimeagency.gov.uk/news/retail-cyber-attacks-nca-arrest-four-for-attacks-on-m-s-co-op-and-harrods"
   },
@@ -2626,9 +3514,9 @@ window.ENFORCEMENT = {
    "page": "groups/lynx.html",
    "sanctions": "No designation",
    "leActions": "None",
-   "prosecutions": "None",
-   "opStatus": "Active; enforcement gap",
-   "source": "None found"
+   "prosecutions": "Khlynovskiy, alleged INC and Lynx affiliate, extradited from Italy (Nov 2026)",
+   "opStatus": "INC active; Lynx brand quiet since Aug 2026",
+   "source": "https://www.justice.gov/usao-edtn/pr/alleged-member-8-digits-team-ransomware-group-extradited-italy-role-major-data"
   },
   {
    "entity": "NightSpire",
@@ -2703,10 +3591,10 @@ window.ENFORCEMENT = {
   {
    "entity": "Phobos / 8Base",
    "type": "Ransomware group",
-   "page": "None (candidate page)",
+   "page": "groups/8base.html",
    "sanctions": "No designation",
    "leActions": "Operation Phobos Aetor (Feb 2025): 4 arrests Thailand, leak site + 27 servers seized",
-   "prosecutions": "Ptitsyn pleaded guilty (sentencing Jul 2026); Berezhnoy, Glebov in Thai custody",
+   "prosecutions": "Ptitsyn pleaded guilty, sentence not found in public reporting; Berezhnoy and Glebov arrested in Thailand, later status unreported",
    "opStatus": "Dismantled",
    "source": "https://www.justice.gov/opa/pr/phobos-ransomware-affiliates-arrested-coordinated-international-disruption"
   },
@@ -2723,10 +3611,10 @@ window.ENFORCEMENT = {
   {
    "entity": "Scattered Spider",
    "type": "Extortion collective (EN-speaking, DragonForce partner)",
-   "page": "None (candidate page)",
+   "page": "groups/scatteredspider.html",
    "sanctions": "No designation",
    "leActions": "NCA retail arrests (Jul 2025); Jubair/Flowers charges + pleas (2025-2026); Urban sentenced; Buchanan plea; Stokes extradited",
-   "prosecutions": "5+ members convicted or in custody across US/UK",
+   "prosecutions": "Jubair and Flowers sentenced (UK); Buchanan, Urban and three others sentenced (US); Stokes awaiting trial",
    "opStatus": "Heavily disrupted; western members reachable by law enforcement, unlike RU/CIS core groups",
    "source": "https://krebsonsecurity.com/2026/06/scattered-spider-hackers-plead-guilty-on-day-1-of-trial/"
   },
@@ -2744,7 +3632,7 @@ window.ENFORCEMENT = {
    "entity": "Grinex / A7A5 / Meer network",
    "type": "Exchange network (Garantex successor)",
    "page": "exchanges/post-garantex-network.html",
-   "sanctions": "OFAC (Aug 2025); UK (Aug 2025); EU 19th package (Oct 2025); EU 20th package (Apr 2026); UK A7 package (May 2026)",
+   "sanctions": "OFAC (Aug 2025); UK (Aug 2025); EU 19th package (Oct 2025); EU 20th package (Apr 2026); UK A7 package (May 2026); OFAC A7 Network designation (Oct 2026); UK payment-firm listings (Oct 2026); EU 22nd package (Dec 2026)",
    "leActions": "Grinex drained ~$13.7M and suspended (Apr 2026, unattributed)",
    "prosecutions": "Individuals sanctioned across UK/US packages",
    "opStatus": "Grinex suspended; A7A5 rails under full EU transaction ban",
@@ -2764,40 +3652,40 @@ window.ENFORCEMENT = {
    "entity": "Exmo",
    "type": "Exchange",
    "page": "exchanges/exmo.html",
-   "sanctions": "UK (May 2026, A7 network package)",
+   "sanctions": "UK (May 2026, A7 network package); EU transaction ban in force Aug 2026",
    "leActions": "None",
    "prosecutions": "None",
-   "opStatus": "Designated (UK); operating",
+   "opStatus": "Designated (UK, EU); cut off by Binance and Bitget",
    "source": "https://www.gov.uk/government/publications/list-of-russia-sanctions-designations-26-may-2026"
   },
   {
    "entity": "Rapira",
    "type": "Exchange",
    "page": "exchanges/rapira.html",
-   "sanctions": "UK (May 2026, A7 network package)",
+   "sanctions": "UK (May 2026, A7 network package); EU transaction ban in force Aug 2026",
    "leActions": "None",
    "prosecutions": "None",
-   "opStatus": "Designated (UK); operating",
+   "opStatus": "Designated (UK, EU); cut off by Binance and Bitget",
    "source": "https://www.gov.uk/government/publications/list-of-russia-sanctions-designations-26-may-2026"
   },
   {
    "entity": "Bitpapa",
    "type": "Exchange (P2P)",
    "page": "exchanges/bitpapa.html",
-   "sanctions": "UK (May 2026, A7 network package)",
+   "sanctions": "UK (May 2026, A7 network package); EU transaction ban in force Aug 2026",
    "leActions": "None",
    "prosecutions": "None",
-   "opStatus": "Designated (UK); operating",
+   "opStatus": "Designated (UK, EU); cut off by Binance and Bitget",
    "source": "https://www.gov.uk/government/publications/list-of-russia-sanctions-designations-26-may-2026"
   },
   {
    "entity": "ABCEX (via Nueva Cryptologia alias)",
    "type": "Exchange",
    "page": "exchanges/abcex.html",
-   "sanctions": "UK (May 2026, A7 network package); tied to Garantex co-founder Mendeleev",
+   "sanctions": "UK (May 2026, A7 network package); tied to Garantex co-founder Mendeleev; EU transaction ban in force Aug 2026",
    "leActions": "None",
    "prosecutions": "None",
-   "opStatus": "Designated (UK); operating",
+   "opStatus": "Designated (UK, EU); cut off by Binance and Bitget",
    "source": "https://www.trmlabs.com/resources/blog/uk-designates-huobi-exmo-bitpapa-and-11-other-entities-for-russian-crypto-sanctions-evasion"
   },
   {
@@ -2809,16 +3697,6 @@ window.ENFORCEMENT = {
    "prosecutions": "2 admins arrested; US extradition sought",
    "opStatus": "Dismantled",
    "source": "https://thehackernews.com/2026/06/europol-disrupts-audia6-crypto.html"
-  },
-  {
-   "entity": "HTX (Huobi Global)",
-   "type": "Global exchange",
-   "page": "None (candidate mention on post-garantex page)",
-   "sanctions": "UK (May 2026): accused of channeling $1.5B+ to Russia via Garantex/Grinex flows",
-   "leActions": "None",
-   "prosecutions": "Entity designated (UK only)",
-   "opStatus": "Operating; first major global exchange designated by UK",
-   "source": "https://www.bloomberg.com/news/articles/2026-05-26/crypto-firm-htx-sanctioned-by-uk-for-helping-kremlin-move-money"
   },
   {
    "entity": "Payeer",
@@ -2874,10 +3752,10 @@ window.ENFORCEMENT = {
    "entity": "Media Land / ML Cloud",
    "type": "Bulletproof hosting",
    "page": "bphs/medialand.html",
-   "sanctions": "OFAC/UK (Nov 19, 2025) + AU (Nov 20, 2025): 4 entities + Volosovik, Zatolokin, Pankova (US/UK)",
-   "leActions": "Coordinated with FBI; served LockBit, BlackSuit, Play, Evil Corp, Black Basta",
-   "prosecutions": "Volosovik, Zatolokin, Pankova at large",
-   "opStatus": "Designated; operational status degraded",
+   "sanctions": "OFAC/UK (Nov 19, 2025) + AU (Nov 20, 2025) + EU (Jul 13, 2026): 4 entities + Volosovik, Zatolokin, Pankova",
+   "leActions": "FBI Cleveland led 7-year investigation with CISA, OFAC, Dutch police and prosecutors, UK NCA, AU DFAT/AFP; served LockBit, BlackSuit, Play, Evil Corp, Black Basta",
+   "prosecutions": "Volosovik, Zatolokin, Pankova indicted N.D. Ohio (Case 1:24-CR-001161, unsealed 14 Jul 2026); all at large",
+   "opStatus": "Designated and indicted; operational status degraded, AS206728 still announcing",
    "source": "https://home.treasury.gov/news/press-releases/sb0319"
   },
   {
@@ -2936,7 +3814,7 @@ window.ENFORCEMENT = {
    "page": "None (no page)",
    "sanctions": "No designation",
    "leActions": "FBI/Europol infiltration and takedown (Jan 2023)",
-   "prosecutions": "No arrests announced",
+   "prosecutions": "Affiliate Stryzhak sentenced (Oct 2026)",
    "opStatus": "Defunct",
    "source": "https://www.justice.gov/opa/pr/us-department-justice-disrupts-hive-ransomware-variant"
   },
@@ -2945,10 +3823,130 @@ window.ENFORCEMENT = {
    "type": "Loaders / stealers / botnets",
    "page": "None (no page)",
    "sanctions": "No designations",
-   "leActions": "Operation Endgame: May 2024 (initial), Apr 2025 (Smokeloader customers), May 2025 (DanaBot, Qakbot etc., 300 servers), Nov 2025 (Rhadamanthys/VenomRAT/Elysium, 1,025 servers), Jun 2026 (SocGholish/Amadey/StealC, 326 servers, €41M frozen)",
+   "leActions": "Operation Endgame: May 2024 (initial), Apr 2025 (Smokeloader customers), May 2025 (DanaBot, Qakbot etc., 300 servers), Nov 2025 (Rhadamanthys/VenomRAT/Elysium, 1,025 servers), Jun 2026 (SocGholish/Amadey/StealC, 326 servers, €41M frozen); Nov 2026 (Gootloader, CastleRAT, StealC, 235 servers)",
    "prosecutions": "16 DanaBot defendants at large; Gallyamov at large; ~20 on EU Most Wanted; VenomRAT suspect arrested (Greece)",
    "opStatus": "Recurring disruption model; ransomware delivery pipeline repeatedly degraded",
    "source": "https://www.europol.europa.eu/media-press/newsroom/news/global-cyber-strike-disrupts-socgholish-amadey-and-stealc-malware-networks"
+  },
+  {
+   "entity": "Z-Pentest",
+   "type": "Hacktivist group",
+   "page": "None (candidate page)",
+   "sanctions": "EU (Jul 13, 2026)",
+   "leActions": "EU designation; targets OT systems in energy and water sectors, incl. a Danish water utility Dec 2024; linked to CARR",
+   "prosecutions": "Leader Pankratova and hacker Degtyarenko designated (OFAC Jul 2024; EU + UK Jul 2026)",
+   "opStatus": "Active",
+   "source": "https://www.consilium.europa.eu/en/press/press-releases/2026/07/13/russian-cyber-attacks-and-destabilising-activities-council-sanctions-nine-individuals-and-four-entities/"
+  },
+  {
+   "entity": "LLC Impuls (OOO IMPULS)",
+   "type": "GRU front company",
+   "page": "None (no page)",
+   "sanctions": "EU + UK (Jul 13, 2026)",
+   "leActions": "None beyond designation; provided technical and material support to GRU Unit 29155 cyber operations; recruited hackers from Russian universities",
+   "prosecutions": "Owner Bashev designated (EU + UK Jul 2026)",
+   "opStatus": "Active; GRU Unit 29155 support role",
+   "source": "https://www.consilium.europa.eu/en/press/press-releases/2026/07/13/russian-cyber-attacks-and-destabilising-activities-council-sanctions-nine-individuals-and-four-entities/"
+  },
+  {
+   "entity": "First VPN Service (1VPNS)",
+   "type": "VPN provider (ransomware enabler)",
+   "page": "None (no page)",
+   "sanctions": "OFAC (Jul 13, 2026)",
+   "leActions": "Website and infrastructure taken down May 2026 by European law enforcement with FBI Boston support; FBI cybersecurity advisory published",
+   "prosecutions": "Administrator Rashevskyi and cryptor provider Silayev designated (OFAC Jul 2026)",
+   "opStatus": "Infrastructure seized May 2026; designated Jul 2026",
+   "source": "https://home.treasury.gov/news/press-releases/sb0559"
+  },
+  {
+   "entity": "HTX (Huobi Global)",
+   "type": "Exchange",
+   "page": "None (candidate page)",
+   "sanctions": "UK (May 2026, A7 network package); suspected $1.5B+ channeled to Russia; EU transaction ban in force Aug 2026",
+   "leActions": "None",
+   "prosecutions": "None",
+   "opStatus": "Designated (UK, EU); operating; cut off by Binance and Bitget",
+   "source": "https://www.trmlabs.com/resources/blog/uk-designates-huobi-exmo-bitpapa-and-11-other-entities-for-russian-crypto-sanctions-evasion"
+  },
+  {
+   "entity": "Aifory Pro",
+   "type": "Exchange (cash-to-crypto)",
+   "page": "None (candidate page)",
+   "sanctions": "UK (May 2026, A7 network package); EU transaction ban in force Aug 2026",
+   "leActions": "None",
+   "prosecutions": "None",
+   "opStatus": "Designated (UK, EU); cut off by Binance and Bitget",
+   "source": "https://www.gov.uk/government/news/uk-targets-sanctions-circumvention-and-crypto-networks-exploited-by-russia"
+  },
+  {
+   "entity": "Virtualine",
+   "type": "Bulletproof hosting",
+   "page": "bphs/virtualine.html",
+   "sanctions": "No designation",
+   "leActions": "Domain and servers seized (Oct 2026)",
+   "prosecutions": "None",
+   "opStatus": "Seized; no arrests or named operators",
+   "source": "https://www.justice.gov/usao-edva/pr/bulletproof-website-domain-seized-international-law-enforcement-operation"
+  },
+  {
+   "entity": "KuCoin (Peken Global Limited)",
+   "type": "Exchange",
+   "page": "None (no page)",
+   "sanctions": "EU transaction ban (Dec 2026)",
+   "leActions": "None",
+   "prosecutions": "None",
+   "opStatus": "Operating; disputes the EU decision",
+   "source": "https://www.trmlabs.com/resources/blog/eu-s-22nd-sanctions-package-targets-crypto-businesses-including-kucoin-and-applies-its-third"
+  },
+  {
+   "entity": "MEXC",
+   "type": "Exchange",
+   "page": "None (no page)",
+   "sanctions": "US FinCEN order (Nov 2026)",
+   "leActions": "None",
+   "prosecutions": "None",
+   "opStatus": "Cut off from US finance",
+   "source": "https://home.treasury.gov/news/press-releases/sb0685"
+  },
+  {
+   "entity": "Cryptomus / Heleket (Xeltox Enterprises)",
+   "type": "Payment and exchange services",
+   "page": "None (no page)",
+   "sanctions": "UK (Oct 2026); EU transaction ban (Dec 2026)",
+   "leActions": "None",
+   "prosecutions": "None",
+   "opStatus": "Designated (UK, EU)",
+   "source": "https://assets.publishing.service.gov.uk/media/6ac767c6e8ef5609e7c93369/Sanctions_Notice__Russia__8_October_2026.pdf"
+  },
+  {
+   "entity": "TokenSpot",
+   "type": "Exchange",
+   "page": "None (no page)",
+   "sanctions": "UK (Oct 2026); EU transaction ban (Dec 2026)",
+   "leActions": "None",
+   "prosecutions": "None",
+   "opStatus": "Designated (UK, EU)",
+   "source": "https://assets.publishing.service.gov.uk/media/6ac767c6e8ef5609e7c93369/Sanctions_Notice__Russia__8_October_2026.pdf"
+  },
+  {
+   "entity": "ShinyHunters",
+   "type": "Extortion group",
+   "page": "groups/shinyhunters.html",
+   "sanctions": "No designation",
+   "leActions": "Dutch arrest with FBI support (Sep 2026)",
+   "prosecutions": "Van der Stap in custody, alleged; group denies link",
+   "opStatus": "Active",
+   "source": "https://krebsonsecurity.com/2026/09/dutch-police-arrest-reformed-hacker-in-shiny-hunters-investigation/"
+  },
+  {
+   "entity": "KillSec",
+   "type": "Ransomware group",
+   "page": "None (no page)",
+   "sanctions": "No designation",
+   "leActions": "Operation KillSwitch (Sep 2026)",
+   "prosecutions": "Three provisional arrests",
+   "opStatus": "Leak site and servers seized",
+   "source": "https://www.europol.europa.eu/media-press/newsroom/news/teenager-suspected-of-leading-killsec-ransomware-group-law-enforcement-seizes-servers-and-leak-site"
   }
  ],
  "matrix": [
@@ -3000,18 +3998,18 @@ window.ENFORCEMENT = {
    "entity": "Akira",
    "type": "Ransomware group",
    "page": "groups/akira.html",
-   "opStatus": "Fully active; explicit enforcement gap (TRM: no sanctions, indictments or disruption as of Mar 2026)",
+   "opStatus": "Disrupted Dec 2026; still posting victims",
    "ofac": false,
    "intl": false,
    "doj": false,
-   "takedown": false,
-   "gap": true
+   "takedown": true,
+   "gap": false
   },
   {
    "entity": "Qilin",
    "type": "Ransomware group",
    "page": "groups/qilin.html",
-   "opStatus": "Most active RaaS of 2025-2026 (500+ victims in 2026); leading enforcement gap; cartel with LockBit 5.0 and DragonForce",
+   "opStatus": "Active; no sanctions, no US charges and no action against its infrastructure",
    "ofac": false,
    "intl": false,
    "doj": false,
@@ -3044,12 +4042,12 @@ window.ENFORCEMENT = {
    "entity": "Lynx",
    "type": "Ransomware group",
    "page": "groups/lynx.html",
-   "opStatus": "Active; enforcement gap",
+   "opStatus": "INC active; Lynx brand quiet since Aug 2026",
    "ofac": false,
    "intl": false,
-   "doj": false,
+   "doj": true,
    "takedown": false,
-   "gap": true
+   "gap": false
   },
   {
    "entity": "NightSpire",
@@ -3131,7 +4129,7 @@ window.ENFORCEMENT = {
   {
    "entity": "Phobos / 8Base",
    "type": "Ransomware group",
-   "page": "None (candidate page)",
+   "page": "groups/8base.html",
    "opStatus": "Dismantled",
    "ofac": false,
    "intl": false,
@@ -3153,7 +4151,7 @@ window.ENFORCEMENT = {
   {
    "entity": "Scattered Spider",
    "type": "Extortion collective (EN-speaking, DragonForce partner)",
-   "page": "None (candidate page)",
+   "page": "groups/scatteredspider.html",
    "opStatus": "Heavily disrupted; western members reachable by law enforcement, unlike RU/CIS core groups",
    "ofac": false,
    "intl": false,
@@ -3198,7 +4196,7 @@ window.ENFORCEMENT = {
    "entity": "Exmo",
    "type": "Exchange",
    "page": "exchanges/exmo.html",
-   "opStatus": "Designated (UK); operating",
+   "opStatus": "Designated (UK, EU); cut off by Binance and Bitget",
    "ofac": false,
    "intl": true,
    "doj": false,
@@ -3209,7 +4207,7 @@ window.ENFORCEMENT = {
    "entity": "Rapira",
    "type": "Exchange",
    "page": "exchanges/rapira.html",
-   "opStatus": "Designated (UK); operating",
+   "opStatus": "Designated (UK, EU); cut off by Binance and Bitget",
    "ofac": false,
    "intl": true,
    "doj": false,
@@ -3220,7 +4218,7 @@ window.ENFORCEMENT = {
    "entity": "Bitpapa",
    "type": "Exchange (P2P)",
    "page": "exchanges/bitpapa.html",
-   "opStatus": "Designated (UK); operating",
+   "opStatus": "Designated (UK, EU); cut off by Binance and Bitget",
    "ofac": false,
    "intl": true,
    "doj": false,
@@ -3231,7 +4229,7 @@ window.ENFORCEMENT = {
    "entity": "ABCEX (via Nueva Cryptologia alias)",
    "type": "Exchange",
    "page": "exchanges/abcex.html",
-   "opStatus": "Designated (UK); operating",
+   "opStatus": "Designated (UK, EU); cut off by Binance and Bitget",
    "ofac": false,
    "intl": true,
    "doj": false,
@@ -3247,17 +4245,6 @@ window.ENFORCEMENT = {
    "intl": false,
    "doj": true,
    "takedown": true,
-   "gap": false
-  },
-  {
-   "entity": "HTX (Huobi Global)",
-   "type": "Global exchange",
-   "page": "None (candidate mention on post-garantex page)",
-   "opStatus": "Operating; first major global exchange designated by UK",
-   "ofac": false,
-   "intl": true,
-   "doj": false,
-   "takedown": false,
    "gap": false
   },
   {
@@ -3319,10 +4306,10 @@ window.ENFORCEMENT = {
    "entity": "Media Land / ML Cloud",
    "type": "Bulletproof hosting",
    "page": "bphs/medialand.html",
-   "opStatus": "Designated; operational status degraded",
+   "opStatus": "Designated and indicted; operational status degraded, AS206728 still announcing",
    "ofac": true,
    "intl": true,
-   "doj": false,
+   "doj": true,
    "takedown": false,
    "gap": false
   },
@@ -3388,7 +4375,7 @@ window.ENFORCEMENT = {
    "opStatus": "Defunct",
    "ofac": false,
    "intl": false,
-   "doj": false,
+   "doj": true,
    "takedown": true,
    "gap": false
   },
@@ -3397,6 +4384,138 @@ window.ENFORCEMENT = {
    "type": "Loaders / stealers / botnets",
    "page": "None (no page)",
    "opStatus": "Recurring disruption model; ransomware delivery pipeline repeatedly degraded",
+   "ofac": false,
+   "intl": false,
+   "doj": false,
+   "takedown": true,
+   "gap": false
+  },
+  {
+   "entity": "Z-Pentest",
+   "type": "Hacktivist group",
+   "page": "None (candidate page)",
+   "opStatus": "Active",
+   "ofac": false,
+   "intl": true,
+   "doj": false,
+   "takedown": false,
+   "gap": true
+  },
+  {
+   "entity": "LLC Impuls (OOO IMPULS)",
+   "type": "GRU front company",
+   "page": "None (no page)",
+   "opStatus": "Active; GRU Unit 29155 support role",
+   "ofac": false,
+   "intl": true,
+   "doj": false,
+   "takedown": false,
+   "gap": false
+  },
+  {
+   "entity": "First VPN Service (1VPNS)",
+   "type": "VPN provider (ransomware enabler)",
+   "page": "None (no page)",
+   "opStatus": "Infrastructure seized May 2026; designated Jul 2026",
+   "ofac": true,
+   "intl": false,
+   "doj": false,
+   "takedown": true,
+   "gap": false
+  },
+  {
+   "entity": "HTX (Huobi Global)",
+   "type": "Exchange",
+   "page": "None (candidate page)",
+   "opStatus": "Designated (UK, EU); operating; cut off by Binance and Bitget",
+   "ofac": false,
+   "intl": true,
+   "doj": false,
+   "takedown": false,
+   "gap": false
+  },
+  {
+   "entity": "Aifory Pro",
+   "type": "Exchange (cash-to-crypto)",
+   "page": "None (candidate page)",
+   "opStatus": "Designated (UK, EU); cut off by Binance and Bitget",
+   "ofac": false,
+   "intl": true,
+   "doj": false,
+   "takedown": false,
+   "gap": false
+  },
+  {
+   "entity": "Virtualine",
+   "type": "Bulletproof hosting",
+   "page": "bphs/virtualine.html",
+   "opStatus": "Seized; no arrests or named operators",
+   "ofac": false,
+   "intl": false,
+   "doj": false,
+   "takedown": true,
+   "gap": false
+  },
+  {
+   "entity": "KuCoin (Peken Global Limited)",
+   "type": "Exchange",
+   "page": "None (no page)",
+   "opStatus": "Operating; disputes the EU decision",
+   "ofac": false,
+   "intl": true,
+   "doj": false,
+   "takedown": false,
+   "gap": false
+  },
+  {
+   "entity": "MEXC",
+   "type": "Exchange",
+   "page": "None (no page)",
+   "opStatus": "Cut off from US finance",
+   "ofac": false,
+   "intl": false,
+   "doj": false,
+   "takedown": false,
+   "gap": false
+  },
+  {
+   "entity": "Cryptomus / Heleket (Xeltox Enterprises)",
+   "type": "Payment and exchange services",
+   "page": "None (no page)",
+   "opStatus": "Designated (UK, EU)",
+   "ofac": false,
+   "intl": true,
+   "doj": false,
+   "takedown": false,
+   "gap": false
+  },
+  {
+   "entity": "TokenSpot",
+   "type": "Exchange",
+   "page": "None (no page)",
+   "opStatus": "Designated (UK, EU)",
+   "ofac": false,
+   "intl": true,
+   "doj": false,
+   "takedown": false,
+   "gap": false
+  },
+  {
+   "entity": "ShinyHunters",
+   "type": "Extortion group",
+   "page": "groups/shinyhunters.html",
+   "opStatus": "Active",
+   "ofac": false,
+   "intl": false,
+   "doj": false,
+   "takedown": false,
+   "gap": false
+  },
+  {
+   "entity": "KillSec",
+   "type": "Ransomware group",
+   "page": "None (no page)",
+   "opStatus": "Leak site and servers seized",
    "ofac": false,
    "intl": false,
    "doj": false,

@@ -37,10 +37,10 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet -- data/site-stats.json; then
+          if git diff --quiet -- data/site-stats.json data/enforcement-data.js; then
             echo "Counts unchanged; nothing to commit."
           else
-            git add data/site-stats.json
+            git add data/site-stats.json data/enforcement-data.js
             git commit -m "Auto: site stats recount"
             git pull --rebase origin main
             git push
