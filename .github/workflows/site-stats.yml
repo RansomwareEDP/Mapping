@@ -26,14 +26,16 @@ jobs:
       - name: Count profiles and write stats file
         run: |
           python3 - <<'PYEOF'
-          import json, pathlib, datetime
+          import json, pathlib, datetime, re
 
           def count_profiles(dirname):
               d = pathlib.Path(dirname)
               return len([p for p in d.glob('*.html') if p.name != 'index.html'])
 
           stats = {
-              'groups':    count_profiles('groups'),
+              # Groups are counted from the library list, not from the files in the
+              # folder, so supplements beside a profile are never counted as groups.
+              'groups':    len(re.findall(r"slug:\s*'", pathlib.Path('groups/groups-data.js').read_text())),
               'exchanges': count_profiles('exchanges'),
               'bphs':      count_profiles('bphs'),
               'updated':   datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'),
