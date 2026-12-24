@@ -39,6 +39,13 @@ const stats = {
   actionsAsOf: enforcement.meta.asOf,
   kpiBuilt: run('kpi/data/registry.js', 'window.EDP_REGISTRY').meta.generated
 };
+// The tracker page loads enforcement-data.js. Rebuild it from enforcement.json so
+// the page can never fall behind the data file again.
+const wrapped = 'window.ENFORCEMENT = ' + text('data/enforcement.json').trim() + ';\n';
+if (text('data/enforcement-data.js') !== wrapped) {
+  fs.writeFileSync('data/enforcement-data.js', wrapped);
+  console.log('Rebuilt data/enforcement-data.js');
+}
 const out = 'data/site-stats.json';
 let old = {};
 try { old = json(out); } catch (e) {}
