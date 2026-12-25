@@ -4,7 +4,7 @@ window.EDP_REGISTRY = {
   "generated": "2026-06-12",
   "framework": "Ransomware Ecosystem Disruption Framework",
   "map_current": "v2.5",
-  "owner": "Reno",
+  "owner": "RENO",
   "changelog": [
    {
     "date": "2026-06-12",

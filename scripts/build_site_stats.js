@@ -36,8 +36,7 @@ const stats = {
   episodesAsOf: run('data/reconstitution-data.js', 'window.RECONSTITUTION').meta.asOf,
   actions: enforcement.actions.length,
   individuals: enforcement.individuals.length,
-  actionsAsOf: enforcement.meta.asOf,
-  kpiBuilt: run('kpi/data/registry.js', 'window.EDP_REGISTRY').meta.generated
+  actionsAsOf: enforcement.meta.asOf
 };
 // The tracker page loads enforcement-data.js. Rebuild it from enforcement.json so
 // the page can never fall behind the data file again.

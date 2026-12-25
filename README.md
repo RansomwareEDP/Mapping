@@ -23,4 +23,4 @@ Victim data is pulled from the public ransomware.live API. Threat-intelligence c
 
 ## Status and disclaimer
 
-Open research, maintained by Reno. This is an analytical resource. It does not provide operational tooling and contains no malicious code. Reporting is summarized for analysis and may be updated as the ecosystem changes.
+Open research, maintained by RENO. This is an analytical resource. It does not provide operational tooling and contains no malicious code. Reporting is summarized for analysis and may be updated as the ecosystem changes.
