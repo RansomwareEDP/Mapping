@@ -1,256 +1,324 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KPI Tracker | The Observatory</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>KPI Tracker: is the pressure working? | The Observatory</title>
+<!--
+  KPI TRACKER, rebuilt 25 Dec 2026 on KPI Framework v1.0. Five measures are worked out in the
+  browser from data/reconstitution-data.js, scoreboard.json, enforcement.json and
+  measurement/victims-monthly.json. M below is only a fallback copy.
+  By hand, once a quarter: add Coveware's figures to PAY, set PAY_CHECKED, add the report to SRC.
+-->
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="Six public measures of whether pressure on the ransomware ecosystem is working, and what to do about each.">
+<meta property="og:title" content="Is the pressure working? | The Observatory"><meta property="og:type" content="website"><meta property="og:url" content="https://research.therenoproject.org/kpi/"><meta property="og:image" content="https://research.therenoproject.org/og-card.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Space+Grotesk:wght@400..700&display=swap" rel="stylesheet">
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { background: #070b16; font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; color: #c0cfe0; padding-bottom: 60px; }
-a { color: #5a9acc; }
-#header { padding: 14px 28px 10px; border-bottom: 1px solid #1a2a44; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 10px; }
-#header h1 { font-size: 15px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: #5a9acc; }
-#header .sub { font-size: 11px; color: #5e7a98; margin-top: 3px; }
-#header .meta { font-size: 10.5px; color: #4e6e8e; text-align: right; line-height: 1.7; }
-.badge { display: inline-block; padding: 2px 8px; border-radius: 3px; font-size: 9.5px; letter-spacing: 1px; text-transform: uppercase; font-weight: 600; }
-.section { margin: 26px 28px 0; }
-.section h2 { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #5a9acc; border-bottom: 1px solid #1a2a44; padding-bottom: 6px; margin-bottom: 12px; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-.card { background: #0c1524; border: 1px solid #1a2a44; border-radius: 6px; padding: 14px 16px; }
-.card h3 { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #8fb4d4; margin-bottom: 8px; }
-.card .big { font-size: 22px; font-weight: 700; color: #dce8f4; margin-bottom: 4px; }
-.card .small { font-size: 10.5px; color: #5e7a98; line-height: 1.5; }
-table { width: 100%; border-collapse: collapse; font-size: 11px; }
-th { text-align: left; padding: 6px 8px; color: #8fb4d4; font-size: 9.5px; letter-spacing: 1px; text-transform: uppercase; border-bottom: 1px solid #1a2a44; background: #0a1322; position: sticky; top: 0; }
-td { padding: 7px 8px; border-bottom: 1px solid #101c30; vertical-align: top; line-height: 1.45; }
-tr:hover td { background: rgba(90,154,204,0.05); }
-.theme-row td { background: #0e1a2e; color: #9dc1de; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; font-size: 10px; }
-.chip { display: inline-block; padding: 1px 7px; border-radius: 3px; font-size: 9px; letter-spacing: 0.5px; font-weight: 600; white-space: nowrap; }
-.c-CONFIRMED { background: rgba(60,160,90,0.18); color: #6fd398; border: 1px solid rgba(60,160,90,0.4); }
-.c-CREDIBLE { background: rgba(90,154,204,0.15); color: #7db4dc; border: 1px solid rgba(90,154,204,0.4); }
-.c-INDICATIVE { background: rgba(200,160,60,0.15); color: #d8b86a; border: 1px solid rgba(200,160,60,0.4); }
-.t-up { color: #6fd398; } .t-down { color: #e08585; } .t-mixed { color: #d8b86a; } .t-na { color: #5e7a98; }
-.muted { color: #5e7a98; font-size: 10px; }
-#chart-wrap { background: #0c1524; border: 1px solid #1a2a44; border-radius: 6px; padding: 16px; }
-.legend { font-size: 10px; color: #5e7a98; margin-top: 8px; }
-.kpi-id { color: #5a9acc; font-weight: 700; white-space: nowrap; }
-.scroll { max-height: 520px; overflow-y: auto; border: 1px solid #1a2a44; border-radius: 6px; }
-details summary { cursor: pointer; font-size: 11px; color: #8fb4d4; padding: 6px 0; }
-.s-dissolved { color: #e08585; } .s-degraded { color: #d8b86a; } .s-operational { color: #6fd398; }
-.footer-note { margin: 34px 28px 0; font-size: 10px; color: #41587a; border-top: 1px solid #101c30; padding-top: 10px; line-height: 1.6; }
-</style>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="KPI Tracker | The Observatory">
-  <meta property="og:description" content="9 ransomware disruption KPIs tracked quarterly since Q1 2024.">
-  <meta property="og:url" content="https://research.therenoproject.org/kpi/">
-  <meta property="og:image" content="https://research.therenoproject.org/og-card.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="description" content="9 ransomware disruption KPIs tracked quarterly since Q1 2024.">
-</head>
-<body>
-<div id="header">
-  <div>
-    <h1>Ransomware Ecosystem Network Observatory</h1>
-    <div class="sub">KPI Tracker &amp; Measurement Dashboard. Rendered live from the canonical registry. No values are typed into this page.</div>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#15120e;--bg2:#1c1813;--bg3:#262019;--cream:#f3ebdd;--dim:#cbc0ab;--faint:#a3977f;--rule:rgba(240,231,216,.14);--rule2:rgba(240,231,216,.3);--ember:#ee7a3b;--ember-deep:#8a4522;--amber:#ffb454;--serif:'Fraunces',Georgia,serif;--sans:'Space Grotesk',system-ui,sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--cream);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+header{position:sticky;top:0;z-index:20;background:rgba(21,18,14,.97);border-bottom:1px solid var(--rule)}
+.bar{display:flex;align-items:center;gap:28px;min-height:66px}
+.brand{font:500 21px var(--serif);text-decoration:none;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.brand::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ember);box-shadow:0 0 10px var(--ember)}
+.top{display:flex;gap:24px;margin-left:auto}
+.top a{text-decoration:none;color:var(--dim);font-size:16px;padding:8px 0;white-space:nowrap}
+.top a:hover{color:var(--ember)}
+.allbtn{font:500 16px var(--sans);color:var(--cream);background:none;border:1px solid var(--rule2);padding:9px 16px;cursor:pointer;white-space:nowrap}
+.allbtn:hover,.allbtn[aria-expanded=true]{border-color:var(--ember);color:var(--ember)}
+.panel{display:none;border-top:1px solid var(--rule);background:var(--bg2);max-height:calc(100vh - 70px);overflow:auto}
+.panel.open{display:block}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;padding-top:26px;padding-bottom:30px}
+.pgrid h3{font:500 18px var(--serif);margin-bottom:8px}
+.pgrid a{display:block;color:var(--dim);text-decoration:none;padding:5px 0;font-size:16px}
+.pgrid a:hover{color:var(--ember)}
+.hero{padding:58px 0 46px;display:grid;grid-template-columns:1.45fr 1fr;gap:56px;align-items:end}
+.sign{display:inline-block;border:2px solid var(--ember);border-radius:9px;padding:6px 16px 5px;color:var(--ember);transform:rotate(-2deg);margin-bottom:28px;font-weight:600;font-size:16px;box-shadow:0 0 16px rgba(238,122,59,.28),inset 0 0 12px rgba(238,122,59,.14)}
+h1{font:400 clamp(42px,6vw,74px)/1.03 var(--serif);letter-spacing:-.015em}
+h1 em{color:var(--ember);font-weight:300}
+.stand{font:300 21px/1.55 var(--serif);color:var(--dim);margin-top:24px;max-width:37em}
+.stand b{color:var(--cream);font-weight:500}
+.find label{display:block;font:500 21px var(--serif);margin-bottom:12px}
+.find input{width:100%;font:400 18px var(--sans);color:var(--cream);background:var(--bg3);border:1px solid var(--rule2);padding:15px 16px}
+.find input::placeholder{color:var(--faint)}
+.find{position:relative}
+.res{list-style:none;margin-top:8px;min-height:168px}
+.res li{border-bottom:1px solid var(--rule)}
+.res a{display:flex;justify-content:space-between;gap:16px;text-decoration:none;padding:9px 2px}
+.res a:hover span:first-child{color:var(--ember)}
+.res .k{color:var(--faint);font-size:15px;white-space:nowrap}
+.res .none{color:var(--dim);padding:9px 2px;border:0}
+h2{font:400 clamp(28px,3.4vw,38px)/1.15 var(--serif);letter-spacing:-.01em}
+section{padding:52px 0;border-top:1px solid var(--rule)}
+.lede{color:var(--dim);margin-top:8px;max-width:62ch}
+.start{display:grid;grid-template-columns:repeat(4,1fr);margin-top:26px;border:1px solid var(--rule2)}
+.start a{text-decoration:none;padding:22px 22px 24px;border-right:1px solid var(--rule2)}
+.start a:last-child{border:0}
+.start a:hover{background:var(--bg3)}
+.start b{display:block;font:500 21px/1.25 var(--serif);margin-bottom:8px}
+.start a:hover b{color:var(--ember)}
+.start span{color:var(--dim);font-size:16px;line-height:1.5;display:block}
+.now{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;margin-top:30px}
+.now h3,.chg h3{font:500 21px/1.3 var(--serif);margin-bottom:4px}
+.sub{color:var(--faint);font-size:15px}
+.cols{display:flex;align-items:flex-end;gap:6px;height:230px;margin-top:18px;border-bottom:1px solid var(--rule2)}
+.col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative}
+.col i{display:block;width:100%;max-width:38px;background:var(--ember-deep);border-radius:4px 4px 0 0}
+.col.part i{background:none;border:2px dashed var(--ember);border-bottom:0}
+.col.last i{background:var(--ember)}
+.col:hover i{background:var(--amber)}
+.col u{text-decoration:none;font-size:14px;color:var(--dim);margin-bottom:4px;opacity:0}
+.col.show u,.col:hover u{opacity:1;color:var(--cream)}
+.xl{display:flex;gap:6px;margin-top:7px}.xl span{flex:1;text-align:center;font-size:14px;color:var(--faint)}
+.rank{list-style:none;margin-top:16px}
+.rank li{display:grid;grid-template-columns:9.2em 1fr 3em;gap:12px;align-items:center;padding:7px 0;font-size:16px}
+.rank .t{height:16px}.rank i{display:block;height:16px;background:var(--ember);border-radius:0 4px 4px 0}
+.rank b{text-align:right;font-weight:500}
+.rank a{text-underline-offset:4px;text-decoration-color:var(--ember)}
+.note{color:var(--dim);font-size:16px;margin-top:24px;max-width:72ch}
+.chg{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;margin-top:26px}
+.ev{list-style:none}.ev li{padding:15px 0;border-bottom:1px solid var(--rule);line-height:1.5}
+.ev li:first-child{padding-top:4px}
+.ev em{font-style:normal;color:var(--amber);font-weight:500}
+.rep{display:block;text-decoration:none;background:var(--bg3);border-top:3px solid var(--ember);padding:24px 26px 26px;align-self:start}
+.rep b{display:block;font:500 25px/1.2 var(--serif);margin-bottom:12px}
+.rep p{color:var(--dim);font-size:16px}
+.rep .go,.go{display:inline-block;margin-top:16px;color:var(--amber);text-decoration:underline;text-underline-offset:5px;font-weight:500}
+.rep:hover b{color:var(--ember)}
+details{margin-top:28px;border-top:1px solid var(--rule);padding-top:14px}
+summary{cursor:pointer;color:var(--dim)}summary:hover{color:var(--ember)}
+details li{list-style:none;display:grid;grid-template-columns:7em 1fr;gap:12px;padding:8px 0;color:var(--dim);font-size:16px}
+.tools{display:grid;grid-template-columns:1.35fr 1fr;gap:20px;margin-top:26px}
+.tool{position:relative;display:block;text-decoration:none;background:var(--bg2);border:1px solid var(--rule2);padding:28px 30px;overflow:hidden}
+.tool:not(.map){display:flex;flex-direction:column;justify-content:flex-end}
+.tool:hover{border-color:var(--ember)}
+.tool b{display:block;font:500 27px/1.2 var(--serif);margin-bottom:8px}.tool:hover b{color:var(--ember)}
+.tool p{color:var(--dim);max-width:46ch}
+.tool.map{grid-row:span 2;display:flex;flex-direction:column}
+.tool.map svg{width:100%;height:290px;margin-bottom:20px}
+.tool.map line{stroke:var(--ember);stroke-opacity:.4;stroke-width:1.6}
+.tool.map circle{fill:var(--bg);stroke:var(--ember);stroke-width:2}
+.tool.map .hub{fill:var(--ember)}
+.tool.map text{fill:var(--dim);font:500 27px var(--sans)}
+.lib{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 48px;margin-top:28px}
+.lib h3{font:500 22px var(--serif);padding-bottom:10px;border-bottom:2px solid var(--ember)}
+.lib a{display:block;text-decoration:none;padding:13px 0;border-bottom:1px solid var(--rule)}
+.lib a b{font-weight:500;display:block}.lib a:hover b{color:var(--ember)}
+.lib a span{color:var(--faint);font-size:15.5px;line-height:1.45;display:block}
+.pull{font:300 clamp(32px,5vw,56px)/1.1 var(--serif);text-align:center;padding:26px 0}
+.pull em{color:var(--ember)}
+footer{border-top:1px solid var(--rule);padding:30px 0 46px;color:var(--faint);font-size:16px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer a{color:var(--dim);text-underline-offset:4px;margin-left:20px}
+@media(max-width:1000px){.top{display:none}.allbtn{margin-left:auto}.hero,.now,.chg,.tools{grid-template-columns:1fr;gap:36px}.tools{gap:16px}.start,.lib,.pgrid{grid-template-columns:1fr 1fr}.start a:nth-child(2){border-right:0}.start a:nth-child(-n+2){border-bottom:1px solid var(--rule2)}.res{min-height:0}}
+@media(max-width:620px){.tool.map svg{display:none}body{font-size:16.5px}.wrap{padding:0 20px}.hero{padding:34px 0 36px}.sign{margin-bottom:20px}.stand{font-size:19px}section{padding:40px 0}.start,.lib,.pgrid{grid-template-columns:1fr}.start a{border-right:0;border-bottom:1px solid var(--rule2)}.pgrid{gap:18px;padding-top:22px;padding-bottom:26px}.pgrid a{padding:9px 0}.cols,.xl{gap:3px}.xl span,.col u{font-size:12.5px}.rank li{grid-template-columns:7.6em 1fr 2.6em}.tool{padding:22px}details li{grid-template-columns:1fr;gap:0}footer a{margin:0 18px 0 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.hh{padding:50px 0 34px;display:grid;grid-template-columns:1.45fr 1fr;gap:56px;align-items:end}
+.hh h1{font-size:clamp(40px,5.4vw,64px)}
+.latest{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule2);margin-bottom:46px}
+.latest a{padding:20px 22px;text-decoration:none;border-right:1px solid var(--rule2)}.latest a:last-child{border:0}
+.latest a:hover{background:var(--bg3)}.latest span{display:block;color:var(--faint);font-size:15.5px}
+.latest b{display:block;font:500 21px/1.3 var(--serif);margin-top:2px}.latest a:hover b{color:var(--ember)}
+.cat{display:grid;grid-template-columns:210px 1fr;gap:54px;align-items:start;padding-bottom:50px}
+.side{position:sticky;top:96px;font-size:16px}.side a{display:block;text-decoration:none;color:var(--dim);padding:7px 0 7px 14px;border-left:2px solid var(--rule)}
+.side a:hover{color:var(--ember);border-color:var(--ember)}
+.grp{margin-bottom:44px;scroll-margin-top:96px}.grp h2{font-size:28px;padding-bottom:12px;border-bottom:2px solid var(--ember)}
+.row{display:grid;grid-template-columns:1fr 11.5em;gap:28px;padding:16px 0;border-bottom:1px solid var(--rule);text-decoration:none;align-items:baseline}
+.row b{font:500 20px/1.3 var(--serif);display:block}.row:hover b{color:var(--ember)}
+.row p{color:var(--dim);font-size:16px;max-width:60ch}
+.row .m{color:var(--dim);font-size:15.5px;line-height:1.5}.row .m i{font-style:normal;color:var(--faint);display:block}
+.two{columns:2;column-gap:44px;padding-top:6px}.two a{display:block;break-inside:avoid;text-decoration:none;padding:10px 0;border-bottom:1px solid var(--rule)}
+.two a b{font-weight:500}.two a:hover b{color:var(--ember)}.two a span{display:block;color:var(--faint);font-size:15.5px;line-height:1.45}
+.empty{display:none;color:var(--dim);padding:10px 0 40px}
+[hidden]{display:none!important}
+@media(max-width:1000px){.hh{grid-template-columns:1fr;gap:28px}.cat{grid-template-columns:1fr;gap:0}.side{display:none}}
+@media(max-width:620px){.hh{padding:32px 0 28px}.latest{grid-template-columns:1fr}.latest a{border-right:0;border-bottom:1px solid var(--rule2);padding:15px 18px}.row{grid-template-columns:1fr;gap:6px}.row .m i{display:inline}.two{columns:1}}
+
+.kh{padding:54px 0 40px;max-width:60rem}
+.kh h1{font-size:clamp(40px,5.6vw,68px)}
+.kh .stand{font-size:23px}
+.sum{border:1px solid var(--rule2);margin-bottom:26px}
+.sum a{display:grid;grid-template-columns:1.2fr 1.5fr 11em;gap:24px;align-items:baseline;padding:13px 22px;text-decoration:none;border-bottom:1px solid var(--rule)}
+.sum a:last-child{border:0}.sum a:hover{background:var(--bg3)}
+.sum b{font:500 19px/1.3 var(--serif)}.sum span{color:var(--dim);font-size:16px}
+.tag{font-weight:600;font-size:16px;white-space:nowrap}
+.tag::before{display:inline-block;width:1.35em;content:"\25CB"}
+.better{color:#9ccf94}.better::before{content:"\25B2"}
+.worse{color:var(--ember)}.worse::before{content:"\25BC"}
+.flat,.none,.up,.down{color:var(--cream)}.up::before{content:"\2197"}.down::before{content:"\2198"}.flat::before{content:"\25AC"}
+.sum .tag{font-size:16px}.sum .better{color:#9ccf94}.sum .worse{color:var(--ember)}.sum .flat,.sum .none,.sum .up,.sum .down{color:var(--cream)}
+.k{display:grid;grid-template-columns:1.1fr 1fr;gap:28px 60px;padding:40px 0;border-top:1px solid var(--rule);scroll-margin-top:80px}
+.k h3{font:500 27px/1.2 var(--serif)}
+.k header{all:unset;display:flex;gap:8px 22px;align-items:baseline;flex-wrap:wrap;grid-column:1/-1}
+.k dl{font-size:17px}.k dt{color:var(--faint);font-size:15.5px;margin-top:16px}.k dt:first-child{margin-top:0}.k dd{max-width:56ch}
+.k dd b{font-weight:600}
+sup a{color:var(--amber);text-decoration:none;font-size:12.5px;padding:0 1px}
+figure{align-self:start}figcaption{font-weight:500;font-size:16px;margin-bottom:4px}
+.cols{height:170px;margin-top:12px}.col u{opacity:1}.col.stack i{border-radius:0}.col.stack i:first-of-type{border-radius:4px 4px 0 0}
+.col.stack i+i{margin-top:2px}
+.xl span{font-size:14px;line-height:1.25}
+i.a{background:var(--ember)!important}i.b{background:var(--ember-deep)!important}i.c{background:#6d6454!important}
+.key{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:12px;font-size:15px;color:var(--dim)}
+.key i{display:inline-block;width:12px;height:12px;margin-right:7px;border-radius:2px}
+.bar1{display:flex;gap:2px;height:46px;margin-top:14px}.bar1 i{display:block}
+.fn{color:var(--faint);font-size:15px;margin-top:12px;max-width:54ch}
+.pay{width:100%;border-collapse:collapse;margin-top:20px;font-size:15.5px}.pay th{font-weight:500;color:var(--faint);text-align:right;padding:5px 0;border-bottom:1px solid var(--rule2)}.pay td{text-align:right;padding:5px 0;border-bottom:1px solid var(--rule)}.pay th:first-child,.pay td:first-child{text-align:left}
+.end{display:grid;grid-template-columns:1fr 1fr;gap:20px 60px}.end ul{padding-left:1.1em}.end li{margin:8px 0;color:var(--dim)}.end h2{font-size:28px;margin-bottom:10px}
+.end ol{padding-left:1.4em}.end ol a{text-underline-offset:4px;text-decoration-color:var(--ember)}
+.grpnote{color:var(--dim);max-width:66ch;margin:6px 0 26px}
+@media(max-width:1000px){.k,.end{grid-template-columns:1fr}.sum a{grid-template-columns:1fr 10.5em}.sum a span:nth-child(2){grid-column:1/-1;grid-row:2;margin-top:-18px}}
+@media(max-width:620px){.sum a{padding:13px 16px;grid-template-columns:1fr;gap:3px}.sum a span:nth-child(2){grid-row:auto;margin:0}.xl span{font-size:12px}.k{padding:32px 0}}
+</style></head><body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="https://therenoproject.org/">The Observatory</a>
+    <nav class="top" aria-label="Main">
+      <a href="/map">Map</a>
+      <a href="/groups">Groups</a>
+      <a href="/exchanges">Exchanges</a>
+      <a href="/bphs">Hosting</a>
+      <a href="/most-wanted.html">Most wanted</a>
+      <a href="/library/">Library</a>
+    </nav>
+    <button class="allbtn" id="all" aria-expanded="false" aria-controls="panel">All pages</button>
   </div>
-  <div class="meta" id="meta"></div>
-</div>
-
-<div class="section">
-  <h2>Theme Summary</h2>
-  <div class="cards" id="theme-cards"></div>
-</div>
-
-<div class="section">
-  <h2>Macro KPI Dashboard</h2>
-  <div class="scroll"><table id="kpi-table"></table></div>
-  <div class="legend">Confidence: CONFIRMED = primary source or multiple independent trackers. CREDIBLE = reputable single source. INDICATIVE = estimate or analyst inference. Baseline column holds pre-2026 reference data.</div>
-</div>
-
-<div class="section">
-  <h2>Leak Site Post Volume (Signal 1, monthly)</h2>
-  <div id="chart-wrap"><svg id="chart" width="100%" height="240"></svg>
-  <div class="legend" id="chart-legend"></div></div>
-</div>
-
-<div class="section">
-  <h2>Quarterly History (Q1 2024 to present)</h2>
-  <div class="scroll"><table id="history-table"></table></div>
-  <div class="legend" id="history-note"></div>
-</div>
-
-<div class="section">
-  <h2>Group Pressure</h2>
-  <div class="scroll"><table id="group-table"></table></div>
-</div>
-
-<div class="section">
-  <h2>Node Pressure (Meso Layer)</h2>
-  <div class="scroll"><table id="node-table"></table></div>
-</div>
-
-<div class="section">
-  <h2>WAIS: Arrest Impact Scoring</h2>
-  <div class="cards" style="margin-bottom:12px"><div class="card" id="wais-validation"></div><div class="card" id="wais-population"></div></div>
-  <div class="scroll"><table id="wais-table"></table></div>
-  <div class="legend" id="wais-exclusions"></div>
-  <div style="height:14px"></div>
-  <details><summary>WAIS-D back-test events (disruption variant, Doc 13)</summary>
-  <table id="waisd-table"></table></details>
-</div>
-
-<div class="section">
-  <h2>Source Register</h2>
-  <details><summary>Show all sourced data points for the current baseline</summary>
-  <div class="scroll"><table id="source-table"></table></div></details>
-</div>
-
-<div class="footer-note" id="footer"></div>
-
-<script src="data/registry.js"></script>
+  <div class="panel" id="panel"><div class="wrap pgrid" id="pgrid"></div></div>
+</header>
+<main class="wrap" id="top">
+<div class="kh"><h1>Is the pressure working?</h1><p class="stand" id="verdict"></p></div>
+<nav class="sum" id="sum" aria-label="Summary of the six measures"></nav>
+<section><h2>What pressure has changed</h2><p class="grpnote">These four measure results. A claim that the ecosystem is weakening has to rest on them.</p><div id="out"></div></section>
+<section><h2>What the crews are publishing</h2><p class="grpnote">These two count what crews post about themselves. They show size and shape, and cannot show weakness on their own.</p><div id="act"></div></section>
+<section class="end"><div><h2>What this page does not show</h2><ul>
+<li>Victims who paid quietly and were never posted.</li>
+<li>Harm to victims: downtime, patient care, recovery cost.</li>
+<li>What Russian authorities do in private with people named here.</li>
+<li>Proof of cause. A number can move for reasons that have nothing to do with pressure.</li></ul>
+<p class="fn">Full definitions are in the <a href="/corpus/kpi-framework.html">KPI framework</a>.</p></div>
+<div><h2>Sources</h2><ol id="src"></ol><p class="fn" id="fresh"></p></div></section>
+</main>
+<footer><div class="wrap"><div>The biggest little threat intel project in the world. By RENO. <span id="ff"></span></div><div><a href="https://therenoproject.org/contact.html">Contact and citation</a><a href="https://endkrysha.com/">End Krysha</a></div></div></footer>
 <script>
-const R = window.EDP_REGISTRY;
-const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-const chip = c => c ? `<span class="chip c-${esc(c.split(" ")[0])}">${esc(c)}</span>` : "";
-function trendClass(t){ t=(t||"").toLowerCase();
-  if(t.startsWith("improv")||t.startsWith("revers")) return "t-up";
-  if(t.startsWith("wors")) return "t-down";
-  if(t.startsWith("mixed")||t.includes("qoq")) return "t-mixed"; return "t-na"; }
+const R='/';
+const PAGES=[
+ ['Who is involved',[['Group profiles','groups','{g} ransomware groups: history, methods, live claims'],['Most wanted','most-wanted.html','People wanted, indicted or sanctioned'],['Lineage explorer','tools/ransomware-lineage-explorer.html','Who rebranded into whom'],['Group toolkits','tools/ransomware-toolkit-profiles-v2.html','The software each group uses']]],
+ ['Money and servers',[['Exchange profiles','exchanges','{x} profiles of exchanges serving Russia/CIS networks'],['Exchange lineage explorer','tools/exchange-lineage-explorer.html','Which exchange replaced which'],['Hosting profiles','bphs','{b} bulletproof hosting providers'],['The enablement layer','enablement-layer.html','The commercial chain above those hosts']]],
+ ['What pressure does',[['Takedown scoreboard','scoreboard.html','Operations scored on real effect'],['Reconstitution interval','reconstitution.html','How fast groups recover after a hit'],['Sanctions and indictments','tracker.html','Designations, indictments and seizures, with status'],['KPI tracker','kpi/','Is the pressure working? Six measures']]],
+ ['Data and tools',[['Ecosystem map','map','The whole system on one screen'],['Data console','observatory','Search 30,000 victim claims since 2020'],['KRYSHA simulator','krysha.html','Try a disruption plan yourself'],['Views by role','ransomware-role-lenses-v0.1.html','For investigators, analysts, finance and leaders']]],
+ ['Read',[['Research Hub','','The full index, with how recent each item is'],['Library','library/','Framework documents and references'],['Monthly reports','library/#monthly','One summary for each month'],['Ecosystem modules','ransomware-edp-modules-v1.0.html','A deep dive on each part of the ecosystem']]],
+ ['New to ransomware',[['Plain-language primer','ransomware-for-dummies-v1.0.html','Start here'],['Ransomware: an expos\u00e9','ransomware-expose-v1.0.html','A guided introduction for new analysts'],['End Krysha','https://endkrysha.com/','The stories and the people behind the data']]]];
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},abs=u=>/^https?:/.test(u)?u:R+u;
+const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const day=d=>MN[+d.slice(5,7)-1].slice(0,3)+' '+(+d.slice(8,10))+', '+d.slice(0,4),mon=m=>MN[+m.slice(5)-1]+' '+m.slice(0,4),n=x=>Number(x).toLocaleString('en-US');
+PAGES.forEach(([h,l])=>{const p=el('div');p.append(el('h3','',h));l.forEach(([t,u])=>{const a=el('a','',t);a.href=abs(u);p.append(a)});$('pgrid').append(p)});
+const btn=$('all'),pan=$('panel');function tog(o){pan.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);btn.textContent=o?'Close':'All pages'}
+btn.onclick=()=>tog(!pan.classList.contains('open'));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pan.classList.contains('open')){tog(false);btn.focus()}});document.addEventListener('click',e=>{if(!e.target.closest('header'))tog(false)});
 
-document.getElementById("meta").innerHTML =
-  `Registry v${esc(R.meta.registry_version)} · generated ${esc(R.meta.generated)}<br>` +
-  `Map ${esc(R.meta.map_current)} · Baseline quarter: Q1 2026<br>` +
-  `<span class="badge c-CONFIRMED">WAIS: ${esc(R.wais_validation.status)}</span>`;
+/* ==== PAYMENTS: the only part updated by hand, once a quarter, from Coveware's report ==== */
+const PAY=[ /* quarter, share paid %, average $, median $ */
+['2024 Q4',25],['2025 Q1',27,552777,200000],['2025 Q2',26,1130070,400000],['2025 Q3',23,376941,140000],['2025 Q4',20,591988,325000],['2026 Q1',23,680081,300750],['2026 Q2',19,1880612,150000],['2026 Q3',20,1025278,400000]];
+const PAY_CHECKED='2026-12-25';
+const SRC=[['Reconstitution interval, this site','/reconstitution.html'],['Takedown scoreboard, this site','/scoreboard.html'],['Sanctions and indictments, this site','/tracker.html'],
+['Coveware by Veeam, Q1 2026 report (paying share, 2024 to Q1 2026)','https://www.veeam.com/analyst-reports/coveware-report-q1-2026_wp.pdf'],
+['Coveware by Veeam, Q2 2026 (published July 2026)','https://www.veeam.com/blog/cyber-extortion-payment-trends-q2-2026.html'],
+['Coveware by Veeam, Q3 2026 (published October 2026)','https://coveware.com/2026/10/the-silent-ransom-group-leak-shows-why-paying-for-silence-fails/'],
+['Stingrai, table of Coveware figures by quarter (Q2 2026 paying share; 2025 payment sizes)','https://www.stingrai.io/blog/ransomware-statistics-2026'],
+['Leak-site claims collected from ransomware.live, this site','/observatory']];
+/* ---- the sums. Each function takes one of the site's own data files. ---- */
+const yr=d=>d.slice(0,4);
+/* two shares differ only if the gap is bigger than chance would easily give (90% level) */
+const differ=(a,an,b,bn)=>{const p=(a+b)/(an+bn),s=Math.sqrt(p*(1-p)*(1/an+1/bn));return s>0&&Math.abs(a/an-b/bn)/s>1.64};
+function rebuild(R){const Y={},D=[];let not=0,open=0;
+ for(const e of R.episodes)for(const k of e.clocks||[]){if(k.class==='open')open++;if(k.class!=='closed'&&k.class!=='censored')continue;
+  const y=yr(k.clockDate||e.date);Y[y]=Y[y]||{fast:0,slow:0,not:0};
+  if(k.class==='closed'){D.push(k.migrationDays);Y[y][k.migrationDays<=90?'fast':'slow']++}else{not++;Y[y].not++}}
+ D.sort((a,b)=>a-b);const h=D.length>>1;
+ return{back:D.length,not,open,median:D.length%2?D[h]:(D[h-1]+D[h])/2,years:Y,asOf:R.meta.asOf}}
+function durability(B){const Y={},C={5:0,4:0,3:0,2:0,1:0};let tbd=0,n=0;
+ for(const o of B.operations){if(typeof o.score!=='number'){tbd++;continue}n++;C[o.score]++;const y=yr(o.date);Y[y]=Y[y]||{hi:0,n:0};Y[y].n++;if(o.score>=4)Y[y].hi++}
+ return{C,n,tbd,years:Y,asOf:B.meta.asOf}}
+function reach(E){const cut=new Date(new Date(E.meta.asOf)-90*864e5).toISOString().slice(0,10);
+ let west=0,home=0,free=0,recent=0;const sent={};
+ for(const p of E.individuals){const m=/^Sentenced[^;:]*(20\d\d)/.exec(p.status);if(m)sent[m[1]]=(sent[m[1]]||0)+1;
+  if(!/DOJ|FBI|USSS|Most Wanted|Europol|Police|NCA\/CPS/.test(p.sources))continue;
+  const last=p.name.replace(/\(.*\)/,'').trim().split(' ').pop(),A=E.actions.filter(a=>(a.targets+' '+a.summary).includes(last)).map(a=>a.date).sort();
+  if(A.length&&A[0]>cut&&!/20(1\d|2[0-5])/.test(p.status+p.sanctions)){recent++;continue}
+  if(/Russian custody|Russian malware/.test(p.status))home++;
+  else if(/Sentenced|Convicted|custody|^Arrested|Extradited|pretrial release|Pleaded/.test(p.status))west++;else free++}
+ return{west,home,free,recent,n:west+home+free,sent,asOf:E.meta.asOf}}
+function claims(V){const Q={},now=V.meta.built.slice(0,7),cur=now.slice(0,4)+' Q'+Math.ceil(+now.slice(5)/3);
+ for(const[k,v]of Object.entries(V.months)){const q=k.slice(0,4)+' Q'+Math.ceil(+k.slice(5)/3);Q[q]=Q[q]||{};for(const[g,c]of Object.entries(v.by_group))Q[q][g]=(Q[q][g]||0)+c}
+ const all=Object.keys(Q).sort().map(q=>{const v=Object.values(Q[q]).sort((a,b)=>b-a),t=v.reduce((a,b)=>a+b,0),five=v.filter(x=>x>=5);return{q,t,g:v.length,g5:five.length,per:t/v.length,per5:five.reduce((a,b)=>a+b,0)/five.length,top5:v.slice(0,5).reduce((a,b)=>a+b,0)/t}});
+ return{q:all.filter(x=>x.q!==cur).slice(-9),cur:all.find(x=>x.q===cur),built:V.meta.built}}
 
-// Theme cards
-const counts = t => R.kpis.filter(k=>k.theme===t);
-const headline = {
-  A: () => { const k = R.kpis.find(k=>k.id==="A-1"); return k ? k.periods["2026Q1"].split(";")[0] : ""; },
-  B: () => "Consolidation reversal: top 10 groups = 71% of Q1 victims",
-  C: () => { const k = R.kpis.find(k=>k.id==="C-2c"); return k ? k.periods["2026Q1"].split(".")[0] : ""; }
-};
-document.getElementById("theme-cards").innerHTML = Object.entries(R.themes).map(([t,name])=>{
-  const ks = counts(t);
-  const known = ks.filter(k=>!/^UNKNOWN/.test(k.periods["2026Q1"])).length;
-  return `<div class="card"><h3>Theme ${t}: ${esc(name)}</h3>
-    <div class="big">${known}/${ks.length} <span style="font-size:11px;color:#5e7a98;font-weight:400">KPIs with data</span></div>
-    <div class="small">${esc(headline[t]())}</div></div>`;
-}).join("");
-
-// KPI table
-let rows = `<tr><th>ID</th><th>KPI</th><th>Conf.</th><th style="min-width:170px">Baseline (pre-2026)</th><th style="min-width:230px">Q1 2026</th><th>Trend</th><th>Maturity</th></tr>`;
-for (const [t,name] of Object.entries(R.themes)) {
-  rows += `<tr class="theme-row"><td colspan="7">Theme ${t}: ${esc(name)}</td></tr>`;
-  for (const k of counts(t)) {
-    rows += `<tr><td class="kpi-id">${esc(k.id)}</td><td>${esc(k.name)}</td><td>${chip(k.confidence)}</td>
-      <td class="muted">${esc(k.baseline_pre2026)}</td><td>${esc(k.periods["2026Q1"])}</td>
-      <td class="${trendClass(k.trend)}">${esc(k.trend||"")}</td><td class="muted">${esc(k.maturity)}</td></tr>`;
-  }
+let M={"r":{"back":21,"not":19,"open":5,"median":1,"years":{"2021":{"fast":0,"slow":0,"not":2},"2022":{"fast":2,"slow":0,"not":0},"2023":{"fast":2,"slow":1,"not":0},"2024":{"fast":0,"slow":2,"not":2},"2025":{"fast":8,"slow":1,"not":5},"2026":{"fast":5,"slow":0,"not":10}},"asOf":"2026-10-11"},"b":{"C":{"1":4,"2":5,"3":10,"4":12,"5":3},"n":34,"tbd":6,"years":{"2021":{"hi":2,"n":2},"2022":{"hi":1,"n":2},"2023":{"hi":2,"n":3},"2024":{"hi":1,"n":4},"2025":{"hi":6,"n":15},"2026":{"hi":3,"n":8}},"asOf":"2026-11-11"},"e":{"west":29,"home":2,"free":45,"recent":1,"n":76,"sent":{"2024":2,"2025":2,"2026":11},"asOf":"2026-12-24"},"v":{"q":[{"q":"2024 Q3","t":1348,"g":73,"g5":46,"per":18.465753424657535,"per5":28.043478260869566,"top5":0.3731454005934718},{"q":"2024 Q4","t":1982,"g":71,"g5":52,"per":27.91549295774648,"per5":37.40384615384615,"top5":0.32795156407669024},{"q":"2025 Q1","t":2465,"g":90,"g5":59,"per":27.38888888888889,"per5":40.779661016949156,"top5":0.4478701825557809},{"q":"2025 Q2","t":1688,"g":87,"g5":60,"per":19.402298850574713,"per5":27.1,"top5":0.4087677725118483},{"q":"2025 Q3","t":1579,"g":83,"g5":53,"per":19.02409638554217,"per5":28.37735849056604,"top5":0.41988600379987334},{"q":"2025 Q4","t":2255,"g":80,"g5":57,"per":28.1875,"per5":38.85964912280702,"top5":0.45277161862527715},{"q":"2026 Q1","t":2329,"g":81,"g5":49,"per":28.753086419753085,"per5":46.265306122448976,"top5":0.42765135251180764},{"q":"2026 Q2","t":2262,"g":96,"g5":65,"per":23.5625,"per5":33.753846153846155,"top5":0.40185676392572944},{"q":"2026 Q3","t":2815,"g":109,"g5":82,"per":25.825688073394495,"per5":33.707317073170735,"top5":0.3602131438721137}],"cur":{"q":"2026 Q4","t":3653,"g":127,"g5":92,"per":28.763779527559056,"per5":38.96739130434783,"top5":0.37640295647413086},"built":"2026-12-24T13:18:06Z"}};
+const s=(...i)=>i.map(x=>`<sup><a href="#s${x}" aria-label="Source ${x}">${x}</a></sup>`).join('<sup> </sup>');
+const pc=(a,b)=>Math.round(100*a/b),usd=x=>x==null?'n/a':x>=1e6?'$'+(x/1e6).toFixed(2)+'M':'$'+Math.round(x/1e3)+'K',f1=x=>x.toFixed(1);
+const qn=q=>q.slice(5)+' '+q.slice(0,4),ql=q=>`${q.slice(5)}<br>${q.slice(0,4)}`,avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const cols=(rows,cap)=>{const mx=Math.max(...rows.map(r=>r[1]));return`<figure><figcaption>${cap}</figcaption><div class="cols" role="img" aria-label="${cap}: ${rows.map(r=>r[2]+' in '+r[0]).join(', ')}">${rows.map((r,i)=>`<div class="col${i===rows.length-1?' last':''}"><u>${r[2]}</u><i style="height:${80*r[1]/mx}%"></i></div>`).join('')}</div><div class="xl">${rows.map(r=>`<span>${ql(r[0])}</span>`).join('')}</div>`};
+const TAG={better:'Better',worse:'Worse',flat:'No clear change',none:'No trend yet',up:'Rising',down:'Falling'};
+/* newest two years with enough finished cases to compare */
+const two=(Y,n)=>Object.keys(Y).filter(y=>n(Y[y])>=8).sort().slice(-2);
+function measures(){
+ const R=M.r,B=M.b,E=M.e,V=M.v,o=[];
+ {const t=v=>v.fast+v.slow+v.not,[a,b]=two(R.years,t),x=R.years[a],y=R.years[b],d=differ(x.fast,t(x),y.fast,t(y)),st=d?(y.fast/t(y)<x.fast/t(x)?'better':'worse'):'flat';
+ const ys=Object.keys(R.years).sort(),mx=Math.max(...ys.map(k=>t(R.years[k])));
+ o.push({id:'rebuild',h:'Do they come back after a hit?',st,one:`${R.back} of ${R.back+R.not} came back, half of them within ${R.median} day${R.median===1?'':'s'}`,
+ is:`After a takedown or sanction, how long until the service is running again or its customers have moved to a replacement.${s(1)}`,
+ way:`<b>Of ${R.back+R.not} targets hit since 2021 and watched for at least 90 days, ${R.back} came back.</b> Half of those were back within ${R.median} day${R.median===1?'':'s'}. The share back within 90 days was ${x.fast} of ${t(x)} for hits in ${a} and ${y.fast} of ${t(y)} for ${b}. ${d?'That is a real shift.':'With so few cases, that gap could be chance.'}`,
+ do:'Look for the replacement before the hit. In several cases it was already running, so name and hit the successor in the same operation.',
+ fig:`<figure><figcaption>Targets hit, by year, and what happened next</figcaption><div class="cols" role="img" aria-label="${ys.map(k=>`${k}: ${R.years[k].fast} back within 90 days, ${R.years[k].slow} back later, ${R.years[k].not} not back`).join('; ')}">${ys.map(k=>{const v=R.years[k],p=n=>86*n/mx;return`<div class="col stack"><u>${t(v)}</u>${v.not?`<i class="c" style="height:${p(v.not)}%"></i>`:''}${v.slow?`<i class="b" style="height:${p(v.slow)}%"></i>`:''}${v.fast?`<i class="a" style="height:${p(v.fast)}%"></i>`:''}</div>`}).join('')}</div><div class="xl">${ys.map(k=>`<span>${k}</span>`).join('')}</div><div class="key"><span><i class="a"></i>Back within 90 days</span><span><i class="b"></i>Back later</span><span><i class="c"></i>No return seen</span></div><p class="fn">"No return seen" means none found in public reporting. ${R.open} newer hits were too recent to count. Checked to ${day(R.asOf)}.</p></figure>`})}
+ {const [a,b]=two(B.years,v=>v.n),x=B.years[a],y=B.years[b],d=differ(x.hi,x.n,y.hi,y.n),st=d?(y.hi/y.n>x.hi/x.n?'better':'worse'):'flat',hi=B.C[5]+B.C[4],L=[[5,'Dead, people caught'],[4,'Dead or inert'],[3,'Weakened'],[2,'Moved or rebranded'],[1,'No effect']],mx=Math.max(...Object.values(B.C));
+ o.push({id:'last',h:'Do takedowns last?',st,one:`${hi} of ${B.n} scored operations finished their target`,
+ is:`Each operation is scored from 1 (no effect) to 5 (target dead and its people caught) once 90 days have passed.${s(2)}`,
+ way:`<b>${hi} of ${B.n} scored operations killed the target or left it inert.</b> That was ${x.hi} of ${x.n} in ${a} and ${y.hi} of ${y.n} so far in ${b}. ${d?'That is a real shift.':'Too close to call a change.'}`,
+ do:'Go for the operators along with the service. An operation that leaves them free can score 4 at best.',
+ fig:`<figure><figcaption>Scored operations by result</figcaption><ul class="rank">${L.map(([n,t])=>`<li><span>${t}</span><span class="t"><i style="width:${100*B.C[n]/mx}%"></i></span><b>${B.C[n]}</b></li>`).join('')}</ul><p class="fn">${B.tbd} more are waiting for a score. Scored to ${day(B.asOf)}.</p></figure>`})}
+ {const g=E.west+E.home,ys=Object.keys(E.sent).sort().slice(-2);
+ o.push({id:'reach',h:'Are the people being caught?',st:'none',one:`${g} of ${E.n} wanted people have been arrested`,
+ is:`Of the people facing a Western criminal case, how many have been arrested. People who are only sanctioned are left out, because there is no warrant to serve.${s(3)}`,
+ way:`<b>${E.west} of ${E.n} were arrested outside Russia, ${E.home} inside Russia, and ${E.free} are still free.</b> This is the first count made this way, so there is no trend yet. Of the ${Object.values(E.sent).reduce((a,b)=>a+b,0)} sentencings on the tracker, ${E.sent[ys[1]]} came in ${ys[1]}.`,
+ do:'Keep warrants and Red Notices live in the countries they travel to. The arrests on the tracker came in places such as Georgia, Thailand, Israel, Finland, Italy and India.',
+ fig:`<figure><figcaption>${E.n} people with a criminal case against them</figcaption><div class="bar1" role="img" aria-label="${E.west} arrested outside Russia, ${E.home} arrested in Russia, ${E.free} still free"><i class="a" style="flex:${E.west}"></i><i class="b" style="flex:${E.home}"></i><i class="c" style="flex:${E.free}"></i></div><div class="key"><span><i class="a"></i>Arrested outside Russia: ${E.west}</span><span><i class="b"></i>Arrested in Russia: ${E.home}</span><span><i class="c"></i>Still free: ${E.free}</span></div><p class="fn">Arrested includes people since convicted, bailed or released.${E.recent?` ${E.recent} person first named in the last 90 days is left out.`:''} Checked to ${day(E.asOf)}.</p></figure>`})}
+ {const P=PAY,l=P[P.length-1],n4=avg(P.slice(-4).map(p=>p[1])),p4=avg(P.slice(-8,-4).map(p=>p[1])),st=n4<p4-2?'better':n4>p4+2?'worse':'flat',md=P.filter(p=>p[3]).map(p=>p[3]);
+ o.push({id:'pay',h:'Are victims still paying?',st,one:`About ${l[1]}% paid in ${qn(l[0])}`,
+ is:`The share of victims who paid, and how much, among cases handled by one response firm, Coveware. It is one firm's clients, so read the direction more than the level.`,
+ way:`<b>The paying share averaged about ${Math.round(n4)}% over the last four quarters, against ${Math.round(p4)}% over the four before.</b>${s(4,5,6,7)} Size has no direction: the middle payment has swung between ${usd(Math.min(...md))} and ${usd(Math.max(...md))}, and one or two huge payments drag the average.`,
+ do:'Push the share down again. Tell victims plainly that paying for silence often fails, and get recovery help to them in the first days.',
+ fig:cols(P.map(p=>[p[0],p[1],p[1]+'%']),'Share of Coveware cases that paid')+`<table class="pay"><thead><tr><th>Quarter</th><th>Middle payment</th><th>Average payment</th></tr></thead><tbody>${P.slice(-4).map(p=>`<tr><td>${qn(p[0])}</td><td>${usd(p[3])}</td><td>${usd(p[2])}</td></tr>`).join('')}</tbody></table><p class="fn">Q3 2026 is Coveware's "nearly 80%" unpaid, rounded. Updated by hand each quarter, last on ${day(PAY_CHECKED)}.</p></figure>`})}
+ const q=V.q,z=q[q.length-1],w=q[q.length-5],c=V.cur;
+ {const st=z.per>w.per*1.1?'up':z.per<w.per*.9?'down':'flat';
+ o.push({k:1,id:'claims',h:'How many victims are they claiming?',st,one:`${n(z.t)} claims in ${qn(z.q)}, ${n(w.t)} a year before`,
+ is:`Victims posted on leak sites, in total and per active group. A claim is the crew's word, not a confirmed attack.${s(8)}`,
+ way:`<b>${qn(z.q)} had ${n(z.t)} claims, ${z.t>w.t?'up':'down'} ${Math.abs(pc(z.t-w.t,w.t))}% on a year earlier.</b> Per active group it went from ${f1(w.per)} to ${f1(z.per)}. Counting only groups with five or more claims, ${f1(w.per5)} to ${f1(z.per5)}.${c?` This quarter has ${n(c.t)} so far.`:''}`,
+ do:'Always report claims beside the number of groups. The total alone cannot tell more crews from busier crews.',
+ fig:cols(q.map(x=>[x.q,x.t,n(x.t)]).slice(-6),'Victim claims by quarter')+`<p class="fn">Finished quarters only. Collected ${day(V.built)}.</p></figure>`})}
+ {const st=z.g5>w.g5*1.1?'up':z.g5<w.g5*.9?'down':'flat';
+ o.push({k:1,id:'groups',h:'How many crews are there?',st,one:`${z.g} active in ${qn(z.q)}, ${w.g} a year before`,
+ is:`Groups that posted at least one victim in the quarter, and how much of the total the five biggest hold.${s(8)}`,
+ way:`<b>${z.g} groups were active in ${qn(z.q)}, against ${w.g} a year earlier.</b> Those with five or more claims went from ${w.g5} to ${z.g5}. The top five held ${Math.round(100*z.top5)}% of claims, against ${Math.round(100*w.top5)}%.`,
+ do:z.top5<w.top5?'Removing one brand now takes out a smaller slice. Aim at what many crews share: hosting, access sellers and cash-out.':'The biggest crews hold more of the total, so hitting one of them counts for more. Hit their shared hosting and cash-out in the same operation.',
+ fig:cols(q.map(x=>[x.q,x.g,x.g]).slice(-6),'Active groups by quarter')+`<p class="fn">Names on leak sites, so one crew using two names counts twice. Collected ${day(V.built)}.</p></figure>`})}
+ return o}
+function draw(){
+ const O=measures(),res=O.filter(m=>!m.k),up=res.filter(m=>m.st==='better'),dn=res.filter(m=>m.st==='worse'),W=['None','One','Two','Three','Four'];
+ const pay=up.find(m=>m.id==='pay'),act=O.filter(m=>m.k);
+ $('verdict').innerHTML=(up.length?`<b>${W[up.length]} of the four results ${up.length===1?'is':'are'} moving the right way${pay&&up.length===1?': a smaller share of victims is paying':''}.</b> `:'<b>None of the four results is moving the right way.</b> ')+(dn.length?`${W[dn.length]} ${dn.length===1?'is':'are'} getting worse. `:up.length<4?'The rest show no clear change or have no trend yet. ':'')+(act.every(m=>m.st==='up')?'There are more crews than a year ago, and they are claiming more victims.':'');
+ $('sum').innerHTML=O.map(m=>`<a href="#${m.id}"><b>${m.h}</b><span>${m.one}</span><span class="tag ${m.st}">${TAG[m.st]}</span></a>`).join('');
+ const card=m=>`<article class="k" id="${m.id}"><header><h3>${m.h}</h3><span class="tag ${m.st}">${TAG[m.st]}</span></header><dl><dt>What it is</dt><dd>${m.is}</dd><dt>Which way it is moving</dt><dd>${m.way}</dd><dt>What to do about it (analyst judgment)</dt><dd>${m.do}</dd></dl>${m.fig}</article>`;
+ $('out').innerHTML=res.map(card).join('');$('act').innerHTML=act.map(card).join('');
+ $('src').innerHTML=SRC.map(([t,u],i)=>`<li id="s${i+1}"><a href="${u}">${t}</a></li>`).join('');
+ $('fresh').textContent='Five of the six measures update when the site data does. Payments are updated by hand each quarter.';
+ $('ff').textContent='Claims collected '+day(M.v.built)+'.';
 }
-document.getElementById("kpi-table").innerHTML = rows;
+draw();
+/* live refresh from the site's own files; the copy above stays if one fails */
+const H='/';
+const J=(u,f)=>fetch(H+u).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{f(j);draw()}).catch(()=>{});
+J('data/scoreboard.json',j=>M.b=durability(j));J('data/enforcement.json',j=>M.e=reach(j));J('data/measurement/victims-monthly.json',j=>M.v=claims(j));
+{const x=document.createElement('script');x.src=H+'data/reconstitution-data.js';x.onload=()=>{try{M.r=rebuild(RECONSTITUTION);draw()}catch(e){}};document.head.append(x)}
 
-// Chart (SVG bars)
-(function(){
-  const data = R.leak_site_monthly, W = document.getElementById("chart-wrap").clientWidth - 40, H = 240, pad = 30;
-  const max = Math.max(...data.map(d=>d.victims));
-  const bw = Math.max(6, Math.floor((W - pad) / data.length) - 3);
-  let svg = "";
-  data.forEach((d,i)=>{
-    const h = Math.round((d.victims/max)*(H-50));
-    const x = pad + i*(bw+3), y = H-25-h;
-    const is2026 = d.month.includes("2026");
-    svg += `<rect x="${x}" y="${y}" width="${bw}" height="${h}" fill="${is2026 ? "#5a9acc" : "#27405f"}"><title>${esc(d.month)}: ${d.victims}${d.note? " | "+esc(d.note):""}</title></rect>`;
-    if (i%3===0) svg += `<text x="${x}" y="${H-10}" fill="#4e6e8e" font-size="8.5">${esc(d.month.replace(" 20"," '"))}</text>`;
-  });
-  svg += `<text x="2" y="14" fill="#4e6e8e" font-size="9">max ${max}</text>`;
-  document.getElementById("chart").innerHTML = svg;
-  const q1 = data.filter(d=>["Jan 2026","Feb 2026","Mar 2026"].includes(d.month)).map(d=>d.victims);
-  document.getElementById("chart-legend").textContent =
-    `Source: ${data[0].source}. Blue bars = 2026. Q1 2026 total: ${q1.reduce((a,b)=>a+b,0)} (avg ${Math.round(q1.reduce((a,b)=>a+b,0)/3)}/month). Hover any bar for the month value and notes.`;
-})();
-
-// Quarterly history
-if (R.historical_quarters) {
-  const hq = R.historical_quarters.quarters;
-  const fm = v => (v===null||v===undefined||v==="") ? "<span class='t-na'>n/a</span>" : esc(v);
-  const money = v => (v===null||v===undefined) ? "<span class='t-na'>n/a</span>" : "$" + Number(v).toLocaleString();
-  document.getElementById("history-table").innerHTML =
-    `<tr><th>Quarter</th><th>Victims (leak sites)</th><th>Payments $M (est.)</th><th>Pay rate %</th><th>Median payment</th><th title="Curated count: new RaaS brands reaching operational significance in the mapped Russia/CIS ecosystem. Narrower by design than vendor new-group censuses. See note below.">New brands (curated)</th><th>Exit scams</th><th>Defections</th><th>RU domestic</th><th>Takedowns / relaunch</th><th>Sample: cases / median</th><th style="min-width:240px">Notable events</th></tr>` +
-    hq.map(q=>`<tr><td class="kpi-id">${esc(q.quarter)}</td>
-     <td><b>${fm(q.victims)}</b><div class="muted">${esc(q.victims_source||"")}</div></td>
-     <td>${fm(q.payments_est_musd)}<div class="muted">${esc((q.payments_note||"").slice(0,60))}</div></td>
-     <td>${fm(q.payment_rate_pct)}</td>
-     <td>${money(q.median_payment_usd)}</td>
-     <td>${fm(q.strife && q.strife.new_brands)}</td>
-     <td>${fm(q.strife && q.strife.exit_scams)}</td>
-     <td>${fm(q.strife && q.strife.defections)}</td>
-     <td class="${q.ru_domestic_actions ? "t-up" : "t-na"}">${fm(q.ru_domestic_actions)}</td>
-     <td>${fm(q.takedowns)}<div class="muted">${esc(q.relaunch_status||"")}</div></td>
-     <td>${q.curated_sample ? esc(q.curated_sample.cases) + " / $" + Number(q.curated_sample.median_paid_usd).toLocaleString() : "<span class='t-na'>n/a</span>"}</td>
-     <td class="muted">${esc(q.notable_events||"")}</td></tr>`).join("");
-  document.getElementById("history-note").textContent = R.historical_quarters.note;
-}
-
-// Groups
-function statusClass(s){ s=(s||"").toLowerCase();
-  if(s.includes("dissolv")) return "s-dissolved";
-  if(s.includes("degraded")) return "s-degraded";
-  if(s.includes("operational")) return "s-operational"; return ""; }
-document.getElementById("group-table").innerHTML =
-  `<tr><th>Group</th><th>Status</th><th>First Action</th><th>Capacity vs Baseline</th><th>Financial Rails</th><th>Protection Layer</th><th>Reconst. Risk</th><th>Last WAIS</th><th>Strife</th><th>Next Review</th></tr>` +
-  R.groups.map(g=>`<tr><td><b>${esc(g.name)}</b></td><td class="${statusClass(g.status)}">${esc(g.status)}</td>
-   <td class="muted">${esc(g.date_first_action)}</td><td>${esc(g.op_capacity)}</td><td>${esc(g.financial_rails)}</td>
-   <td>${esc(g.protection_layer)}</td><td>${esc(g.reconstitution_risk)}</td><td>${esc(g.last_wais)}</td>
-   <td>${esc(g.strife_events)}</td><td class="muted">${esc(g.next_review)}</td></tr>`).join("");
-
-// Nodes
-document.getElementById("node-table").innerHTML =
-  `<tr><th>Node</th><th>Name</th><th>Priority</th><th style="min-width:280px">Current Status</th><th>Owner</th><th>Level</th><th>Conf.</th><th>Updated</th></tr>` +
-  R.nodes.map(n=>`<tr><td class="kpi-id">${esc(n.id)}</td><td>${esc(n.name)}</td><td>${esc(n.priority)}</td>
-   <td>${esc(n.status_summary)}</td><td class="muted">${esc(n.owner)}</td><td class="muted">${esc(n.level)}</td>
-   <td>${chip(n.confidence)}</td><td class="muted">${esc(n.last_updated)}</td></tr>`).join("");
-
-// WAIS
-document.getElementById("wais-validation").innerHTML =
-  `<h3>Validation Status</h3><div class="big">${esc(R.wais_validation.status)}</div>
-   <div class="small">${esc(R.wais_validation.detail)} (${esc(R.wais_validation.date)})</div>`;
-if (R.wais_population) {
-  document.getElementById("wais-population").innerHTML =
-    `<h3>Scored Population</h3><div class="big">n = ${R.wais_population.n} <span style="font-size:11px;color:#5e7a98;font-weight:400">(${esc(R.wais_population.distribution)})</span></div>
-     <div class="small">${esc(R.wais_population.rule)}</div>`;
-  document.getElementById("wais-exclusions").textContent = "Exclusions register: " + R.wais_population.exclusions;
-}
-function catClass(c){ c=(c||"").toUpperCase();
-  if(c.startsWith("HIGH")) return "t-down"; if(c.startsWith("MODERATE")) return "t-mixed";
-  if(c.startsWith("PENDING")) return "t-na"; return ""; }
-document.getElementById("wais-table").innerHTML =
-  `<tr><th>Op ID</th><th>Date</th><th style="min-width:200px">Actor</th><th>Node / Role</th><th>NC</th><th>Coop</th><th>TC</th><th>RI</th><th>Bonus</th><th>Final</th><th>Category</th><th>A-1</th><th>Conf.</th><th style="min-width:240px">Scoring Note</th></tr>` +
-  R.wais_events.map(w=>`<tr><td class="kpi-id">${esc(w.op_id)}</td><td class="muted">${esc(w.date)}</td><td>${esc(w.actor)}</td>
-   <td class="muted">${esc(w.node_role||"")}</td>
-   <td>${esc(w.node_criticality)}</td><td>${esc(w.cooperation_output)}</td><td>${esc(w.trust_cascade)}</td><td>${esc(w.reconstitution_impact)}</td>
-   <td>${esc(w.coord_bonus)}</td><td><b>${esc(w.final)}</b></td><td class="${catClass(w.category)}">${esc(w.category)}</td>
-   <td>${w.dual_log_a1==="Yes" ? "✓" : ""}</td><td>${chip(w.confidence)}</td><td class="muted">${esc(w.note||"")}</td></tr>`).join("");
-document.getElementById("waisd-table").innerHTML =
-  `<tr><th>Event</th><th>Date</th><th>NC</th><th>IY</th><th>TC</th><th>Ex-ante (3-9)</th><th>Outcome RI</th><th style="min-width:260px">Outcome</th></tr>` +
-  R.waisd_events.map(w=>`<tr><td><b>${esc(w.event)}</b></td><td class="muted">${esc(w.date)}</td>
-   <td>${w.nc}</td><td>${w.iy}</td><td>${w.tc}</td><td><b>${w.ex_ante}</b></td><td><b>${w.outcome_ri}</b></td><td>${esc(w.outcome)}</td></tr>`).join("");
-
-// Sources
-document.getElementById("source-table").innerHTML =
-  `<tr><th>Data Point</th><th>Value Used</th><th>Source</th><th>Date</th><th>Conf.</th></tr>` +
-  R.sources.map(s=>`<tr><td>${esc(s.item)}</td><td>${esc(s.value)}</td>
-   <td>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.source)}</a>` : esc(s.source)}</td>
-   <td class="muted">${esc(s.date)}</td><td>${chip(s.confidence)}</td></tr>`).join("");
-
-document.getElementById("footer").innerHTML =
-  `Every value on this page is rendered from <b>data/registry.js</b> (registry v${esc(R.meta.registry_version)}, ${esc(R.meta.generated)}). ` +
-  `To update the dashboard, update the registry via the <a href="kpi-input-matrix.html">input matrix</a> and replace that one file. ` +
-  `Changelog: ${R.meta.changelog.map(c=>esc(c.date)+" "+esc(c.change)).join(" · ")}`;
-</script>
-</body>
-</html>
+</script></body></html>
