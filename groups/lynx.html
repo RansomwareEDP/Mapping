@@ -1,1530 +1,794 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>INC / Lynx / Sinobi | Ransomware EDP Threat Actor Library</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root {
-  --navy:        #0f1b2d;
-  --navy-mid:    #1a2d45;
-  --navy-light:  #243a56;
-  --accent:      #c0392b;
-  --accent-soft: #e8d5d3;
-  --blue:        #2471a3;
-  --blue-soft:   #d4e6f1;
-  --teal:        #148f77;
-  --teal-soft:   #d0ece7;
-  --amber:       #b7770d;
-  --amber-soft:  #fdebd0;
-  --green:       #1e8449;
-  --green-soft:  #d5f5e3;
-  --gray-100:    #f8f9fb;
-  --gray-200:    #eef0f3;
-  --gray-300:    #d8dce2;
-  --gray-400:    #9aa3af;
-  --gray-600:    #5a6472;
-  --gray-800:    #2c3440;
-  --text:        #1c2530;
-  --sidebar-w:   280px;
-  --header-h:    56px;
-}
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-body {
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 14px;
-  color: var(--text);
-  background: var(--gray-100);
-  line-height: 1.6;
-}
-
-/* TOP BAR */
-.topbar {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  height: var(--header-h);
-  background: var(--navy);
-  display: flex; align-items: center; padding: 0 24px;
-  border-bottom: 2px solid var(--accent);
-}
-.topbar-brand { color: #fff; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
-.topbar-brand span { color: var(--accent); }
-.topbar-tag { margin-left: auto; font-size: 11px; color: var(--gray-400); letter-spacing: 0.05em; }
-
-/* LAYOUT */
-.layout {
-  display: flex;
-  margin-top: var(--header-h);
-  min-height: calc(100vh - var(--header-h));
-}
-
-/* SIDEBAR */
-.sidebar {
-  width: var(--sidebar-w);
-  min-width: var(--sidebar-w);
-  background: var(--navy-mid);
-  position: sticky;
-  top: var(--header-h);
-  height: calc(100vh - var(--header-h));
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  padding-bottom: 32px;
-}
-.sidebar::-webkit-scrollbar { width: 4px; }
-.sidebar::-webkit-scrollbar-track { background: transparent; }
-.sidebar::-webkit-scrollbar-thumb { background: var(--navy-light); border-radius: 2px; }
-
-.sidebar-section-label {
-  font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--gray-400);
-  padding: 20px 20px 8px;
-}
-
-.group-list { padding: 0 12px 8px; }
-.group-item {
-  display: flex; align-items: center; gap: 10px;
-  padding: 9px 12px; border-radius: 8px;
-  font-size: 13px; font-weight: 500;
-  cursor: pointer; text-decoration: none;
-  transition: background 0.15s;
-  color: var(--gray-400);
-  margin-bottom: 2px;
-}
-.group-item.active { background: var(--navy-light); color: #fff; }
-.group-item:hover:not(.active) { background: rgba(255,255,255,0.05); color: var(--gray-300); }
-.group-item.coming-soon { cursor: default; opacity: 0.5; }
-.group-item.coming-soon:hover { background: transparent; color: var(--gray-400); }
-.group-dot {
-  width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
-}
-.dot-active { background: #e74c3c; }
-.dot-st-active { background: #2ecc71; }
-.dot-st-disrupted { background: #f1c40f; }
-.dot-st-inactive { background: #9ba1ab; }
-.dot-st-defunct { background: #e05252; }
-.group-details { border-top: 1px solid var(--navy-light); margin-top: 4px; }
-.group-summary { list-style: none; cursor: pointer; padding: 12px 16px 10px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray-400); display: flex; align-items: center; gap: 8px; }
-.group-summary::-webkit-details-marker { display: none; }
-.group-summary::before { content: '\25B8'; font-size: 10px; transition: transform 0.15s; }
-.group-details[open] .group-summary::before { transform: rotate(90deg); }
-.group-count { margin-left: auto; font-family: monospace; font-size: 10px; background: var(--navy-light); color: var(--gray-400); padding: 1px 7px; border-radius: 10px; }
-.dot-dim { background: var(--gray-400); }
-.dot-conti { background: #c0392b; }
-.coming-tag {
-  margin-left: auto; font-size: 9px; font-weight: 600;
-  letter-spacing: 0.06em; color: var(--gray-400);
-  border: 1px solid var(--navy-light); border-radius: 4px;
-  padding: 1px 5px; text-transform: uppercase;
-}
-
-.section-nav { padding: 0 12px; }
-.section-nav a {
-  display: block; padding: 7px 12px; border-radius: 6px;
-  font-size: 12.5px; color: var(--gray-400); text-decoration: none;
-  transition: all 0.15s; border-left: 2px solid transparent;
-  margin-bottom: 1px;
-}
-.section-nav a:hover { color: var(--gray-300); background: rgba(255,255,255,0.04); }
-.section-nav a.active { color: #fff; border-left-color: var(--accent); background: rgba(255,255,255,0.05); }
-
-/* MAIN CONTENT */
-.main { flex: 1; min-width: 0; padding: 0 0 80px; }
-
-/* HERO */
-.hero {
-  background: var(--navy);
-  padding: 40px 48px 36px;
-  border-bottom: 1px solid var(--navy-light);
-}
-.hero-eyebrow {
-  font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--gray-400); margin-bottom: 10px;
-}
-.hero-title {
-  font-size: 42px; font-weight: 700; color: #fff;
-  letter-spacing: -0.02em; line-height: 1.1;
-}
-.hero-subtitle {
-  font-size: 15px; color: var(--gray-400); margin-top: 6px; margin-bottom: 20px;
-}
-.hero-badges { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 32px; }
-.badge {
-  font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
-  text-transform: uppercase; padding: 5px 12px; border-radius: 20px;
-}
-.badge-critical { background: var(--accent); color: #fff; }
-.badge-operational { background: #1e8449; color: #fff; }
-.badge-raas { background: var(--navy-light); color: var(--gray-300); border: 1px solid var(--navy-light); }
-.badge-cluster { background: #6c3483; color: #fff; }
-
-.kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
-.kpi-card {
-  background: var(--navy-mid);
-  border: 1px solid var(--navy-light);
-  border-radius: 10px; padding: 16px;
-}
-.kpi-label { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-400); margin-bottom: 6px; }
-.kpi-value { font-size: 22px; font-weight: 700; color: #fff; line-height: 1; }
-.kpi-sub { font-size: 11px; color: var(--gray-400); margin-top: 4px; }
-
-/* CONTENT SECTIONS */
-.content { padding: 0 48px; }
-.section { padding: 40px 0; border-bottom: 1px solid var(--gray-200); }
-.section:last-child { border-bottom: none; }
-
-.section-header {
-  display: flex; align-items: baseline; gap: 12px; margin-bottom: 24px;
-}
-.section-num {
-  font-size: 12px; font-weight: 700; color: var(--gray-400);
-  letter-spacing: 0.06em; min-width: 28px;
-}
-.section-title {
-  font-size: 20px; font-weight: 700; color: var(--navy);
-  letter-spacing: -0.01em;
-}
-.subsection { margin-bottom: 28px; }
-.subsection-title {
-  font-size: 14px; font-weight: 700; color: var(--navy);
-  margin-bottom: 10px; padding-bottom: 6px;
-  border-bottom: 1px solid var(--gray-200);
-}
-
-p { margin-bottom: 12px; line-height: 1.7; color: var(--gray-800); }
-p:last-child { margin-bottom: 0; }
-
-ul.content-list { padding-left: 0; list-style: none; margin-bottom: 12px; }
-ul.content-list li {
-  padding: 5px 0 5px 18px; position: relative; color: var(--gray-800);
-  line-height: 1.6;
-}
-ul.content-list li::before {
-  content: ''; position: absolute; left: 0; top: 13px;
-  width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
-}
-
-/* CONFIDENCE LABELS */
-.conf {
-  display: inline-flex; align-items: center; gap: 5px;
-  font-size: 11px; font-weight: 700; letter-spacing: 0.07em;
-  text-transform: uppercase; padding: 4px 10px; border-radius: 4px;
-  margin-bottom: 10px;
-}
-.conf-confirmed { background: var(--green-soft); color: var(--green); }
-.conf-credible  { background: var(--blue-soft);  color: var(--blue); }
-.conf-inference { background: var(--amber-soft); color: var(--amber); }
-.conf::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
-
-.conf-block {
-  border-left: 3px solid; border-radius: 0 6px 6px 0;
-  padding: 10px 14px; margin-bottom: 14px; font-size: 13px;
-}
-.conf-block.confirmed { border-color: var(--green); background: var(--green-soft); color: #145a32; }
-.conf-block.credible  { border-color: var(--blue);  background: var(--blue-soft);  color: #1a3a5c; }
-.conf-block.inference { border-color: var(--amber); background: var(--amber-soft); color: #7d5316; }
-.conf-block strong { font-weight: 700; }
-
-/* TABLES */
-.table-wrap { overflow-x: auto; margin: 16px 0; border-radius: 8px; border: 1px solid var(--gray-300); }
-table {
-  width: 100%; border-collapse: collapse;
-  font-size: 13px;
-}
-table thead tr { background: var(--navy); }
-table thead th {
-  padding: 11px 14px; text-align: left;
-  font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
-  text-transform: uppercase; color: #fff; white-space: nowrap;
-}
-table tbody tr:nth-child(even) { background: var(--gray-100); }
-table tbody tr:hover { background: var(--blue-soft); }
-table tbody td {
-  padding: 10px 14px; color: var(--gray-800);
-  border-bottom: 1px solid var(--gray-200);
-  vertical-align: top; line-height: 1.5;
-}
-table tbody tr:last-child td { border-bottom: none; }
-.mono { font-family: 'JetBrains Mono', monospace; font-size: 12px; }
-
-/* CALLOUT BOXES */
-.callout {
-  border-radius: 8px; padding: 16px 18px; margin: 16px 0; font-size: 13.5px;
-}
-.callout-warning { background: var(--amber-soft); border-left: 4px solid var(--amber); color: #6d4208; }
-.callout-info    { background: var(--blue-soft);  border-left: 4px solid var(--blue);  color: #174a70; }
-.callout-alert   { background: var(--accent-soft); border-left: 4px solid var(--accent); color: #7b1e1e; }
-.callout-success { background: var(--green-soft); border-left: 4px solid var(--green); color: #145a32; }
-.callout strong  { font-weight: 700; }
-
-/* METRIC GRID */
-.metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 16px 0; }
-.metric-card {
-  background: #fff; border: 1px solid var(--gray-300);
-  border-radius: 8px; padding: 14px 16px;
-}
-.metric-label { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-400); margin-bottom: 4px; }
-.metric-val   { font-size: 20px; font-weight: 700; color: var(--navy); }
-.metric-note  { font-size: 11px; color: var(--gray-400); margin-top: 2px; }
-.metric-card.highlight { border-color: var(--blue); background: var(--blue-soft); }
-.metric-card.highlight .metric-val { color: var(--blue); }
-
-/* SOURCE LIST */
-.source-toggle {
-  background: none; border: 1px solid var(--gray-300); border-radius: 6px;
-  padding: 8px 16px; font-size: 13px; cursor: pointer; color: var(--gray-600);
-  display: flex; align-items: center; gap: 8px;
-  transition: all 0.15s;
-}
-.source-toggle:hover { background: var(--gray-200); }
-.source-list { display: none; margin-top: 16px; }
-.source-list.open { display: block; }
-.source-category { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-400); margin: 16px 0 8px; }
-.source-item {
-  padding: 7px 12px; border-radius: 6px; margin-bottom: 3px;
-  font-size: 12.5px; color: var(--gray-800); background: #fff;
-  border: 1px solid var(--gray-200); display: flex; gap: 10px; align-items: baseline;
-}
-.source-num { font-size: 11px; font-weight: 700; color: var(--gray-400); min-width: 24px; }
-.source-item a { color: var(--blue); text-decoration: none; }
-.source-item a:hover { text-decoration: underline; }
-
-/* PILLAR CARDS */
-.pillar-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
-.pillar-card {
-  background: #fff; border: 1px solid var(--gray-300); border-radius: 8px;
-  padding: 16px; position: relative; overflow: hidden;
-}
-.pillar-card::before {
-  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
-}
-.pillar-card.confirmed::before { background: var(--green); }
-.pillar-card.credible::before  { background: var(--blue); }
-.pillar-card.inference::before { background: var(--amber); }
-.pillar-num { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-400); margin-bottom: 6px; }
-.pillar-title { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
-.pillar-body { font-size: 12.5px; color: var(--gray-800); line-height: 1.55; }
-
-/* PHASE LIST */
-.phase-list { margin: 16px 0; }
-.phase-item {
-  display: flex; gap: 16px; margin-bottom: 16px; align-items: flex-start;
-}
-.phase-num {
-  width: 32px; height: 32px; border-radius: 50%; background: var(--navy);
-  color: #fff; font-size: 13px; font-weight: 700; display: flex;
-  align-items: center; justify-content: center; flex-shrink: 0;
-  margin-top: 2px;
-}
-.phase-body { flex: 1; }
-.phase-title { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
-.phase-desc { font-size: 13px; color: var(--gray-800); line-height: 1.55; }
-
-/* FOOTER */
-.page-footer {
-  text-align: center; padding: 32px 48px;
-  font-size: 12px; color: var(--gray-400);
-  border-top: 1px solid var(--gray-200);
-}
-
-/* IMAGE GALLERY */
-.img-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
-.img-gallery.three-col { grid-template-columns: 1fr 1fr 1fr; }
-.img-panel { background: #fff; border: 1px solid var(--gray-300); border-radius: 8px; overflow: hidden; }
-.img-panel img { width: 100%; height: 220px; object-fit: cover; object-position: top; display: block; border-bottom: 1px solid var(--gray-200); }
-.img-panel.tall img { height: 300px; }
-.img-panel.myth img { object-position: center; object-fit: contain; background: #0d0d0d; padding: 8px; }
-.img-caption { padding: 10px 12px; font-size: 11.5px; color: var(--gray-600); line-height: 1.5; }
-.img-caption strong { color: var(--gray-800); display: block; margin-bottom: 2px; }
-.img-source { font-size: 10.5px; color: var(--gray-400); margin-top: 4px; display: block; }
-
-/* SCROLL */
-html { scroll-behavior: smooth; }
-
-/* PRINT */
-@media print {
-  .sidebar, .topbar { display: none; }
-  .main { padding: 0; }
-  .content { padding: 0 24px; }
-}
-
-/* DARK MODE TOGGLE BUTTON */
-.theme-toggle {
-  background: none;
-  border: 1px solid rgba(255,255,255,0.18);
-  border-radius: 5px;
-  color: var(--gray-400);
-  cursor: pointer;
-  font-size: 11px;
-  font-family: inherit;
-  letter-spacing: 0.03em;
-  padding: 3px 10px;
-  margin-left: 14px;
-  transition: border-color 0.15s, color 0.15s;
-  flex-shrink: 0;
-}
-.theme-toggle:hover { border-color: rgba(255,255,255,0.4); color: #fff; }
-
-/* VICTIM STRIP */
-.victim-strip {
-  margin: 20px 40px 0;
-  background: #fff;
-  border: 1px solid var(--gray-300);
-  border-radius: 8px;
-  overflow: hidden;
-}
-.victim-strip-header {
-  display: flex; align-items: center; gap: 8px;
-  padding: 9px 16px;
-  border-bottom: 1px solid var(--gray-200);
-  font-size: 10px; font-weight: 700;
-  letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--gray-600);
-}
-.victim-strip-sub {
-  font-weight: 400; letter-spacing: 0; text-transform: none;
-  color: var(--gray-400); font-size: 10px; margin-left: 4px;
-}
-.victim-row {
-  display: flex; align-items: center; gap: 0;
-  padding: 7px 16px;
-  border-bottom: 1px solid var(--gray-200);
-  font-size: 12px;
-}
-.victim-row:last-child { border-bottom: none; }
-.victim-name { font-weight: 600; color: var(--text); flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.victim-meta { display: flex; gap: 14px; font-size: 11px; color: var(--gray-600); flex-shrink: 0; }
-.victim-country { color: var(--gray-400); }
-.victim-sector { color: var(--gray-400); font-style: italic; }
-
-/* "DEVELOPED BY RENO" CREDIT */
-.reno-credit {
-  display: block;
-  margin-top: 8px;
-  font-size: 10px;
-  letter-spacing: 0.06em;
-  color: var(--gray-400);
-  opacity: 0.7;
-}
-
-/* DARK MODE OVERRIDES */
-[data-theme="dark"] body { background: #0d1117; color: #e6edf3; }
-[data-theme="dark"] .hero { background: #161b22; border-bottom: 1px solid #21262d; }
-[data-theme="dark"] .hero-eyebrow { color: #6b7280; }
-[data-theme="dark"] .hero-title { color: #e6edf3; }
-[data-theme="dark"] .hero-subtitle { color: #8b949e; }
-[data-theme="dark"] .kpi-card { background: #1f2937; border-color: #374151; }
-[data-theme="dark"] .kpi-label { color: #9ca3af; }
-[data-theme="dark"] .kpi-value { color: #f3f4f6; }
-[data-theme="dark"] .kpi-sub { color: #6b7280; }
-[data-theme="dark"] .kpi-live .kpi-sub { color: #27ae60; }
-[data-theme="dark"] .victim-strip { background: #161b22; border-color: #30363d; }
-[data-theme="dark"] .victim-strip-header { border-bottom-color: #21262d; color: #8b949e; }
-[data-theme="dark"] .victim-row { border-bottom-color: #21262d; }
-[data-theme="dark"] .victim-name { color: #c9d1d9; }
-[data-theme="dark"] .victim-meta { color: #6b7280; }
-[data-theme="dark"] .content { background: #0d1117; }
-[data-theme="dark"] .section { border-bottom-color: #21262d; }
-[data-theme="dark"] .section-title { color: #e6edf3; }
-[data-theme="dark"] .section-num { color: #6b7280; }
-[data-theme="dark"] .subsection-title { color: #c9d1d9; border-bottom-color: #21262d; }
-[data-theme="dark"] p { color: #c9d1d9; }
-[data-theme="dark"] li { color: #c9d1d9; }
-[data-theme="dark"] .callout { filter: brightness(0.8) saturate(0.9); }
-[data-theme="dark"] .table-wrap { border-color: #30363d; }
-[data-theme="dark"] table { background: #161b22; }
-[data-theme="dark"] thead { background: #21262d; }
-[data-theme="dark"] thead th { color: #8b949e; border-bottom-color: #30363d; }
-[data-theme="dark"] tbody tr { border-bottom-color: #21262d; }
-[data-theme="dark"] tbody tr:hover { background: #1f2937; }
-[data-theme="dark"] td { color: #c9d1d9; }
-[data-theme="dark"] .pillar { background: #161b22; border-color: #30363d; }
-[data-theme="dark"] .pillar-header { background: #21262d; border-bottom-color: #30363d; }
-[data-theme="dark"] .pillar-title { color: #e6edf3; }
-[data-theme="dark"] .pillar-label { color: #8b949e; }
-[data-theme="dark"] .pillar-body { color: #c9d1d9; }
-[data-theme="dark"] .source-toggle { background: #21262d; border-color: #30363d; color: #8b949e; }
-[data-theme="dark"] .source-list { background: #161b22; border-color: #30363d; }
-[data-theme="dark"] .source-item { border-bottom-color: #21262d; color: #8b949e; }
-[data-theme="dark"] .source-category { background: #21262d; color: #8b949e; }
-[data-theme="dark"] .img-panel { background: #161b22; border-color: #30363d; }
-[data-theme="dark"] .img-caption { color: #8b949e; }
-[data-theme="dark"] .img-caption strong { color: #c9d1d9; }
-[data-theme="dark"] .feed-card { background: #161b22; border-color: #30363d; }
-[data-theme="dark"] .feed-card a { color: #c9d1d9; }
-[data-theme="dark"] .feed-card:hover { box-shadow: 0 2px 10px rgba(0,0,0,0.4); }
-[data-theme="dark"] .feed-meta { color: #6b7280; }
-[data-theme="dark"] .feed-source { color: #58a6ff; }
-[data-theme="dark"] .mono { background: #21262d; color: #79c0ff; }
-[data-theme="dark"] a { color: #58a6ff; }
-[data-theme="dark"] .page-footer { background: #0d1117; border-top-color: #21262d; color: #6b7280; }
-[data-theme="dark"] .reno-credit { color: #4b5563; }
-
-/* LIVE DATA INDICATORS */
-.topbar-live {
-  margin-left: auto;
-  display: flex; align-items: center; gap: 7px;
-  font-size: 11px; color: var(--gray-400);
-  letter-spacing: 0.03em;
-}
-.topbar-tag { margin-left: 20px; }
-
-@keyframes pulse-ring {
-  0%   { transform: scale(1);   opacity: 1; }
-  70%  { transform: scale(2.2); opacity: 0; }
-  100% { transform: scale(2.2); opacity: 0; }
-}
-.live-pulse {
-  position: relative;
-  display: inline-block;
-  width: 7px; height: 7px;
-  flex-shrink: 0;
-}
-.live-pulse::before, .live-pulse::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: #27ae60;
-}
-.live-pulse::after {
-  background: transparent;
-  border: 1.5px solid #27ae60;
-  animation: pulse-ring 2s ease-out infinite;
-}
-
-.live-badge {
-  display: inline-block;
-  font-size: 9px; font-weight: 700;
-  letter-spacing: 0.1em;
-  color: #27ae60;
-  border: 1px solid #27ae60;
-  border-radius: 3px;
-  padding: 1px 4px;
-  vertical-align: middle;
-  margin-left: 5px;
-  line-height: 1.4;
-}
-
-.kpi-live { border-top: 2px solid #27ae60; }
-.kpi-live .kpi-sub { color: #27ae60; }
-
-/* RECENT REPORTING SECTION */
-.feed-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-  margin-top: 16px;
-}
-@media (max-width: 900px) { .feed-grid { grid-template-columns: 1fr; } }
-
-.feed-card {
-  background: #fff;
-  border: 1px solid var(--gray-300);
-  border-left: 3px solid var(--blue);
-  border-radius: 6px;
-  padding: 14px 16px;
-  transition: border-color 0.15s, box-shadow 0.15s;
-}
-.feed-card:hover { border-left-color: var(--accent); box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
-.feed-card a { text-decoration: none; color: var(--text); }
-.feed-card a:hover { color: var(--blue); }
-.feed-title { font-size: 13px; font-weight: 600; line-height: 1.45; margin-bottom: 6px; }
-.feed-meta { font-size: 11px; color: var(--gray-600); display: flex; gap: 10px; flex-wrap: wrap; }
-.feed-source { font-weight: 600; color: var(--blue); }
-.feed-date { color: var(--gray-400); }
-.feed-empty {
-  grid-column: 1 / -1;
-  font-size: 13px; color: var(--gray-400);
-  padding: 20px 0;
-  font-style: italic;
-}
-.feed-loading { grid-column: 1 / -1; font-size: 13px; color: var(--gray-400); padding: 20px 0; }
-</style>
-
-<style>
-/* ADDED 18 OCT 2026: brand status badge + leverage point cards */
-.badge-dormant { background: var(--gray-600); color: #fff; }
-.lp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
-@media (max-width: 900px) { .lp-grid, .pillar-grid { grid-template-columns: 1fr; } }
-.lp-card { background: #fff; border: 1px solid var(--gray-300); border-radius: 8px; padding: 16px; position: relative; overflow: hidden; }
-.lp-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; }
-.lp-card.confirmed::before { background: var(--green); }
-.lp-card.credible::before { background: var(--blue); }
-.lp-card.inference::before { background: var(--amber); }
-.lp-num { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-400); margin-bottom: 6px; }
-.lp-title { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
-.lp-row { font-size: 12.5px; color: var(--gray-800); line-height: 1.55; margin-bottom: 6px; }
-.lp-row strong { color: var(--navy); font-weight: 700; }
-[data-theme="dark"] .lp-card { background: #161b22; border-color: #30363d; }
-[data-theme="dark"] .lp-title, [data-theme="dark"] .lp-row strong { color: #e6edf3; }
-[data-theme="dark"] .lp-row { color: #c9d1d9; }
-[data-theme="dark"] .pillar-card { background: #161b22; border-color: #30363d; }
-[data-theme="dark"] .metric-card { background: #161b22; border-color: #30363d; }
-[data-theme="dark"] .metric-val { color: #e6edf3; }
-[data-theme="dark"] ul.content-list li { color: #c9d1d9; }
-</style>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/mobile.css?v=1">
-</head>
-<body class="m-group">
-
-<!-- TOP BAR -->
-<header class="topbar">
-  <div class="topbar-brand">Ransomware<span>EDP</span> &nbsp;/&nbsp; Threat Actor Library</div>
-  <div class="topbar-live" id="topbar-live" style="display:none;">
-    <span class="live-pulse"></span>
-    <span id="topbar-refresh-label">Intelligence data refreshed…</span>
+<link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/favicon.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Space+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/profile.css?v=1">
+</head><body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="https://therenoproject.org/">The Observatory</a>
+    <nav class="top" aria-label="Main">
+      <a href="/map">Map</a>
+      <a href="/groups">Groups</a>
+      <a href="/exchanges">Exchanges</a>
+      <a href="/bphs">Hosting</a>
+      <a href="/most-wanted.html">Most wanted</a>
+      <a href="/library/">Library</a>
+    </nav>
+    <button class="allbtn" id="all" aria-expanded="false" aria-controls="panel">All pages</button>
   </div>
-  <div class="topbar-tag">Developed by RENO &nbsp;&bull;&nbsp; Analytical profiles compiled from open-source intelligence</div>
-  <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">&#9790; Dark</button>
+  <div class="panel" id="panel"><div class="wrap pgrid" id="pgrid"></div></div>
 </header>
-
-<div class="layout">
-
-<!-- SIDEBAR -->
-<aside class="sidebar">
-  <div class="node-library"></div>
-  <div class="sidebar-section-label">On This Page</div>
-  <nav class="section-nav" id="section-nav">
-    <a href="#overview">01 Overview</a>
-    <a href="#lineage">02 Lineage &amp; Heritage</a>
-    <a href="#operations">03 Operational Model</a>
-    <a href="#technical">04 Technical Capabilities</a>
-    <a href="#defensive">05 Defensive Mapping</a>
-    <a href="#financial">06 Financial Infrastructure</a>
-    <a href="#victims">07 Victim Profile</a>
-    <a href="#enforcement">08 LE &amp; Regulatory Response</a>
-    <a href="#attribution">09 Attribution &amp; Nexus</a>
-    <a href="#trajectory">10 Trajectory</a>
-    <a href="#leverage">11 Structural Leverage Points</a>
-    <a href="#recent-reporting">Recent Reporting</a>
-    <a href="#sources">Sources</a>
-  </nav>
-</aside>
-
-<!-- MAIN -->
-<main class="main">
-
-  <!-- HERO -->
-  <div class="hero">
-    <div class="hero-eyebrow">Threat Actor Profile: Last updated <span id="hero-last-updated">18 October 2026</span></div>
-    <div class="hero-title">INC / Lynx / Sinobi</div>
-    <div class="hero-subtitle">Ransomware-as-a-Service &nbsp;&bull;&nbsp; Double Extortion &nbsp;&bull;&nbsp; One codebase, three brands</div>
-    <div class="hero-badges">
-      <span class="badge badge-critical">High Threat</span>
-      <span class="badge badge-operational">INC Operational</span>
-      <span class="badge badge-dormant">Lynx Dormant since Aug 2026</span>
-      <span class="badge badge-dormant">Sinobi Dark since May 2026</span>
-      <span class="badge badge-raas">RaaS</span>
-      <span class="badge badge-cluster">Cluster Profile</span>
-    </div>
-    <div class="kpi-row">
-      <div class="kpi-card">
-        <div class="kpi-label">INC Lifetime Listings</div>
-        <div class="kpi-value">980</div>
-        <div class="kpi-sub">Tracker read 18 Oct 2026; last post 15 Oct 2026</div>
-      </div>
-      <div class="kpi-card kpi-live">
-        <div class="kpi-label">INC Listings, Last 6 Months <span class="live-badge">LIVE</span></div>
-        <div class="kpi-value" id="kpi-victim-count">29 to 46</div>
-        <div class="kpi-sub" id="kpi-victim-sub">A month in 2026; live six-month count after next data refresh</div>
-      </div>
-      <div class="kpi-card kpi-live">
-        <div class="kpi-label">Countries Hit (INC) <span class="live-badge">LIVE</span></div>
-        <div class="kpi-value" id="kpi-country-count">73</div>
-        <div class="kpi-sub" id="kpi-country-sub">US majority (543 of 980)</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Lynx Listings</div>
-        <div class="kpi-value">417</div>
-        <div class="kpi-sub">Last post 29 Aug 2026; dormant</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Sinobi Listings</div>
-        <div class="kpi-value">274</div>
-        <div class="kpi-sub">All sites offline since 8 May 2026</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Government Response</div>
-        <div class="kpi-value">2 / 0</div>
-        <div class="kpi-sub">Two advisories; zero arrests, sanctions or seizures</div>
-      </div>
-    </div>
-    <div class="victim-strip" id="victim-strip" style="display:none;">
-      <div class="victim-strip-header">
-        <span class="live-pulse"></span>
+<main><div class="wrap">
+<div class="ph"><div><a class="up" href="/groups">All group profiles</a><h1>INC / Lynx / Sinobi</h1><p class="stand">INC, Lynx and Sinobi are three brands built on one codebase, with overlapping Russian-speaking staff. As of 18 October 2026 <b>only INC was operating at scale</b>. Lynx had gone quiet and Sinobi's sites were offline.</p><p class="rel" id="related" hidden></p></div><dl class="facts"><div><dt>INC</dt><dd>Active</dd></div><div><dt>Lynx</dt><dd>Quiet since August 2026</dd></div><div><dt>Sinobi</dt><dd>Dark since May 2026</dd></div><div><dt>Years active</dt><dd>2023 to present</dd></div><div><dt>Type</dt><dd>Ransomware service</dd></div><div><dt>Text revised</dt><dd>18 October 2026</dd></div><div><dt>Live counts collected</dt><dd><span id="hero-last-updated">26 December 2026</span></dd></div></dl></div>
+<div class="kpi-row">
+<div class="kpi-card">
+<div class="kpi-label">INC Lifetime Listings</div>
+<div class="kpi-value">980</div>
+<div class="kpi-sub">Tracker read 18 Oct 2026; last post 15 Oct 2026</div>
+</div>
+<div class="kpi-card kpi-live">
+<div class="kpi-label">INC Listings, Last 6 Months <span class="live-badge">LIVE</span></div>
+<div class="kpi-value" id="kpi-victim-count">29 to 46</div>
+<div class="kpi-sub" id="kpi-victim-sub">A month in 2026; live six-month count after next data refresh</div>
+</div>
+<div class="kpi-card kpi-live">
+<div class="kpi-label">Countries Hit (INC) <span class="live-badge">LIVE</span></div>
+<div class="kpi-value" id="kpi-country-count">73</div>
+<div class="kpi-sub" id="kpi-country-sub">US majority (543 of 980)</div>
+</div>
+<div class="kpi-card">
+<div class="kpi-label">Lynx Listings</div>
+<div class="kpi-value">417</div>
+<div class="kpi-sub">Last post 29 Aug 2026; dormant</div>
+</div>
+<div class="kpi-card">
+<div class="kpi-label">Sinobi Listings</div>
+<div class="kpi-value">274</div>
+<div class="kpi-sub">All sites offline since 8 May 2026</div>
+</div>
+<div class="kpi-card">
+<div class="kpi-label">Government Response</div>
+<div class="kpi-value">2 / 0</div>
+<div class="kpi-sub">Two advisories; zero arrests, sanctions or seizures</div>
+</div>
+</div><div class="victim-strip" id="victim-strip" style="display:none;">
+<div class="victim-strip-header">
+<span class="live-pulse"></span>
         Recent INC Victims
         <span class="live-badge">LIVE</span>
-        <span class="victim-strip-sub">via ransomware.live Pro</span>
+<span class="victim-strip-sub">via ransomware.live Pro</span>
+</div>
+<div id="victim-list"></div>
+</div>
+<div class="cat"><aside class="side"><details open><summary>On this page</summary><nav><a href="#overview"> Overview</a><a href="#lineage"> Lineage & Heritage</a><a href="#operations"> Operational Model</a><a href="#technical"> Technical Capabilities</a><a href="#defensive"> Defensive Mapping</a><a href="#financial"> Financial Infrastructure</a><a href="#victims"> Victim Profile</a><a href="#enforcement"> LE & Regulatory Response</a><a href="#attribution"> Attribution & Nexus</a><a href="#trajectory"> Trajectory</a><a href="#leverage"> Structural Leverage Points</a><a href="#recent-reporting">Recent Reporting</a><a href="#sources">Sources</a></nav><label for="go">Go to another profile</label><select id="go" onchange="if(this.value)location.href=this.value"><option value="8base">8Base / Phobos</option><option value="akira">Akira</option><option value="alphv">ALPHV / BlackCat</option><option value="blackbasta">Black Basta</option><option value="clop">Cl0p</option><option value="conti">Conti</option><option value="darkside">DarkSide / BlackMatter</option><option value="direwolf">DireWolf</option><option value="dragonforce">DragonForce</option><option value="dyre">Dyre / Dyreza</option><option value="lynx" selected>INC / Lynx / Sinobi</option><option value="lockbit">LockBit</option><option value="silentransom">Luna Moth / SRG</option><option value="medusa">Medusa</option><option value="nightspire">NightSpire</option><option value="payload">Payload</option><option value="qilin">Qilin</option><option value="revil">REvil / Sodinokibi</option><option value="royal">Royal / BlackSuit / Chaos</option><option value="ryuk">Ryuk</option><option value="scatteredspider">Scattered Spider</option><option value="shinyhunters">ShinyHunters</option><option value="thegentlemen">The Gentlemen</option><option value="trickbot">TrickBot</option><option value="worldleaks">World Leaks / Hunters Intl</option><option value="zeus">Zeus / GameOver Zeus</option></select></details></aside>
+<div class="art"><div class="key"><b>How sure each statement is</b><span><span class="badge badge-confirmed">Confirmed</span> official or several independent sources</span><span><span class="badge badge-credible">Credible</span> one strong source, or several weaker ones</span><span><span class="badge badge-inference">Analyst inference</span> our reading of confirmed facts</span><span><span class="badge badge-single">Single source</span> not backed up elsewhere yet</span></div><section class="section" id="overview">
+<div class="section-header">
+<span class="section-num">01</span>
+<h2 class="section-title">Executive Summary and Group Overview</h2>
+</div>
+<p>INC Ransom, Lynx and Sinobi are three brands built on one codebase and run by overlapping Russian-speaking personnel. As of 18 October 2026 only INC is operating at scale: 980 leak-site listings, victims in 73 countries, and daily posts through 15 October 2026. Lynx has not posted since 29 August 2026 (417 listings lifetime). Sinobi has been dark since 8 May 2026 with every tracked Sinobi site offline (274 listings lifetime). No vendor has announced a shutdown of either Lynx or Sinobi; the dormancy is observed from trackers, not declared. The pattern is consistent with consolidation of activity back onto the INC brand, but no source states that directly. [31] <span class="conf conf-confirmed" style="margin:0 0 0 6px;vertical-align:middle;">Confirmed: tracker data</span> <span class="conf conf-inference" style="margin:0 0 0 6px;vertical-align:middle;">Inference: consolidation</span></p>
+<p>INC is now a top-five global ransomware brand by listing volume (roughly 29 to 46 new listings a month across 2026), with a documented tilt toward healthcare, professional services, local government and Five Eyes targets. Its 2026 intake runs through two documented supply lines, neither of them INC's own intrusion work: the FortiBleed Fortinet credential-theft operation, whose initial-access brokers feed INC/Lynx and Payload (FBI and US Secret Service, 6 October 2026), and a SonicWall SMA 1000 zero-day exploitation cluster (CVE-2026-15409 and CVE-2026-15410, July 2026). [2][13][15][16][32]</p>
+<p>Government output on this lineage is thin but real. A joint Australian ACSC, New Zealand NCSC and CERT Tonga advisory (6 March 2026) describes the INC franchise model, documents the June 2025 Tonga Ministry of Health attack, and names a Russia-based individual as the controller of the data-exfiltration infrastructure used in that incident. The FBI and US Secret Service advisory of 6 October 2026 writes the two brands as a single entity, "INC/Lynx". There are no arrests, indictments, sanctions, rewards or infrastructure seizures naming any of the three brands. [1][2]</p>
+<div class="callout callout-info">
+<strong>What changed since the May 2026 profile:</strong> the brand picture inverted (INC active, Lynx and Sinobi dormant); Sinobi is added as the third brand; two government advisories now name the lineage; two initial-access supply lines are documented; the RAMP recruitment venue was seized (28 January 2026); INC's encryptors were rewritten in Rust with multi-architecture Linux builds; and Microsoft tied a Lynx/INC affiliate to the new DeadLock encryptor. Section 11 adds a structural leverage assessment.
       </div>
-      <div id="victim-list"></div>
-    </div>
-  </div>
-
-  <div class="content">
-
-    <!-- SECTION 01: OVERVIEW -->
-    <section class="section" id="overview">
-      <div class="section-header">
-        <span class="section-num">01</span>
-        <h2 class="section-title">Executive Summary and Group Overview</h2>
-      </div>
-
-      <p>INC Ransom, Lynx and Sinobi are three brands built on one codebase and run by overlapping Russian-speaking personnel. As of 18 October 2026 only INC is operating at scale: 980 leak-site listings, victims in 73 countries, and daily posts through 15 October 2026. Lynx has not posted since 29 August 2026 (417 listings lifetime). Sinobi has been dark since 8 May 2026 with every tracked Sinobi site offline (274 listings lifetime). No vendor has announced a shutdown of either Lynx or Sinobi; the dormancy is observed from trackers, not declared. The pattern is consistent with consolidation of activity back onto the INC brand, but no source states that directly. [31] <span class="conf conf-confirmed" style="margin:0 0 0 6px;vertical-align:middle;">Confirmed: tracker data</span> <span class="conf conf-inference" style="margin:0 0 0 6px;vertical-align:middle;">Inference: consolidation</span></p>
-
-      <p>INC is now a top-five global ransomware brand by listing volume (roughly 29 to 46 new listings a month across 2026), with a documented tilt toward healthcare, professional services, local government and Five Eyes targets. Its 2026 intake runs through two documented supply lines, neither of them INC's own intrusion work: the FortiBleed Fortinet credential-theft operation, whose initial-access brokers feed INC/Lynx and Payload (FBI and US Secret Service, 6 October 2026), and a SonicWall SMA 1000 zero-day exploitation cluster (CVE-2026-15409 and CVE-2026-15410, July 2026). [2][13][15][16][32]</p>
-
-      <p>Government output on this lineage is thin but real. A joint Australian ACSC, New Zealand NCSC and CERT Tonga advisory (6 March 2026) describes the INC franchise model, documents the June 2025 Tonga Ministry of Health attack, and names a Russia-based individual as the controller of the data-exfiltration infrastructure used in that incident. The FBI and US Secret Service advisory of 6 October 2026 writes the two brands as a single entity, "INC/Lynx". There are no arrests, indictments, sanctions, rewards or infrastructure seizures naming any of the three brands. [1][2]</p>
-
-      <div class="callout callout-info">
-        <strong>What changed since the May 2026 profile:</strong> the brand picture inverted (INC active, Lynx and Sinobi dormant); Sinobi is added as the third brand; two government advisories now name the lineage; two initial-access supply lines are documented; the RAMP recruitment venue was seized (28 January 2026); INC's encryptors were rewritten in Rust with multi-architecture Linux builds; and Microsoft tied a Lynx/INC affiliate to the new DeadLock encryptor. Section 11 adds a structural leverage assessment.
-      </div>
-
-      <div class="subsection-title" style="margin-top:24px;">Brand Comparison</div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Attribute</th><th>INC Ransom</th><th>Lynx</th><th>Sinobi</th></tr></thead>
-          <tbody>
-            <tr><td>First observed</td><td>Mid 2023</td><td>Mid 2024</td><td>Around June 2025</td></tr>
-            <tr><td>Status (18 Oct 2026)</td><td>Active; daily posts, last 15 Oct 2026</td><td>Dormant; last post 29 Aug 2026</td><td>Dark; all sites offline since 8 May 2026</td></tr>
-            <tr><td>Lifetime listings (tracker)</td><td>980</td><td>417</td><td>274</td></tr>
-            <tr><td>2026 peak month</td><td>52 (January)</td><td>About 25 (January), then single digits</td><td>About 56 (January), zero by April</td></tr>
-            <tr><td>Operating model</td><td>Franchise RaaS; operator extorts and collects payment (ACSC)</td><td>Structured RaaS; affiliate controls wallet and negotiation (Group-IB)</td><td>Lynx-style tiered panel; revenue model undocumented</td></tr>
-            <tr><td>Platforms</td><td>Windows, Linux, ESXi; Rust rewrite 2026; multi-architecture Linux builds</td><td>Windows, Linux x64, ARM, MIPS, ESXi (Jan 2025 bundle; no new 2026 build)</td><td>Windows only in public reporting</td></tr>
-            <tr><td>Encryption</td><td colspan="3">AES-128 CTR for file content; Curve25519 (donna) key encapsulation; no public decryptor</td></tr>
-            <tr><td>Code relationship</td><td>Origin codebase</td><td>48% of functions overall, 70.8% of shared functions vs INC (Windows); 87 to 91% (Linux/ESXi)</td><td>63.2% vs Lynx, 55.9% vs INC on binary comparison</td></tr>
-            <tr><td>Secureworks (Sophos) designation</td><td>GOLD IONIC</td><td>Not published</td><td>Not published</td></tr>
-            <tr><td>Microsoft designation</td><td>Not published</td><td>Storm-2113</td><td>Not published</td></tr>
-            <tr><td>Trend Micro designation</td><td>Not published</td><td>Water Lalawag</td><td>Not published</td></tr>
-            <tr><td>CrowdStrike / Mandiant designation</td><td colspan="3">Not published for any brand as of October 2026</td></tr>
-            <tr><td>Assessed jurisdiction</td><td colspan="3">Russian-speaking, CIS-based; ACSC characterises the named infrastructure controller as Russia-based (CONFIRMED for that individual; CREDIBLE for the operation)</td></tr>
-            <tr><td>Government advisories</td><td colspan="3">ACSC / NZ NCSC / CERT Tonga (6 Mar 2026); FBI / USSS JCSA-20261006-01 (6 Oct 2026)</td></tr>
-            <tr><td>Arrests, sanctions, seizures</td><td colspan="3">None naming any brand as of 18 October 2026</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="subsection-title" style="margin-top:24px;">Data Leak Site and Branding</div>
-      <div class="img-gallery">
-        <div class="img-panel tall">
-          <img src="https://socradar.io/wp-content/uploads/2025/08/lynx-data-leak-site.png.webp"
-               alt="Lynx ransomware data leak site showing victim announcements"
-               onerror="this.style.display='none'">
-          <div class="img-caption">
-            <strong>Lynx DLS: Victim Announcements (now dormant)</strong>
+<div class="subsection-title" style="margin-top:24px;">Brand Comparison</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Attribute</th><th>INC Ransom</th><th>Lynx</th><th>Sinobi</th></tr></thead>
+<tbody>
+<tr><td>First observed</td><td>Mid 2023</td><td>Mid 2024</td><td>Around June 2025</td></tr>
+<tr><td>Status (18 Oct 2026)</td><td>Active; daily posts, last 15 Oct 2026</td><td>Dormant; last post 29 Aug 2026</td><td>Dark; all sites offline since 8 May 2026</td></tr>
+<tr><td>Lifetime listings (tracker)</td><td>980</td><td>417</td><td>274</td></tr>
+<tr><td>2026 peak month</td><td>52 (January)</td><td>About 25 (January), then single digits</td><td>About 56 (January), zero by April</td></tr>
+<tr><td>Operating model</td><td>Franchise RaaS; operator extorts and collects payment (ACSC)</td><td>Structured RaaS; affiliate controls wallet and negotiation (Group-IB)</td><td>Lynx-style tiered panel; revenue model undocumented</td></tr>
+<tr><td>Platforms</td><td>Windows, Linux, ESXi; Rust rewrite 2026; multi-architecture Linux builds</td><td>Windows, Linux x64, ARM, MIPS, ESXi (Jan 2025 bundle; no new 2026 build)</td><td>Windows only in public reporting</td></tr>
+<tr><td>Encryption</td><td colspan="3">AES-128 CTR for file content; Curve25519 (donna) key encapsulation; no public decryptor</td></tr>
+<tr><td>Code relationship</td><td>Origin codebase</td><td>48% of functions overall, 70.8% of shared functions vs INC (Windows); 87 to 91% (Linux/ESXi)</td><td>63.2% vs Lynx, 55.9% vs INC on binary comparison</td></tr>
+<tr><td>Secureworks (Sophos) designation</td><td>GOLD IONIC</td><td>Not published</td><td>Not published</td></tr>
+<tr><td>Microsoft designation</td><td>Not published</td><td>Storm-2113</td><td>Not published</td></tr>
+<tr><td>Trend Micro designation</td><td>Not published</td><td>Water Lalawag</td><td>Not published</td></tr>
+<tr><td>CrowdStrike / Mandiant designation</td><td colspan="3">Not published for any brand as of October 2026</td></tr>
+<tr><td>Assessed jurisdiction</td><td colspan="3">Russian-speaking, CIS-based; ACSC characterises the named infrastructure controller as Russia-based (CONFIRMED for that individual; CREDIBLE for the operation)</td></tr>
+<tr><td>Government advisories</td><td colspan="3">ACSC / NZ NCSC / CERT Tonga (6 Mar 2026); FBI / USSS JCSA-20261006-01 (6 Oct 2026)</td></tr>
+<tr><td>Arrests, sanctions, seizures</td><td colspan="3">None naming any brand as of 18 October 2026</td></tr>
+</tbody>
+</table>
+</div>
+<div class="subsection-title" style="margin-top:24px;">Data Leak Site and Branding</div>
+<div class="img-gallery">
+<div class="img-panel tall">
+<img alt="Lynx ransomware data leak site showing victim announcements" onerror="this.style.display='none'" src="https://socradar.io/wp-content/uploads/2025/08/lynx-data-leak-site.png.webp"/>
+<div class="img-caption">
+<strong>Lynx DLS: Victim Announcements (now dormant)</strong>
             The Lynx data leak site (clear-web blog plus Tor mirrors) displayed victim names, proof-of-breach excerpts and ransom countdowns. Most Lynx sites are down as of October 2026, with only an admin and a chat portal intermittently reachable. The last Lynx victim post was 29 August 2026.
             <span class="img-source">Source: SOCRadar, August 2025</span>
-          </div>
-        </div>
-        <div class="img-panel tall">
-          <img src="https://socradar.io/wp-content/uploads/2025/08/lynx-logo.png.webp"
-               alt="Lynx ransomware logo: shield with stylized lynx head"
-               onerror="this.style.display='none'">
-          <div class="img-caption">
-            <strong>Lynx Branding: Shield Logo</strong>
+</div>
+</div>
+<div class="img-panel tall">
+<img alt="Lynx ransomware logo: shield with stylized lynx head" onerror="this.style.display='none'" src="https://socradar.io/wp-content/uploads/2025/08/lynx-logo.png.webp"/>
+<div class="img-caption">
+<strong>Lynx Branding: Shield Logo</strong>
             A stylised shield bearing a lynx head in white on black. The professional, predatory branding matched Lynx's positioning as a structured RaaS with a formal affiliate panel. Sinobi replicated the Lynx tier layout (admin, guest, corporate chat, blog) when it appeared in mid 2025.
             <span class="img-source">Source: SOCRadar / Palo Alto Networks Unit 42, 2024</span>
-          </div>
-        </div>
-      </div>
-      <div class="img-gallery three-col">
-        <div class="img-panel">
-          <img src="https://socradar.io/wp-content/uploads/2025/08/lynx-press-release.png.webp"
-               alt="Lynx ransomware public press release statement"
-               onerror="this.style.display='none'">
-          <div class="img-caption">
-            <strong>Lynx DLS: "Press Release" Statement</strong>
+</div>
+</div>
+</div>
+<div class="img-gallery three-col">
+<div class="img-panel">
+<img alt="Lynx ransomware public press release statement" onerror="this.style.display='none'" src="https://socradar.io/wp-content/uploads/2025/08/lynx-press-release.png.webp"/>
+<div class="img-caption">
+<strong>Lynx DLS: "Press Release" Statement</strong>
             Lynx framed itself as financially motivated and claimed to avoid hospitals, governments and non-profits. The policy was risk management, not ethics, and was violated repeatedly: Easterseals Iowa, Lakelands Public Health, and a Maryland county emergency-services department all appeared on lineage leak sites.
             <span class="img-source">Source: SOCRadar / Palo Alto Networks Unit 42, 2024</span>
-          </div>
-        </div>
-        <div class="img-panel">
-          <img src="https://socradar.io/wp-content/uploads/2025/08/inc-ransomware-sale.png.webp"
-               alt="INC ransomware source code sale posting on dark web forum"
-               onerror="this.style.display='none'">
-          <div class="img-caption">
-            <strong>INC Source Code: Forum Sale Listing</strong>
+</div>
+</div>
+<div class="img-panel">
+<img alt="INC ransomware source code sale posting on dark web forum" onerror="this.style.display='none'" src="https://socradar.io/wp-content/uploads/2025/08/inc-ransomware-sale.png.webp"/>
+<div class="img-caption">
+<strong>INC Source Code: Forum Sale Listing</strong>
             In spring 2024 the handle "salfetka" advertised INC source code (Windows and Linux/ESXi) on Exploit and XSS for 300,000 US dollars. Lynx appeared about two months later with heavy code reuse. Whether the buyer was an outsider or the same crew remains the central open question of the lineage.
             <span class="img-source">Source: SOCRadar, 2025</span>
-          </div>
-        </div>
-        <div class="img-panel myth">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Lynx_lynx_poing.jpg/1200px-Lynx_lynx_poing.jpg"
-               alt="Eurasian lynx (Lynx lynx), the animal from which the group takes its name"
-               onerror="this.style.display='none'">
-          <div class="img-caption">
-            <strong>Naming Reference: Eurasian Lynx</strong>
+</div>
+</div>
+<div class="img-panel myth">
+<img alt="Eurasian lynx (Lynx lynx), the animal from which the group takes its name" onerror="this.style.display='none'" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Lynx_lynx_poing.jpg/1200px-Lynx_lynx_poing.jpg"/>
+<div class="img-caption">
+<strong>Naming Reference: Eurasian Lynx</strong>
             The Lynx name is taken from the Eurasian lynx, a solitary predator whose range spans Siberia, Central Asia and Eastern Europe. The choice of a predator associated with Russia's geography is consistent with the naming habits of Russian-linked RaaS operations (ANALYST INFERENCE).
             <span class="img-source">Source: Wikimedia Commons, CC BY-SA 3.0 (Alain Ottaviani)</span>
-          </div>
+</div>
+</div>
+</div>
+</section><section class="section" id="lineage">
+<div class="section-header">
+<span class="section-num">02</span>
+<h2 class="section-title">Lineage and Organizational Heritage</h2>
+</div>
+<div class="subsection">
+<div class="subsection-title">Core Assessment</div>
+<div class="conf conf-confirmed">Confirmed: one technical lineage</div>
+<div class="conf conf-credible" style="margin-left:8px;">Credible: one core team across all three brands</div>
+<p>INC Ransom emerged in mid 2023 as a double-extortion operation. Lynx appeared in mid 2024 with heavy INC code reuse and built out a structured RaaS program. Sinobi appeared around June 2025 and is assessed by eSentire, Blackpoint, Barracuda and SOCRadar as a Lynx rebrand or offshoot on the same code. Confidence that the three are one technical lineage is CONFIRMED on code comparison alone. Confidence that the same core team runs all of them is CREDIBLE, resting on a shared registration email, a single operator observed in both the INC and Lynx negotiation panels, and the FBI's decision to write "INC/Lynx" as one entity. Rapid7 is the notable holdout, treating the INC-to-Lynx overlap as consistent with a source-code purchase rather than proof of the same operators. [6][7][8][9][10][13][19][21]</p>
+</div>
+<div class="subsection">
+<div class="subsection-title">Evidentiary Pillars</div>
+<div class="pillar-grid">
+<div class="pillar-card confirmed">
+<div class="pillar-num">Pillar 1: Confirmed</div>
+<div class="pillar-title">Code Overlap, INC to Lynx</div>
+<div class="pillar-body">Windows: 48% of functions overall and 70.8% of shared functions (Unit 42 BinDiff, corroborated by Fortinet, Nextron and Blackpoint). Linux and ESXi: 87% overall and 91% on the Linux encryptor (Group-IB, Blackpoint). The Linux figure is the strongest technical evidence of a shared codebase. [6][7][8][11][12]</div>
+</div>
+<div class="pillar-card credible">
+<div class="pillar-num">Pillar 2: Credible</div>
+<div class="pillar-title">Code Overlap, Lynx to Sinobi</div>
+<div class="pillar-body">Sinobi shares 63.2% with Lynx and 55.9% with INC on binary comparison (SOCRadar). eSentire's TRU and Blackpoint independently flagged the overlap at Sinobi's emergence; Barracuda and Hive Pro concur. Single primary comparison, several concurring assessments. [19][20][21]</div>
+</div>
+<div class="pillar-card credible">
+<div class="pillar-num">Pillar 3: Credible</div>
+<div class="pillar-title">Shared Personnel Signals</div>
+<div class="pillar-body">The INC and Lynx clear-web sites shared a registration email (BlackBerry, October 2024). In July 2026 SOCRadar observed a single operator, working from FortiBleed infrastructure, logged into both the INC and Lynx negotiation panels. The FBI and USSS wrote the brands as "INC/Lynx" in October 2026. Read together these point to marketing fronts over one operator and affiliate pool. [2][9][13]</div>
+</div>
+<div class="pillar-card credible">
+<div class="pillar-num">Pillar 4: Credible</div>
+<div class="pillar-title">Older Heritage: Nemty, Karma, Nokoyawa</div>
+<div class="pillar-body">The researcher 3xp0rt linked the INC code seller "salfetka" to the actor "rinc" / "farnetwork", associated with Nokoyawa, JSWORM, Nefilim, Karma and Nemty. ACSC separately assesses that INC tradecraft shows significant overlap with Lynx and the historical Nemty, Nemty X, Karma and Nokoyawa operations. Two independent lines, neither one conclusive on its own. [1][23]</div>
+</div>
+</div>
+</div>
+<div class="subsection">
+<div class="subsection-title">Vendor Designations and Positions</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Vendor</th><th>Designation</th><th>Position on the lineage</th></tr></thead>
+<tbody>
+<tr><td>Secureworks (now Sophos)</td><td>GOLD IONIC (INC Ransom)</td><td>Profiles INC as a distinct RaaS; no published position on Lynx or Sinobi [22]</td></tr>
+<tr><td>Microsoft</td><td>Storm-2113 (Lynx operator group)</td><td>August 2026: a DeadLock affiliate "previously associated with the Lynx and INC ransomware ecosystems" [8][18]</td></tr>
+<tr><td>Trend Micro</td><td>Water Lalawag (Lynx)</td><td>Tracks Lynx as its own intrusion set [8]</td></tr>
+<tr><td>Palo Alto Networks Unit 42</td><td>None published</td><td>"Lynx Ransomware: A Rebranding of INC Ransomware" (October 2024) [6]</td></tr>
+<tr><td>Group-IB</td><td>None published</td><td>Documented the Lynx affiliate panel; reports 87 to 91% Linux/ESXi code overlap with INC [7]</td></tr>
+<tr><td>Blackpoint Cyber</td><td>None published</td><td>Lynx "functionally nearly identical to INC Ransom"; Sinobi on the same code (2025 to 2026) [8]</td></tr>
+<tr><td>BlackBerry</td><td>None published</td><td>Shared DLS registration email between INC and Lynx [9]</td></tr>
+<tr><td>Rapid7</td><td>None published</td><td>Holdout: overlap "not sufficient to fully prove" shared operators; consistent with a code purchase [10]</td></tr>
+<tr><td>SOCRadar</td><td>None published</td><td>Dual-panel operator finding (July 2026); Sinobi binary comparison [13][19]</td></tr>
+<tr><td>eSentire, Barracuda, Hive Pro, Picus, AttackIQ</td><td>None published</td><td>Sinobi assessed as Lynx rebrand or offshoot [20][21]</td></tr>
+<tr><td>ACSC / NZ NCSC / CERT Tonga</td><td>Lists "Tarnished Scorpion" and "GOLD IONIC" as INC aliases (vendor origin of the first not stated in the advisory)</td><td>INC TTPs overlap significantly with Lynx, Nemty, Nemty X, Karma and Nokoyawa [1]</td></tr>
+<tr><td>CrowdStrike, Mandiant (Google)</td><td>None published</td><td>No formal assessment of any of the three brands as of October 2026; their silence on a top-five brand is itself notable</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout callout-info">
+<strong>Practical consequence for disruption:</strong> the brands are best understood as marketing fronts over a shared operator and affiliate pool, not as separate gangs. Action against any one brand's infrastructure or money is likely to touch the others.
         </div>
-      </div>
-    </section>
-
-    <!-- SECTION 02: LINEAGE -->
-    <section class="section" id="lineage">
-      <div class="section-header">
-        <span class="section-num">02</span>
-        <h2 class="section-title">Lineage and Organizational Heritage</h2>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Core Assessment</div>
-        <div class="conf conf-confirmed">Confirmed: one technical lineage</div>
-        <div class="conf conf-credible" style="margin-left:8px;">Credible: one core team across all three brands</div>
-        <p>INC Ransom emerged in mid 2023 as a double-extortion operation. Lynx appeared in mid 2024 with heavy INC code reuse and built out a structured RaaS program. Sinobi appeared around June 2025 and is assessed by eSentire, Blackpoint, Barracuda and SOCRadar as a Lynx rebrand or offshoot on the same code. Confidence that the three are one technical lineage is CONFIRMED on code comparison alone. Confidence that the same core team runs all of them is CREDIBLE, resting on a shared registration email, a single operator observed in both the INC and Lynx negotiation panels, and the FBI's decision to write "INC/Lynx" as one entity. Rapid7 is the notable holdout, treating the INC-to-Lynx overlap as consistent with a source-code purchase rather than proof of the same operators. [6][7][8][9][10][13][19][21]</p>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Evidentiary Pillars</div>
-        <div class="pillar-grid">
-          <div class="pillar-card confirmed">
-            <div class="pillar-num">Pillar 1: Confirmed</div>
-            <div class="pillar-title">Code Overlap, INC to Lynx</div>
-            <div class="pillar-body">Windows: 48% of functions overall and 70.8% of shared functions (Unit 42 BinDiff, corroborated by Fortinet, Nextron and Blackpoint). Linux and ESXi: 87% overall and 91% on the Linux encryptor (Group-IB, Blackpoint). The Linux figure is the strongest technical evidence of a shared codebase. [6][7][8][11][12]</div>
-          </div>
-          <div class="pillar-card credible">
-            <div class="pillar-num">Pillar 2: Credible</div>
-            <div class="pillar-title">Code Overlap, Lynx to Sinobi</div>
-            <div class="pillar-body">Sinobi shares 63.2% with Lynx and 55.9% with INC on binary comparison (SOCRadar). eSentire's TRU and Blackpoint independently flagged the overlap at Sinobi's emergence; Barracuda and Hive Pro concur. Single primary comparison, several concurring assessments. [19][20][21]</div>
-          </div>
-          <div class="pillar-card credible">
-            <div class="pillar-num">Pillar 3: Credible</div>
-            <div class="pillar-title">Shared Personnel Signals</div>
-            <div class="pillar-body">The INC and Lynx clear-web sites shared a registration email (BlackBerry, October 2024). In July 2026 SOCRadar observed a single operator, working from FortiBleed infrastructure, logged into both the INC and Lynx negotiation panels. The FBI and USSS wrote the brands as "INC/Lynx" in October 2026. Read together these point to marketing fronts over one operator and affiliate pool. [2][9][13]</div>
-          </div>
-          <div class="pillar-card credible">
-            <div class="pillar-num">Pillar 4: Credible</div>
-            <div class="pillar-title">Older Heritage: Nemty, Karma, Nokoyawa</div>
-            <div class="pillar-body">The researcher 3xp0rt linked the INC code seller "salfetka" to the actor "rinc" / "farnetwork", associated with Nokoyawa, JSWORM, Nefilim, Karma and Nemty. ACSC separately assesses that INC tradecraft shows significant overlap with Lynx and the historical Nemty, Nemty X, Karma and Nokoyawa operations. Two independent lines, neither one conclusive on its own. [1][23]</div>
-          </div>
+</div>
+</section><section class="section" id="operations">
+<div class="section-header">
+<span class="section-num">03</span>
+<h2 class="section-title">Operational Model</h2>
+</div>
+<div class="subsection">
+<div class="subsection-title">The Structural Difference: Who Holds the Money</div>
+<div class="conf conf-confirmed">Confirmed: two primary sources, one per brand</div>
+<p>INC and Lynx differ on the single point that matters most for financial disruption. The ACSC advisory states that INC affiliates distribute the ransomware while "INC Ransom extorts affected organisations and handles payments": a franchise in which the operator owns the victim relationship and the wallet. Group-IB's January 2025 documentation of the Lynx affiliate panel shows the opposite: the Lynx affiliate controls the wallet and runs the negotiation, with the operator taking a 20% cut. This is the basis of the strongest leverage point in Section 11. [1][7]</p>
+<div class="metric-grid">
+<div class="metric-card highlight">
+<div class="metric-label">INC payment control</div>
+<div class="metric-val">Operator</div>
+<div class="metric-note">Operator extorts and collects (ACSC, Mar 2026)</div>
+</div>
+<div class="metric-card">
+<div class="metric-label">Lynx payment control</div>
+<div class="metric-val">Affiliate</div>
+<div class="metric-note">Affiliate wallet and negotiation (Group-IB, Jan 2025)</div>
+</div>
+<div class="metric-card">
+<div class="metric-label">Lynx revenue split</div>
+<div class="metric-val">80 / 20</div>
+<div class="metric-note">Affiliate / core team; INC split undocumented</div>
+</div>
+</div>
+</div>
+<div class="subsection">
+<div class="subsection-title">INC: Franchise RaaS and Affiliate Migration</div>
+<p>ACSC describes INC as a RaaS in which the operator develops the encryptor and payment portals and sells access, while affiliates perform the intrusion and deployment. Acronis characterises INC as semi-private and affiliate-based, with documented migration into it from Vice Society / Vanilla Tempest (2024) and from LockBit and BlackCat affiliates after those operations were disrupted. INC's revenue split, affiliate count and recruitment channel are not documented in open source. [1][14]</p>
+</div>
+<div class="subsection">
+<div class="subsection-title">Lynx: The Best-Documented Panel</div>
+<p>Group-IB's access to the Lynx affiliate panel documented five sections (News, Companies, Chats, Stuffers for sub-affiliates, and Leaks for scheduled publication), an 80/20 split in the affiliate's favour, a paid call-centre service for victim pressure, and affiliate-controlled wallets. Affiliates received a complete binary bundle (Windows, Linux x64, ARM, MIPS, ESXi) and mirror URLs through the News section. Recruitment ran on the RAMP forum under the handle "silencer" from August 2024, seeking experienced intrusion teams. [7][8]</p>
+<div class="callout callout-warning">
+<strong>Stated exclusion policy:</strong> Lynx claimed to avoid government, hospitals and non-profits beyond the standard CIS exclusion. Rapid7 characterised this as self-imposed risk management, and the lineage's own victim list (Easterseals Iowa, Lakelands Public Health, a Maryland county emergency-services department, the Tonga Ministry of Health) shows it was not an operational boundary. [1][10]</div>
+</div>
+<div class="subsection">
+<div class="subsection-title">2026 Cross-Brand Developments</div>
+<ul class="content-list">
+<li><strong>RAMP seized (28 January 2026).</strong> The FBI, with the US Attorney's Office for the Southern District of Florida and DOJ CCIPS, seized the RAMP forum's Tor and clear-web sites. RAMP was Lynx's documented recruitment venue; the seizure removed the operation's known front door for hiring without touching the operation itself. [5]</li>
+<li><strong>DeadLock (August 2026).</strong> Microsoft reported that one affiliate deploying the new Rust-based DeadLock encryptor was "previously associated with the Lynx and INC ransomware ecosystems", evidence that affiliates carry tooling across brands rather than belonging to one. [18]</li>
+<li><strong>Brokered access replaces own intrusion.</strong> Both documented 2026 supply lines (FortiBleed credentials, SonicWall SMA 1000 exploitation) are brokered, not INC's own work. See Section 04. [2][13][15][16]</li>
+</ul>
+</div>
+<div class="subsection">
+<div class="subsection-title">Extortion and Negotiation</div>
+<p>All three brands run double extortion with data exfiltrated before encryption, countdown-timer publication and progressive proof-of-breach releases. Negotiation detail in open source is thin: high-six to eight-figure opening demands scaled to victim size, steep discounts as deadlines approach, and no systematic DDoS or customer-harassment tier documented. In 2026 the INC extortion campaign used a clear-web contact domain and a US telephone number for pressure calls (see Section 11, point 6). [7][10][36]</p>
+</div>
+</section><section class="section" id="technical">
+<div class="section-header">
+<span class="section-num">04</span>
+<h2 class="section-title">Technical Capabilities</h2>
+</div>
+<div class="subsection">
+<div class="subsection-title">Encryption Implementation (all three brands)</div>
+<ul class="content-list">
+<li><strong>Algorithm:</strong> AES-128 in CTR mode for file content; Curve25519 (donna) for key encapsulation</li>
+<li><strong>Recovery inhibition:</strong> Volume Shadow Copies deleted via VssAdmin; ESXi VM snapshots removed via vim-cmd</li>
+<li><strong>Wallpaper and printers:</strong> desktop wallpaper replaced; ransom note pushed to networked printers via StartDocPrinterW(), a behaviour uncommon among peer families</li>
+<li><strong>Extensions:</strong> .lynx (Lynx); INC and Sinobi use brand-specific extensions and note names</li>
+<li><strong>Crypto assessment:</strong> no disclosed design flaw; no public decryptor as of October 2026 (No More Ransom lists none of the three) [6][11][12]</li>
+</ul>
+</div>
+<div class="subsection">
+<div class="subsection-title">2026 Capability Investment (INC side)</div>
+<div class="conf conf-credible">Credible: Acronis primary analysis, exposed-server findings corroborating</div>
+<p>Acronis (June 2026) documented INC Windows and Linux/ESXi encryptors rewritten in Rust, an updated credential dumper targeting backup software, and bring-your-own-vulnerable-driver tooling to disable endpoint protection. Exposed INC affiliate servers analysed in June and July 2026 contained Linux encryptors compiled for an unusually wide range of architectures, including mainframe and other non-standard targets, indicating deliberate reach into heterogeneous enterprise and legacy environments. Lynx shows no new 2026 build in open source; the reference remains the multi-platform archive Group-IB documented in January 2025. Sinobi is Windows-only in public reporting. [7][14][19]</p>
+</div>
+<div class="subsection">
+<div class="subsection-title">Initial Access in 2026: Two Documented Supply Lines</div>
+<div class="conf conf-confirmed">Confirmed: government advisory, vendor telemetry, CISA KEV</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Supply line</th><th>What it is</th><th>Link to INC/Lynx</th><th>Sources</th></tr></thead>
+<tbody>
+<tr><td><strong>FortiBleed</strong></td><td>Global Fortinet credential-theft campaign; more than 86,000 compromised FortiGate devices per SOCRadar; FBI warns of administrator lockouts</td><td>Initial-access brokers using the FortiBleed chain supply "INC/Lynx ransomware and Payload ransomware" (FBI/USSS, 6 Oct 2026); SOCRadar observed one operator in both INC and Lynx panels from FortiBleed infrastructure (Jul 2026)</td><td>[2][13]</td></tr>
+<tr><td><strong>SonicWall SMA 1000 zero-days</strong></td><td>CVE-2026-15409 (CVSS 10.0) and CVE-2026-15410; SonicWall advisory SNWLID-2026-0008 and CISA KEV entry both 14 July 2026, later flagged for known ransomware use</td><td>Rapid7 attributed the exploitation activity to an INC-connected actor within days of disclosure; Resecurity documented the WSProxy-to-root chain; Volexity tracked a pre-disclosure exploitation cluster</td><td>[3][4][15][16][17][37]</td></tr>
+</tbody>
+</table>
+</div>
+<p>Both are brokered access rather than INC's own intrusion work, which makes each supplier a dependency of the operation in its own right (Section 11, point 2).</p>
+</div>
+<div class="subsection">
+<div class="subsection-title">Known Exploited Vulnerabilities</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>CVE</th><th>Product</th><th>CVSS</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td class="mono">CVE-2026-15409</td><td>SonicWall SMA 1000</td><td>10.0</td><td>Zero-day; KEV 14 Jul 2026; INC assessed as the dominant actor weaponising the chain after disclosure [3][15][16]</td></tr>
+<tr><td class="mono">CVE-2026-15410</td><td>SonicWall SMA 1000</td><td>Not stated</td><td>Chained with CVE-2026-15409; KEV 14 Jul 2026 [3][17]</td></tr>
+<tr><td class="mono">CVE-2024-54085</td><td>AMI MegaRAC SPx (BMC firmware)</td><td>10.0</td><td>Authentication bypass; out-of-band management targeting (Blackpoint, Feb 2026) [8]</td></tr>
+<tr><td class="mono">CVE-2024-0769</td><td>D-Link DIR-859</td><td>9.8</td><td>Path traversal; network-device initial access (Blackpoint) [8]</td></tr>
+<tr><td class="mono">CVE-2019-6693</td><td>Fortinet FortiOS</td><td>7.5</td><td>Hardcoded key; persistent exposure in unpatched environments (Blackpoint) [8]</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="subsection">
+<div class="subsection-title">Tool Inventory (Lynx intrusions, retained)</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Phase</th><th>Tools</th></tr></thead>
+<tbody>
+<tr><td>Initial Access</td><td>Brokered VPN and firewall credentials (FortiBleed), edge-appliance exploitation (SonicWall SMA 1000), compromised RDP/VPN accounts, phishing (OneNote attachments in earlier intrusions)</td></tr>
+<tr><td>Persistence</td><td>AnyDesk, ConnectWise ScreenConnect (RMM abuse), registry run keys, scheduled tasks</td></tr>
+<tr><td>Lateral Movement</td><td>Impacket, NetExec, RDP, SMB share mounts, WMI</td></tr>
+<tr><td>Discovery</td><td>SoftPerfect Network Scanner, nmap, native Windows utilities</td></tr>
+<tr><td>Credential Access</td><td>Mimikatz (LSASS); INC's updated dumper targets backup software credentials (2026)</td></tr>
+<tr><td>Defense Evasion</td><td>BYOVD to disable EDR (INC, 2026); Windows Restart Manager to unlock files; UAC bypass; XOR string obfuscation</td></tr>
+<tr><td>Exfiltration</td><td>Restic (abused), temp.sh, cloud object storage</td></tr>
+<tr><td>Impact</td><td>7-Zip staging, VssAdmin, encryptor with embedded note; printer note delivery</td></tr>
+</tbody>
+</table>
+</div>
+<p style="font-size:12px;color:var(--gray-600);">Compiled from Group-IB, Blackpoint, The DFIR Report, Huntress and Acronis intrusion reporting. [7][8][14][24][36]</p>
+</div>
+<div class="subsection">
+<div class="subsection-title">CIS Exclusion</div>
+<div class="conf conf-credible">Credible: consistent across Fortinet and Nextron; exact check logic not published</div>
+<p>Lynx and INC binaries include system locale checks consistent with CIS exclusion. Combined with zero confirmed CIS victims across all three brands, this is a standard marker of a Russian-speaking operation avoiding domestic victims. [11][12]</p>
+</div>
+<div class="subsection">
+<div class="subsection-title">Infrastructure and Hosting</div>
+<p>Leak-site and negotiation infrastructure is Tor-based with clear-web mirrors, organised in tiers (public blog, victim negotiation, affiliate panel, file server). INC runs dual leak-site onions plus a payment onion with backend mirrors; the primary INC leak onion was reachable on 18 October 2026. Lynx operated a four-tier layout (admin, guest, corporate chat, blog) with roughly seven to eight mirrors each; most are down. Sinobi replicated the Lynx layout and is entirely offline. Where open source has attributed hosting and transport, it concentrates in known Russia-nexus providers: [19][24][31]</p>
+<ul class="content-list">
+<li><strong>Aeza (AS210644):</strong> OFAC-sanctioned bulletproof host (1 July 2025); carried exposed INC affiliate staging servers in mid 2026, after designation</li>
+<li><strong>Railnet / Virtualine:</strong> reported as a legal front for a Russia-based bulletproof provider; carried Lynx affiliate remote-access traffic in late 2025 (The DFIR Report)</li>
+<li><strong>F.N.S Holdings (AS206092):</strong> VPN provider; source network for SonicWall SMA 1000 exploitation attributed to INC</li>
+<li><strong>Global Connectivity Solutions (AS215540):</strong> transit provider appearing both as a Sinobi exfiltration destination and in the SonicWall exploitation activity</li>
+</ul>
+<p>No vendor has published the leak sites' hosting IPs, Tor guard or relay data, or TLS fingerprints. Full indicator sets are carried in the two government advisories and the vendor reports cited; this page does not reproduce them.</p>
+</div>
+<div class="subsection">
+<div class="subsection-title">Decryptor Availability</div>
+<div class="callout callout-alert">
+<strong>No public decryptor exists</strong> for INC, Lynx or Sinobi as of October 2026, and no cryptographic flaw has been disclosed. Recovery without backups or operator cooperation is not feasible.
         </div>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Vendor Designations and Positions</div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Vendor</th><th>Designation</th><th>Position on the lineage</th></tr></thead>
-            <tbody>
-              <tr><td>Secureworks (now Sophos)</td><td>GOLD IONIC (INC Ransom)</td><td>Profiles INC as a distinct RaaS; no published position on Lynx or Sinobi [22]</td></tr>
-              <tr><td>Microsoft</td><td>Storm-2113 (Lynx operator group)</td><td>August 2026: a DeadLock affiliate "previously associated with the Lynx and INC ransomware ecosystems" [8][18]</td></tr>
-              <tr><td>Trend Micro</td><td>Water Lalawag (Lynx)</td><td>Tracks Lynx as its own intrusion set [8]</td></tr>
-              <tr><td>Palo Alto Networks Unit 42</td><td>None published</td><td>"Lynx Ransomware: A Rebranding of INC Ransomware" (October 2024) [6]</td></tr>
-              <tr><td>Group-IB</td><td>None published</td><td>Documented the Lynx affiliate panel; reports 87 to 91% Linux/ESXi code overlap with INC [7]</td></tr>
-              <tr><td>Blackpoint Cyber</td><td>None published</td><td>Lynx "functionally nearly identical to INC Ransom"; Sinobi on the same code (2025 to 2026) [8]</td></tr>
-              <tr><td>BlackBerry</td><td>None published</td><td>Shared DLS registration email between INC and Lynx [9]</td></tr>
-              <tr><td>Rapid7</td><td>None published</td><td>Holdout: overlap "not sufficient to fully prove" shared operators; consistent with a code purchase [10]</td></tr>
-              <tr><td>SOCRadar</td><td>None published</td><td>Dual-panel operator finding (July 2026); Sinobi binary comparison [13][19]</td></tr>
-              <tr><td>eSentire, Barracuda, Hive Pro, Picus, AttackIQ</td><td>None published</td><td>Sinobi assessed as Lynx rebrand or offshoot [20][21]</td></tr>
-              <tr><td>ACSC / NZ NCSC / CERT Tonga</td><td>Lists "Tarnished Scorpion" and "GOLD IONIC" as INC aliases (vendor origin of the first not stated in the advisory)</td><td>INC TTPs overlap significantly with Lynx, Nemty, Nemty X, Karma and Nokoyawa [1]</td></tr>
-              <tr><td>CrowdStrike, Mandiant (Google)</td><td>None published</td><td>No formal assessment of any of the three brands as of October 2026; their silence on a top-five brand is itself notable</td></tr>
-            </tbody>
-          </table>
+</div>
+</section><section class="section" id="defensive">
+<div class="section-header">
+<span class="section-num">05</span>
+<h2 class="section-title">Defensive Mapping</h2>
+</div>
+<p>This section translates reporting into defender action items. Two government advisories now cover the lineage directly: the ACSC / NZ NCSC / CERT Tonga advisory on the INC affiliate model (6 March 2026) and the FBI / USSS FortiBleed advisory (6 October 2026), which names INC/Lynx as a downstream customer of FortiBleed initial-access brokers. Rows drawn from those advisories are <strong>Confirmed</strong>; rows drawn from vendor intrusion reporting are <strong>Credible</strong>. Techniques reflect documented tradecraft; no single intrusion uses all of them.</p>
+<div class="subsection">
+<div class="subsection-title">MITRE ATT&amp;CK Techniques: Priority Set</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Technique</th><th>Tactic</th><th>Usage</th><th>Defender Action</th></tr></thead>
+<tbody>
+<tr><td class="mono"><a href="https://attack.mitre.org/techniques/T1190/" target="_blank">T1190</a> Exploit Public-Facing Application</td><td>Initial Access</td><td>SonicWall SMA 1000 zero-day chain (CVE-2026-15409/15410); earlier edge-device CVEs</td><td>Patch SMA 1000 to the fixed release; remove management interfaces from the internet; check KEV weekly</td></tr>
+<tr><td class="mono"><a href="https://attack.mitre.org/techniques/T1078/" target="_blank">T1078</a> Valid Accounts</td><td>Initial Access</td><td>Brokered FortiGate credentials from FortiBleed; purchased VPN access</td><td>Rotate all FortiGate and VPN credentials if exposed during FortiBleed; enforce MFA; alert on logins from VPN and hosting ranges</td></tr>
+<tr><td class="mono"><a href="https://attack.mitre.org/techniques/T1133/" target="_blank">T1133</a> External Remote Services</td><td>Initial Access / Persistence</td><td>VPN and SSL-VPN appliance abuse as the entry and return path</td><td>Restrict appliance admin access to management networks; log and review admin logins</td></tr>
+<tr><td class="mono"><a href="https://attack.mitre.org/techniques/T1021/001/" target="_blank">T1021.001</a> Remote Services: RDP</td><td>Lateral Movement</td><td>RDP for lateral movement after entry</td><td>Segment networks; block lateral RDP; require MFA internally</td></tr>
+<tr><td class="mono"><a href="https://attack.mitre.org/techniques/T1003/" target="_blank">T1003</a> OS Credential Dumping</td><td>Credential Access</td><td>LSASS dumping; 2026 dumper targets backup-software credentials</td><td>Protect LSASS; alert on credential-dumping signatures; isolate backup consoles</td></tr>
+<tr><td class="mono"><a href="https://attack.mitre.org/techniques/T1562/001/" target="_blank">T1562.001</a> Impair Defenses: Disable or Modify Tools</td><td>Defense Evasion</td><td>BYOVD tooling to disable endpoint protection (INC, 2026)</td><td>Enable vulnerable-driver blocklists; alert on unsigned or known-bad driver loads</td></tr>
+<tr><td class="mono"><a href="https://attack.mitre.org/techniques/T1490/" target="_blank">T1490</a> Inhibit System Recovery</td><td>Impact</td><td>Shadow-copy and ESXi snapshot deletion before encryption</td><td>Alert on shadow-copy deletion; keep immutable offline backups</td></tr>
+<tr><td class="mono"><a href="https://attack.mitre.org/techniques/T1486/" target="_blank">T1486</a> Data Encrypted for Impact</td><td>Impact</td><td>Rust encryptors for Windows, Linux and ESXi; multi-architecture Linux builds</td><td>Deploy EDR ransomware-behaviour detection on Linux and ESXi hosts, not only Windows</td></tr>
+<tr><td class="mono"><a href="https://attack.mitre.org/techniques/T1567/" target="_blank">T1567</a> Exfiltration Over Web Service</td><td>Exfiltration</td><td>Data theft before encryption for double extortion</td><td>Alert on anomalous outbound volume; block unsanctioned file-sharing and backup tools</td></tr>
+</tbody>
+</table>
+</div>
+<div class="attack-nav-link" style="margin:12px 0 4px;padding:10px 14px;border-left:3px solid var(--gray-600);font-size:13px;line-height:1.5;">
+<strong>Full technique matrix (external):</strong> <a href="https://mitre-attack.github.io/attack-navigator/#layerURL=https://www.ransomware.live/attack-navigator/lynx" rel="noopener" target="_blank">Open the interactive MITRE ATT&amp;CK Navigator layer for Lynx / INC</a>. Built and maintained by ransomware.live from its TTP matrix; opens on MITRE's Navigator site. Use it for techniques only: MITRE group records can merge operator and affiliate identities, and this project does not import them as an authority on organization.
         </div>
-        <div class="callout callout-info">
-          <strong>Practical consequence for disruption:</strong> the brands are best understood as marketing fronts over a shared operator and affiliate pool, not as separate gangs. Action against any one brand's infrastructure or money is likely to touch the others.
+<p style="font-size:12px;color:var(--gray-600);">Curated for detection and hardening value; not an exhaustive mapping.</p>
+</div>
+<div class="subsection">
+<div class="subsection-title">Linked Advisories</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Advisory</th><th>Date</th><th>Title</th><th>Defender Takeaway</th></tr></thead>
+<tbody>
+<tr><td class="mono"><a href="https://www.cyber.gov.au/about-us/view-all-content/alerts-and-advisories/inc-ransom-affiliate-model-enabling-targeting-of-critical-networks" target="_blank">ACSC / NZ NCSC / CERT Tonga</a></td><td>6 Mar 2026</td><td>INC Ransom Affiliate Model Enabling Targeting of Critical Networks</td><td>Franchise model, healthcare targeting, Tonga MoH case study, full IOC set</td></tr>
+<tr><td class="mono"><a href="https://www.ic3.gov/CSA/2026/261006.pdf" target="_blank">FBI / USSS JCSA-20261006-01</a></td><td>6 Oct 2026</td><td>FortiBleed Operations Continue Targeting Exposed Systems Leading to Reports of Lockouts</td><td>Credential rotation and lockout recovery for FortiGate; INC/Lynx and Payload named as downstream ransomware</td></tr>
+<tr><td class="mono"><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA KEV</a></td><td>14 Jul 2026</td><td>CVE-2026-15409 and CVE-2026-15410 (SonicWall SMA 1000)</td><td>Federal patch deadline; both later flagged for known ransomware use</td></tr>
+<tr><td class="mono">SonicWall SNWLID-2026-0008</td><td>14 Jul 2026</td><td>SMA 1000 zero-day advisory</td><td>Vendor fixed release and mitigation steps</td></tr>
+</tbody>
+</table>
+</div>
+<div class="conf-block confirmed"><strong>Coverage note:</strong> there is still no dedicated CISA #StopRansomware advisory for INC, Lynx or Sinobi. The ACSC-led advisory is the most complete government description of the operation; the FBI/USSS advisory covers the supply line rather than the group.</div>
+</div>
+<div class="subsection">
+<div class="subsection-title">Top Defensive Priorities</div>
+<div class="callout callout-success">
+<strong>If you do only five things:</strong> (1) patch SonicWall SMA 1000 and every Fortinet and VPN CVE on the KEV list, (2) assume FortiGate credentials exposed during FortiBleed are sold and rotate them, with MFA on every remote path, (3) segment networks and block lateral RDP, (4) protect LSASS and backup-console credentials and enable vulnerable-driver blocklists, and (5) keep immutable offline backups and test ESXi restore, because the Linux and ESXi encryptors are the strongest in the lineage.
         </div>
-      </div>
-    </section>
-
-    <!-- SECTION 03: OPERATIONS -->
-    <section class="section" id="operations">
-      <div class="section-header">
-        <span class="section-num">03</span>
-        <h2 class="section-title">Operational Model</h2>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">The Structural Difference: Who Holds the Money</div>
-        <div class="conf conf-confirmed">Confirmed: two primary sources, one per brand</div>
-        <p>INC and Lynx differ on the single point that matters most for financial disruption. The ACSC advisory states that INC affiliates distribute the ransomware while "INC Ransom extorts affected organisations and handles payments": a franchise in which the operator owns the victim relationship and the wallet. Group-IB's January 2025 documentation of the Lynx affiliate panel shows the opposite: the Lynx affiliate controls the wallet and runs the negotiation, with the operator taking a 20% cut. This is the basis of the strongest leverage point in Section 11. [1][7]</p>
-        <div class="metric-grid">
-          <div class="metric-card highlight">
-            <div class="metric-label">INC payment control</div>
-            <div class="metric-val">Operator</div>
-            <div class="metric-note">Operator extorts and collects (ACSC, Mar 2026)</div>
-          </div>
-          <div class="metric-card">
-            <div class="metric-label">Lynx payment control</div>
-            <div class="metric-val">Affiliate</div>
-            <div class="metric-note">Affiliate wallet and negotiation (Group-IB, Jan 2025)</div>
-          </div>
-          <div class="metric-card">
-            <div class="metric-label">Lynx revenue split</div>
-            <div class="metric-val">80 / 20</div>
-            <div class="metric-note">Affiliate / core team; INC split undocumented</div>
-          </div>
+</div>
+</section><section class="section" id="financial">
+<div class="section-header">
+<span class="section-num">06</span>
+<h2 class="section-title">Financial Infrastructure</h2>
+</div>
+<div class="subsection">
+<div class="subsection-title">Payment Model by Brand</div>
+<p>INC collects ransom centrally: affiliates deploy, the operator extorts and is paid (ACSC). That makes the INC payment path a single chokepoint rather than a per-affiliate spray. Lynx did the reverse, with affiliate-controlled wallets and negotiation (Group-IB). Sinobi's model is undocumented. Bitcoin is the documented payment currency; Monero support is mentioned in secondary reporting only. [1][7]</p>
+</div>
+<div class="subsection">
+<div class="subsection-title">On-Chain Analysis</div>
+<div class="callout callout-warning">
+<strong>Key intelligence gap:</strong> no public blockchain-analytics firm (Chainalysis, TRM Labs, Elliptic, Crystal) has published named wallet attribution, payment totals or laundering routes for INC, Lynx or Sinobi as of October 2026. Ransomwhere carries no entries for any of the three. This page asserts no on-chain attribution.
         </div>
+</div>
+<div class="subsection">
+<div class="subsection-title">Enforcement Weather: Services This Class of Operation Depends On</div>
+<p>None of the following actions names this lineage. All of them narrow the cash-out and hosting environment it operates in. [33][34][35]</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Date</th><th>Action</th><th>Relevance to the lineage</th></tr></thead>
+<tbody>
+<tr><td>Feb 2025</td><td>Zservers sanctioned (OFAC) and raided; Stark Industries successor network: 800+ servers seized in the Netherlands (Dutch FIOD, May 2026)</td><td>Bulletproof hosting class used by lineage affiliates</td></tr>
+<tr><td>Jul 2025</td><td>Aeza Group sanctioned (OFAC); successor fronts and Media Land sanctioned by US, UK and Australia (Nov 2025)</td><td>Aeza carried INC affiliate staging servers after designation</td></tr>
+<tr><td>Aug 2025</td><td>Garantex seized and re-designated; successor Grinex and the A7 / A7A5 network sanctioned, with indictments and rewards</td><td>Russia-facing cash-out rails</td></tr>
+<tr><td>Sep 2025</td><td>TradeOgre shut down, about 40 million US dollars seized (RCMP)</td><td>No-KYC exchange class</td></tr>
+<tr><td>Jun 2026</td><td>AudiA6 mixer-as-a-service network dismantled; arrests in Georgia, extradition sought (DOJ, USSS, Europol); served at least 15 ransomware operations, clients unnamed</td><td>Laundering service class; lineage membership unknown</td></tr>
+<tr><td>Jul 2026</td><td>First VPN Service and a cryptor seller sanctioned for ransomware support (OFAC)</td><td>Anonymising transport and crypting services</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="subsection">
+<div class="subsection-title">Policy Levers in Force or Proposed</div>
+<ul class="content-list">
+<li><strong>US Executive Order 14390 (March 2026):</strong> directs a transnational-crime action plan and a victims-restoration program funded from forfeited assets</li>
+<li><strong>Australia:</strong> mandatory ransomware-payment reporting, in enforcement since January 2026; directly relevant given the ACSC-documented shift to Australian and Pacific healthcare</li>
+<li><strong>United Kingdom:</strong> proposed public-sector and critical-infrastructure payment ban, consulted on but not yet enacted</li>
+</ul>
+</div>
+<div class="subsection">
+<div class="subsection-title">Sanctions Status</div>
+<p>No OFAC, EU, UK OFSI or other allied designation names INC, Lynx, Sinobi, or any operator of the three as of 18 October 2026. The one publicly named infrastructure controller (Section 08) is not designated. Organisations face no lineage-specific compliance obligation beyond general ransomware payment guidance and the jurisdictional reporting rules above.</p>
+</div>
+</section><section class="section" id="victims">
+<div class="section-header">
+<span class="section-num">07</span>
+<h2 class="section-title">Victim Profile and Targeting</h2>
+</div>
+<div class="subsection">
+<div class="subsection-title">Volume by Brand (tracker read 18 October 2026)</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Brand</th><th>Lifetime listings</th><th>2026 pattern</th><th>Last post</th><th>Site status</th></tr></thead>
+<tbody>
+<tr><td>INC Ransom</td><td>980</td><td>29 to 46 a month; 52 in January; fourth or fifth globally in several quarterly counts</td><td>15 Oct 2026</td><td>Primary leak onion reachable</td></tr>
+<tr><td>Lynx</td><td>417</td><td>About 25 in January, then single digits, then nothing</td><td>29 Aug 2026</td><td>Most sites down; admin and chat portals intermittent</td></tr>
+<tr><td>Sinobi</td><td>274</td><td>About 56 in January, collapsed to zero by April</td><td>Before 8 May 2026</td><td>All tracked sites offline</td></tr>
+</tbody>
+</table>
+</div>
+<p>Source: ransomware.live group pages, with 2026 tempo cross-checked against Group-IB, Hookphish, ZeroFox and Comparitech quarterly statistics. [31][32]</p>
+</div>
+<div class="subsection">
+<div class="subsection-title">Volume Over Time</div>
+<div class="phase-list">
+<div class="phase-item">
+<div class="phase-num">1</div>
+<div class="phase-body">
+<div class="phase-title">INC alone (mid 2023 to mid 2024)</div>
+<div class="phase-desc">Targeted double extortion across retail, real estate, professional services and healthcare; Secureworks profiled the operator as GOLD IONIC in April 2024. Source code offered for sale in spring 2024. [22][23]</div>
+</div>
+</div>
+<div class="phase-item">
+<div class="phase-num">2</div>
+<div class="phase-body">
+<div class="phase-title">Lynx build-out (mid 2024 to Aug 2025)</div>
+<div class="phase-desc">Lynx grew from 20+ victims (September 2024) to 96 (January 2025) to nearly 300 (August 2025), while the INC site kept posting. MSPs identified as a priority target for Lynx and Akira (Acronis, August 2025). [7][11][25][26]</div>
+</div>
+</div>
+<div class="phase-item">
+<div class="phase-num">3</div>
+<div class="phase-body">
+<div class="phase-title">Three brands concurrent (Jun 2025 to Jan 2026)</div>
+<div class="phase-desc">Sinobi appears around June 2025 on Lynx code. All three leak sites post in parallel; January 2026 is the peak month for every brand (INC 52, Sinobi about 56, Lynx about 25). [19][21][31]</div>
+</div>
+</div>
+<div class="phase-item">
+<div class="phase-num">4</div>
+<div class="phase-body">
+<div class="phase-title">Inversion (Feb 2026 to present)</div>
+<div class="phase-desc">Sinobi collapses to zero by April and goes dark 8 May. Lynx fades to single digits and stops 29 August. INC holds 29 to 46 listings a month through October, reaching 980 lifetime with victims in 73 countries. Neither dormant brand announced a shutdown. [31]</div>
+</div>
+</div>
+</div>
+</div>
+<div class="subsection">
+<div class="subsection-title">Sector Targeting</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Sector</th><th>Finding</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Professional services</td><td>Heaviest INC concentration in 2026; ten US law firms listed inside 48 hours in March 2026, suggesting an upstream platform or managed-service compromise (not confirmed)</td><td>Trackers, vendor reporting [31][32]</td></tr>
+<tr><td>Healthcare</td><td>INC was the second most prolific group against healthcare providers in Q3 2026 (Comparitech); ACSC records a shift to Australian, New Zealand and Pacific healthcare from early 2025; Tonga MoH national disruption (June 2025)</td><td>ACSC, Comparitech, Cyble [1][29][30][32]</td></tr>
+<tr><td>Manufacturing / industrials</td><td>Highest Lynx sector in 2025 (46 incidents per Blackpoint); remains a core INC sector</td><td>Blackpoint, Fortinet [8][11]</td></tr>
+<tr><td>Technology and education</td><td>Significant INC share in 2026</td><td>Trackers [31][32]</td></tr>
+<tr><td>Local government and emergency services</td><td>Maryland county emergency-services department; Canadian regional public-health body (about 60,000 people affected)</td><td>Vendor and press reporting</td></tr>
+<tr><td>Construction, transport, legal, finance</td><td>Second-tier Lynx sectors in 2025 (29, 17, 17 incidents per Blackpoint; finance moderate)</td><td>Blackpoint [8]</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="subsection">
+<div class="subsection-title">Geographic Distribution</div>
+<ul class="content-list">
+<li><strong>United States:</strong> majority of INC victims (543 of 980 on one tracker); over 60% for Lynx</li>
+<li><strong>Canada, Germany, United Kingdom, Australia:</strong> next tier for INC; UK and Canada about 8% each for Lynx</li>
+<li><strong>Australia, New Zealand, Pacific islands:</strong> deliberate shift from early 2025 per ACSC; Partnered Health (60+ clinics) and Tonga MoH among the named cases</li>
+<li><strong>Russia and CIS:</strong> no confirmed victims for any brand</li>
+</ul>
+</div>
+<div class="subsection">
+<div class="subsection-title">Victim Size Profile</div>
+<p>Mid-market to enterprise across all three brands, consistent with Group-IB's description of affiliates pursuing high-value corporate targets and with the MSP targeting posture Acronis identified. The multi-architecture Linux builds found on INC affiliate servers in 2026 indicate deliberate reach into legacy and heterogeneous enterprise estates. [7][14][25]</p>
+</div>
+</section><section class="section" id="enforcement">
+<div class="section-header">
+<span class="section-num">08</span>
+<h2 class="section-title">Law Enforcement and Regulatory Response</h2>
+</div>
+<div id="enforcement-module"></div>
+<script data-page="groups/lynx.html" defer="" src="../scripts/enforcement-module.js"></script>
+<div class="callout callout-info">
+<strong>Summary:</strong> as of 18 October 2026 no arrests, indictments, extraditions, rewards, OFAC or allied sanctions, or infrastructure seizures name INC, Lynx or Sinobi. The INC leak site remains reachable. Government attention consists of two advisories. For a brand now in the global top five by volume, the gap is conspicuous.
       </div>
-
-      <div class="subsection">
-        <div class="subsection-title">INC: Franchise RaaS and Affiliate Migration</div>
-        <p>ACSC describes INC as a RaaS in which the operator develops the encryptor and payment portals and sells access, while affiliates perform the intrusion and deployment. Acronis characterises INC as semi-private and affiliate-based, with documented migration into it from Vice Society / Vanilla Tempest (2024) and from LockBit and BlackCat affiliates after those operations were disrupted. INC's revenue split, affiliate count and recruitment channel are not documented in open source. [1][14]</p>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Lynx: The Best-Documented Panel</div>
-        <p>Group-IB's access to the Lynx affiliate panel documented five sections (News, Companies, Chats, Stuffers for sub-affiliates, and Leaks for scheduled publication), an 80/20 split in the affiliate's favour, a paid call-centre service for victim pressure, and affiliate-controlled wallets. Affiliates received a complete binary bundle (Windows, Linux x64, ARM, MIPS, ESXi) and mirror URLs through the News section. Recruitment ran on the RAMP forum under the handle "silencer" from August 2024, seeking experienced intrusion teams. [7][8]</p>
-        <div class="callout callout-warning">
-          <strong>Stated exclusion policy:</strong> Lynx claimed to avoid government, hospitals and non-profits beyond the standard CIS exclusion. Rapid7 characterised this as self-imposed risk management, and the lineage's own victim list (Easterseals Iowa, Lakelands Public Health, a Maryland county emergency-services department, the Tonga Ministry of Health) shows it was not an operational boundary. [1][10]</div>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">2026 Cross-Brand Developments</div>
-        <ul class="content-list">
-          <li><strong>RAMP seized (28 January 2026).</strong> The FBI, with the US Attorney's Office for the Southern District of Florida and DOJ CCIPS, seized the RAMP forum's Tor and clear-web sites. RAMP was Lynx's documented recruitment venue; the seizure removed the operation's known front door for hiring without touching the operation itself. [5]</li>
-          <li><strong>DeadLock (August 2026).</strong> Microsoft reported that one affiliate deploying the new Rust-based DeadLock encryptor was "previously associated with the Lynx and INC ransomware ecosystems", evidence that affiliates carry tooling across brands rather than belonging to one. [18]</li>
-          <li><strong>Brokered access replaces own intrusion.</strong> Both documented 2026 supply lines (FortiBleed credentials, SonicWall SMA 1000 exploitation) are brokered, not INC's own work. See Section 04. [2][13][15][16]</li>
-        </ul>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Extortion and Negotiation</div>
-        <p>All three brands run double extortion with data exfiltrated before encryption, countdown-timer publication and progressive proof-of-breach releases. Negotiation detail in open source is thin: high-six to eight-figure opening demands scaled to victim size, steep discounts as deadlines approach, and no systematic DDoS or customer-harassment tier documented. In 2026 the INC extortion campaign used a clear-web contact domain and a US telephone number for pressure calls (see Section 11, point 6). [7][10][36]</p>
-      </div>
-    </section>
-
-    <!-- SECTION 04: TECHNICAL -->
-    <section class="section" id="technical">
-      <div class="section-header">
-        <span class="section-num">04</span>
-        <h2 class="section-title">Technical Capabilities</h2>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Encryption Implementation (all three brands)</div>
-        <ul class="content-list">
-          <li><strong>Algorithm:</strong> AES-128 in CTR mode for file content; Curve25519 (donna) for key encapsulation</li>
-          <li><strong>Recovery inhibition:</strong> Volume Shadow Copies deleted via VssAdmin; ESXi VM snapshots removed via vim-cmd</li>
-          <li><strong>Wallpaper and printers:</strong> desktop wallpaper replaced; ransom note pushed to networked printers via StartDocPrinterW(), a behaviour uncommon among peer families</li>
-          <li><strong>Extensions:</strong> .lynx (Lynx); INC and Sinobi use brand-specific extensions and note names</li>
-          <li><strong>Crypto assessment:</strong> no disclosed design flaw; no public decryptor as of October 2026 (No More Ransom lists none of the three) [6][11][12]</li>
-        </ul>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">2026 Capability Investment (INC side)</div>
-        <div class="conf conf-credible">Credible: Acronis primary analysis, exposed-server findings corroborating</div>
-        <p>Acronis (June 2026) documented INC Windows and Linux/ESXi encryptors rewritten in Rust, an updated credential dumper targeting backup software, and bring-your-own-vulnerable-driver tooling to disable endpoint protection. Exposed INC affiliate servers analysed in June and July 2026 contained Linux encryptors compiled for an unusually wide range of architectures, including mainframe and other non-standard targets, indicating deliberate reach into heterogeneous enterprise and legacy environments. Lynx shows no new 2026 build in open source; the reference remains the multi-platform archive Group-IB documented in January 2025. Sinobi is Windows-only in public reporting. [7][14][19]</p>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Initial Access in 2026: Two Documented Supply Lines</div>
-        <div class="conf conf-confirmed">Confirmed: government advisory, vendor telemetry, CISA KEV</div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Supply line</th><th>What it is</th><th>Link to INC/Lynx</th><th>Sources</th></tr></thead>
-            <tbody>
-              <tr><td><strong>FortiBleed</strong></td><td>Global Fortinet credential-theft campaign; more than 86,000 compromised FortiGate devices per SOCRadar; FBI warns of administrator lockouts</td><td>Initial-access brokers using the FortiBleed chain supply "INC/Lynx ransomware and Payload ransomware" (FBI/USSS, 6 Oct 2026); SOCRadar observed one operator in both INC and Lynx panels from FortiBleed infrastructure (Jul 2026)</td><td>[2][13]</td></tr>
-              <tr><td><strong>SonicWall SMA 1000 zero-days</strong></td><td>CVE-2026-15409 (CVSS 10.0) and CVE-2026-15410; SonicWall advisory SNWLID-2026-0008 and CISA KEV entry both 14 July 2026, later flagged for known ransomware use</td><td>Rapid7 attributed the exploitation activity to an INC-connected actor within days of disclosure; Resecurity documented the WSProxy-to-root chain; Volexity tracked a pre-disclosure exploitation cluster</td><td>[3][4][15][16][17][37]</td></tr>
-            </tbody>
-          </table>
+<div class="subsection">
+<div class="subsection-title">Government Advisories</div>
+<div class="conf conf-confirmed">Confirmed: primary government sources</div>
+<ul class="content-list">
+<li><strong>6 March 2026, ACSC with NZ NCSC and CERT Tonga:</strong> describes the INC franchise model (affiliates intrude and deploy; INC extorts and handles payment), documents the 15 June 2025 Tonga Ministry of Health attack (claimed by INC on 26 June 2025), records the shift toward Australian and Pacific healthcare from January 2025, and names Roman Khubov, alias "blackod", as a Russia-based cybercriminal who controlled the data-exfiltration infrastructure used in that incident. [1]</li>
+<li><strong>6 October 2026, FBI and US Secret Service (JCSA-20261006-01):</strong> warns that FortiBleed operations continue, with administrator lockouts, and states that initial-access brokers using the chain supply "INC/Lynx ransomware and Payload ransomware". No individuals or hosting providers are named. [2]</li>
+</ul>
+</div>
+<div class="subsection">
+<div class="subsection-title">Named Individual, Unactioned</div>
+<p>The ACSC advisory's naming of Roman Khubov ("blackod") is the most advanced public attribution in the entire lineage. The same handle appears in a leaked forum database as a seller of corporate VPN access. As of 18 October 2026 there is no indictment, sanction or reward tied to him or to any INC, Lynx or Sinobi operator. [1]</p>
+</div>
+<div class="subsection">
+<div class="subsection-title">Adjacent Actions</div>
+<ul class="content-list">
+<li><strong>RAMP forum seizure (28 January 2026, FBI / SDFL / CCIPS):</strong> removed Lynx's documented recruitment venue. No charges connected to the lineage. [5]</li>
+<li><strong>Aeza designation (1 July 2025, OFAC):</strong> INC affiliate staging servers were still found on Aeza (AS210644) in mid 2026, after designation. [33]</li>
+<li><strong>Hosting and laundering actions in Section 06:</strong> none names the lineage; all narrow its environment.</li>
+</ul>
+</div>
+<div class="subsection">
+<div class="subsection-title">Infrastructure Seizures and Sanctions</div>
+<p>None. No seizure banner has appeared on any INC, Lynx or Sinobi site; the dormant brands went quiet without announcement or takedown. No OFAC, EU, UK OFSI or allied designation names the brands, their operators, or the named infrastructure controller.</p>
+</div>
+</section><section class="section" id="attribution">
+<div class="section-header">
+<span class="section-num">09</span>
+<h2 class="section-title">Attribution and State Nexus</h2>
+</div>
+<div class="subsection">
+<div class="subsection-title">Jurisdiction Assessment</div>
+<div class="conf conf-credible">Credible: converging indicators; one individual confirmed Russia-based by a government advisory</div>
+<ul class="content-list">
+<li>CIS locale checks in INC and Lynx binaries; zero confirmed CIS victims across all three brands</li>
+<li>Russian-language forum activity: source-code sale on Exploit and XSS, affiliate recruitment on RAMP</li>
+<li>ACSC explicitly characterises the named infrastructure controller as "Russia based"</li>
+<li>Hosting and transport concentrated in Russia-nexus providers (Aeza, Railnet / Virtualine, F.N.S Holdings, Global Connectivity Solutions)</li>
+</ul>
+</div>
+<div class="subsection">
+<div class="subsection-title">Named Individuals and Handles</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Name or handle</th><th>Role</th><th>Source</th><th>Confidence</th></tr></thead>
+<tbody>
+<tr><td>Roman Khubov, "blackod"</td><td>Russia-based; controlled the data-exfiltration infrastructure in the Tonga MoH attack claimed by INC; same handle sells corporate VPN access on a leaked forum database</td><td>ACSC / NZ NCSC / CERT Tonga advisory [1]</td><td>CONFIRMED (government advisory); no charge, sanction or reward</td></tr>
+<tr><td>"salfetka"</td><td>Seller of INC source code on Exploit and XSS, spring 2024</td><td>BleepingComputer [23]</td><td>CONFIRMED (forum posting)</td></tr>
+<tr><td>"rinc" / "farnetwork"</td><td>Actor linked to "salfetka" by the researcher 3xp0rt; associated with Nokoyawa, JSWORM, Nefilim, Karma and Nemty</td><td>3xp0rt via BleepingComputer [23]</td><td>CREDIBLE (single researcher)</td></tr>
+<tr><td>"silencer"</td><td>Lynx affiliate recruiter on RAMP from August 2024</td><td>Blackpoint, Group-IB [7][8]</td><td>CONFIRMED (posting alias only; no identity)</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="subsection">
+<div class="subsection-title">Operator Tracking Designations</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Vendor</th><th>Designation</th><th>Scope</th></tr></thead>
+<tbody>
+<tr><td>Secureworks (Sophos)</td><td>GOLD IONIC</td><td>INC Ransom operator (April 2024) [22]</td></tr>
+<tr><td>Microsoft</td><td>Storm-2113</td><td>Lynx operator group [8]</td></tr>
+<tr><td>Trend Micro</td><td>Water Lalawag</td><td>Lynx operator group [8]</td></tr>
+<tr><td>ACSC advisory alias list</td><td>Tarnished Scorpion</td><td>Listed as an INC alias; the advisory does not state which vendor coined it [1]</td></tr>
+<tr><td>CrowdStrike</td><td>Not published</td><td>No formal designation for any of the three brands</td></tr>
+<tr><td>Mandiant (Google)</td><td>Not published</td><td>No formal designation for any of the three brands</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="subsection">
+<div class="subsection-title">Russian Intelligence Service (RIS) Nexus</div>
+<div class="conf conf-inference">Analyst Inference: no vendor assessment of state nexus</div>
+<p>No vendor attributes INC, Lynx or Sinobi to Russian state intelligence. The operation is uniformly assessed as financially motivated. The relationship with the state is best read as tolerance, not tasking: a CIS-based crew that avoids domestic victims and faces no domestic enforcement. Assessment: <strong>not established; implicit tolerance only.</strong></p>
+</div>
+</section><section class="section" id="trajectory">
+<div class="section-header">
+<span class="section-num">10</span>
+<h2 class="section-title">Trajectory Assessment</h2>
+</div>
+<div class="subsection">
+<div class="subsection-title">Operational Tempo</div>
+<p>Measured at cluster level the operation is at scale and uncontested; measured at brand level it has concentrated. Lynx and Sinobi both peaked in January 2026 and then stopped; INC absorbed the tempo and has posted daily into mid October 2026. Four-plus years of cluster activity carry zero enforcement exposure beyond two advisories. [31][32]</p>
+</div>
+<div class="subsection">
+<div class="subsection-title">Rebranding Signals</div>
+<div class="conf conf-inference">Analyst Inference: consolidation is the best fit, not a stated fact</div>
+<p>Whether Lynx and Sinobi dormancy is consolidation, pause or quiet rebrand is unresolved. No vendor has announced a shutdown; no new family on the same codebase has been reported. If this is consolidation onto one brand, the operation is currently concentrated, which is the opposite of the resilience that rebrand-and-disperse usually buys. The measurable signal of the alternative is the emergence of a new family that BinDiffs against the INC/Lynx reference set.</p>
+</div>
+<div class="subsection">
+<div class="subsection-title">Capability Evolution</div>
+<p>Investment has moved to the INC side: Rust rewrites of the Windows and Linux/ESXi encryptors, a backup-software credential dumper, BYOVD defence evasion, and Linux builds for non-standard architectures. Lynx's affiliate-facing improvements (granular runtime options, call-centre service, multi-platform bundle) have not been updated in 2026. [7][14]</p>
+</div>
+<div class="subsection">
+<div class="subsection-title">Connected Group Cluster</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Relationship</th><th>Assessment</th><th>Confidence</th></tr></thead>
+<tbody>
+<tr><td>INC (anchor)</td><td>Origin codebase; operator-controlled payments; the active brand</td><td>CONFIRMED</td></tr>
+<tr><td>Lynx</td><td>Same codebase (48 to 91% by platform); shared registration email; one operator seen in both panels; FBI writes "INC/Lynx"</td><td>CONFIRMED (code) / CREDIBLE (same core team)</td></tr>
+<tr><td>Sinobi</td><td>63.2% binary overlap with Lynx; replicated Lynx panel layout; assessed as rebrand or offshoot by five vendors; dark since May 2026</td><td>CREDIBLE</td></tr>
+<tr><td>Payload</td><td>Shares the FortiBleed initial-access supply with INC/Lynx (FBI/USSS); no code or personnel link reported</td><td>CONFIRMED (shared supplier only)</td></tr>
+<tr><td>DeadLock</td><td>One DeadLock affiliate previously associated with the Lynx and INC ecosystems (Microsoft, Aug 2026); affiliate-level link, not operator-level</td><td>CREDIBLE</td></tr>
+<tr><td>Nemty, Nemty X, Karma, Nokoyawa</td><td>ACSC assesses significant TTP overlap; 3xp0rt links the INC code seller to that actor set</td><td>CREDIBLE (two independent lines)</td></tr>
+<tr><td>LockBit influence</td><td>Lynx modifications to INC code "likely influenced by the LockBit operation" (Blackpoint, single source)</td><td>CREDIBLE (single-source; no corroboration)</td></tr>
+</tbody>
+</table>
+</div>
+<p style="font-size:12px;color:var(--gray-600);">Mandiant and Recorded Future have not published a formal cluster assessment for this lineage.</p>
+</div>
+<div class="subsection">
+<div class="subsection-title">Key Intelligence Gaps</div>
+<ul class="content-list">
+<li>No public on-chain attribution for any of the three brands; wallets, totals and laundering paths are unpublished</li>
+<li>Leak-site hosting IPs, Tor relay data and TLS fingerprints are unpublished</li>
+<li>INC's revenue split, affiliate count and recruitment channel are undocumented</li>
+<li>Whether Lynx and Sinobi dormancy is consolidation, pause or quiet rebrand is unresolved</li>
+<li>The identities behind the FortiBleed broker crew and the SMA 1000 operators, and their precise relationship to the INC core, are not established in open source</li>
+<li>No CrowdStrike, Mandiant or Recorded Future formal assessment of any brand</li>
+</ul>
+</div>
+<div class="subsection">
+<div class="subsection-title">Overall Trajectory Indicator</div>
+<div class="callout callout-alert">
+<strong>Assessment: uncontested operation at scale, now concentrated on the INC brand.</strong> The May 2026 read that Lynx was the expanding brand did not hold; by October 2026 Lynx and Sinobi are dormant and INC is a top-five brand by volume with daily posting, two identifiable access suppliers, and a healthcare tilt that is the likeliest driver of future government attention. The primary disruption risk remains a coordinated action analogous to Operation Cronos, and none has been signalled. The window in which the operation is concentrated on one brand, one payment path and two suppliers is the analytically significant feature of the current period (Section 11).
         </div>
-        <p>Both are brokered access rather than INC's own intrusion work, which makes each supplier a dependency of the operation in its own right (Section 11, point 2).</p>
+</div>
+</section><section class="section" id="leverage">
+<div class="section-header">
+<span class="section-num">11</span>
+<h2 class="section-title">Structural Leverage Points</h2>
+</div>
+<p>This section records where the operation's structure is exposed, on open-source evidence only, and what observable change would show that a given dependency has been degraded. Every point is tied to a cited fact and a measurable indicator. It describes exposure; it does not assign tasks. Priority order reflects impact against reversibility.</p>
+<div class="lp-grid">
+<div class="lp-card confirmed">
+<div class="lp-num">Point 1: highest value</div>
+<div class="lp-title">INC's operator-controlled payment channel</div>
+<div class="lp-row"><strong>Exposure:</strong> unlike Lynx, INC collects ransom centrally; affiliates deploy, the operator extorts and is paid. One payment path serves every INC victim.</div>
+<div class="lp-row"><strong>Evidence:</strong> ACSC / NZ NCSC / CERT Tonga advisory, 6 March 2026 [1]; contrast Group-IB on Lynx [7].</div>
+<div class="lp-row"><strong>Indicator:</strong> inbound consolidation from many victims to a small operator-controlled address set; a change in INC listing rate or negotiation behaviour following any off-ramp action.</div>
+<div class="lp-row"><strong>Confidence:</strong> CONFIRMED on the model; wallet attribution is not public.</div>
+</div>
+<div class="lp-card confirmed">
+<div class="lp-num">Point 2</div>
+<div class="lp-title">Two identifiable initial-access suppliers</div>
+<div class="lp-row"><strong>Exposure:</strong> INC's 2026 volume rides on brokered FortiBleed credentials and the SonicWall SMA 1000 zero-day cluster. Neither is INC's own work.</div>
+<div class="lp-row"><strong>Evidence:</strong> FBI / USSS advisory, 6 October 2026 [2]; Rapid7, Resecurity, Volexity on SMA 1000 [15][16][37]; CISA KEV [3].</div>
+<div class="lp-row"><strong>Indicator:</strong> INC listing rate against patch and remediation milestones on those two vectors; share of INC intrusions with a Fortinet or SonicWall entry point in vendor case reporting.</div>
+<div class="lp-row"><strong>Confidence:</strong> CONFIRMED.</div>
+</div>
+<div class="lp-card credible">
+<div class="lp-num">Point 3</div>
+<div class="lp-title">Sanctioned and fronted hosting</div>
+<div class="lp-row"><strong>Exposure:</strong> INC affiliate staging servers sat on Aeza after its OFAC designation; Lynx affiliate access ran through Railnet / Virtualine; SonicWall exploitation came from F.N.S Holdings and Global Connectivity Solutions ranges. None of these hosting ties has been actioned in connection with the lineage.</div>
+<div class="lp-row"><strong>Evidence:</strong> The DFIR Report [24]; SOCRadar and exposed-server analysis [13][19]; OFAC Aeza designation [33].</div>
+<div class="lp-row"><strong>Indicator:</strong> reachability and migration churn of leak-site and affiliate infrastructure; provider mix of attacker IPs in subsequent advisories.</div>
+<div class="lp-row"><strong>Confidence:</strong> CREDIBLE (vendor attribution of hosting); the Aeza designation itself is CONFIRMED.</div>
+</div>
+<div class="lp-card confirmed">
+<div class="lp-num">Point 4</div>
+<div class="lp-title">The named, unactioned individual</div>
+<div class="lp-row"><strong>Exposure:</strong> a government advisory has publicly named a Russia-based infrastructure controller for an INC incident. No charge, sanction or reward follows. This is the most advanced public attribution in the lineage and it currently carries no consequence.</div>
+<div class="lp-row"><strong>Evidence:</strong> ACSC / NZ NCSC / CERT Tonga advisory [1].</div>
+<div class="lp-row"><strong>Indicator:</strong> any designation, indictment or reward listing that cites the advisory; any change in exfiltration infrastructure patterns in later INC incidents.</div>
+<div class="lp-row"><strong>Confidence:</strong> CONFIRMED.</div>
+</div>
+<div class="lp-card inference">
+<div class="lp-num">Point 5</div>
+<div class="lp-title">The brand-consolidation moment</div>
+<div class="lp-row"><strong>Exposure:</strong> Lynx and Sinobi are dormant while INC runs hot. If this is consolidation, the operation is concentrated on one brand, one payment path and one leak site, the opposite of the dispersal that rebranding normally buys.</div>
+<div class="lp-row"><strong>Evidence:</strong> tracker data [31]; no vendor statement of shutdown or rebrand.</div>
+<div class="lp-row"><strong>Indicator:</strong> emergence of a new family on the same codebase (BinDiff against the INC/Lynx reference set); reactivation of Lynx or Sinobi sites.</div>
+<div class="lp-row"><strong>Confidence:</strong> ANALYST INFERENCE.</div>
+</div>
+<div class="lp-card credible">
+<div class="lp-num">Point 6</div>
+<div class="lp-title">Western-reachable extortion plumbing</div>
+<div class="lp-row"><strong>Exposure:</strong> the 2026 INC extortion campaign used a clear-web contact domain registered through a reachable registrar on Cloudflare nameservers, and a US telephone number for victim pressure calls. Low impact on the core, but inside Western provider reach and existing authorities.</div>
+<div class="lp-row"><strong>Evidence:</strong> vendor incident reporting, 2026 [36].</div>
+<div class="lp-row"><strong>Indicator:</strong> turnover of contact domains and numbers in ransom notes; registrar and nameserver mix over time.</div>
+<div class="lp-row"><strong>Confidence:</strong> CREDIBLE.</div>
+</div>
+</div>
+<div class="callout callout-info">
+<strong>Reading this section:</strong> points 1, 2 and 4 are documented by government advisories and are the structural facts of the operation. Point 3 rests on vendor hosting attribution. Points 5 and 6 are the analyst's read of the current moment and of the lowest-cost surfaces. None of this page's content draws on closed holdings.
       </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Known Exploited Vulnerabilities</div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>CVE</th><th>Product</th><th>CVSS</th><th>Notes</th></tr></thead>
-            <tbody>
-              <tr><td class="mono">CVE-2026-15409</td><td>SonicWall SMA 1000</td><td>10.0</td><td>Zero-day; KEV 14 Jul 2026; INC assessed as the dominant actor weaponising the chain after disclosure [3][15][16]</td></tr>
-              <tr><td class="mono">CVE-2026-15410</td><td>SonicWall SMA 1000</td><td>Not stated</td><td>Chained with CVE-2026-15409; KEV 14 Jul 2026 [3][17]</td></tr>
-              <tr><td class="mono">CVE-2024-54085</td><td>AMI MegaRAC SPx (BMC firmware)</td><td>10.0</td><td>Authentication bypass; out-of-band management targeting (Blackpoint, Feb 2026) [8]</td></tr>
-              <tr><td class="mono">CVE-2024-0769</td><td>D-Link DIR-859</td><td>9.8</td><td>Path traversal; network-device initial access (Blackpoint) [8]</td></tr>
-              <tr><td class="mono">CVE-2019-6693</td><td>Fortinet FortiOS</td><td>7.5</td><td>Hardcoded key; persistent exposure in unpatched environments (Blackpoint) [8]</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Tool Inventory (Lynx intrusions, retained)</div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Phase</th><th>Tools</th></tr></thead>
-            <tbody>
-              <tr><td>Initial Access</td><td>Brokered VPN and firewall credentials (FortiBleed), edge-appliance exploitation (SonicWall SMA 1000), compromised RDP/VPN accounts, phishing (OneNote attachments in earlier intrusions)</td></tr>
-              <tr><td>Persistence</td><td>AnyDesk, ConnectWise ScreenConnect (RMM abuse), registry run keys, scheduled tasks</td></tr>
-              <tr><td>Lateral Movement</td><td>Impacket, NetExec, RDP, SMB share mounts, WMI</td></tr>
-              <tr><td>Discovery</td><td>SoftPerfect Network Scanner, nmap, native Windows utilities</td></tr>
-              <tr><td>Credential Access</td><td>Mimikatz (LSASS); INC's updated dumper targets backup software credentials (2026)</td></tr>
-              <tr><td>Defense Evasion</td><td>BYOVD to disable EDR (INC, 2026); Windows Restart Manager to unlock files; UAC bypass; XOR string obfuscation</td></tr>
-              <tr><td>Exfiltration</td><td>Restic (abused), temp.sh, cloud object storage</td></tr>
-              <tr><td>Impact</td><td>7-Zip staging, VssAdmin, encryptor with embedded note; printer note delivery</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p style="font-size:12px;color:var(--gray-600);">Compiled from Group-IB, Blackpoint, The DFIR Report, Huntress and Acronis intrusion reporting. [7][8][14][24][36]</p>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">CIS Exclusion</div>
-        <div class="conf conf-credible">Credible: consistent across Fortinet and Nextron; exact check logic not published</div>
-        <p>Lynx and INC binaries include system locale checks consistent with CIS exclusion. Combined with zero confirmed CIS victims across all three brands, this is a standard marker of a Russian-speaking operation avoiding domestic victims. [11][12]</p>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Infrastructure and Hosting</div>
-        <p>Leak-site and negotiation infrastructure is Tor-based with clear-web mirrors, organised in tiers (public blog, victim negotiation, affiliate panel, file server). INC runs dual leak-site onions plus a payment onion with backend mirrors; the primary INC leak onion was reachable on 18 October 2026. Lynx operated a four-tier layout (admin, guest, corporate chat, blog) with roughly seven to eight mirrors each; most are down. Sinobi replicated the Lynx layout and is entirely offline. Where open source has attributed hosting and transport, it concentrates in known Russia-nexus providers: [19][24][31]</p>
-        <ul class="content-list">
-          <li><strong>Aeza (AS210644):</strong> OFAC-sanctioned bulletproof host (1 July 2025); carried exposed INC affiliate staging servers in mid 2026, after designation</li>
-          <li><strong>Railnet / Virtualine:</strong> reported as a legal front for a Russia-based bulletproof provider; carried Lynx affiliate remote-access traffic in late 2025 (The DFIR Report)</li>
-          <li><strong>F.N.S Holdings (AS206092):</strong> VPN provider; source network for SonicWall SMA 1000 exploitation attributed to INC</li>
-          <li><strong>Global Connectivity Solutions (AS215540):</strong> transit provider appearing both as a Sinobi exfiltration destination and in the SonicWall exploitation activity</li>
-        </ul>
-        <p>No vendor has published the leak sites' hosting IPs, Tor guard or relay data, or TLS fingerprints. Full indicator sets are carried in the two government advisories and the vendor reports cited; this page does not reproduce them.</p>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Decryptor Availability</div>
-        <div class="callout callout-alert">
-          <strong>No public decryptor exists</strong> for INC, Lynx or Sinobi as of October 2026, and no cryptographic flaw has been disclosed. Recovery without backups or operator cooperation is not feasible.
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 05: DEFENSIVE MAPPING -->
-    <section class="section" id="defensive">
-      <div class="section-header">
-        <span class="section-num">05</span>
-        <h2 class="section-title">Defensive Mapping</h2>
-      </div>
-
-      <p>This section translates reporting into defender action items. Two government advisories now cover the lineage directly: the ACSC / NZ NCSC / CERT Tonga advisory on the INC affiliate model (6 March 2026) and the FBI / USSS FortiBleed advisory (6 October 2026), which names INC/Lynx as a downstream customer of FortiBleed initial-access brokers. Rows drawn from those advisories are <strong>Confirmed</strong>; rows drawn from vendor intrusion reporting are <strong>Credible</strong>. Techniques reflect documented tradecraft; no single intrusion uses all of them.</p>
-
-      <div class="subsection">
-        <div class="subsection-title">MITRE ATT&amp;CK Techniques: Priority Set</div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Technique</th><th>Tactic</th><th>Usage</th><th>Defender Action</th></tr></thead>
-            <tbody>
-              <tr><td class="mono"><a href="https://attack.mitre.org/techniques/T1190/" target="_blank">T1190</a> Exploit Public-Facing Application</td><td>Initial Access</td><td>SonicWall SMA 1000 zero-day chain (CVE-2026-15409/15410); earlier edge-device CVEs</td><td>Patch SMA 1000 to the fixed release; remove management interfaces from the internet; check KEV weekly</td></tr>
-              <tr><td class="mono"><a href="https://attack.mitre.org/techniques/T1078/" target="_blank">T1078</a> Valid Accounts</td><td>Initial Access</td><td>Brokered FortiGate credentials from FortiBleed; purchased VPN access</td><td>Rotate all FortiGate and VPN credentials if exposed during FortiBleed; enforce MFA; alert on logins from VPN and hosting ranges</td></tr>
-              <tr><td class="mono"><a href="https://attack.mitre.org/techniques/T1133/" target="_blank">T1133</a> External Remote Services</td><td>Initial Access / Persistence</td><td>VPN and SSL-VPN appliance abuse as the entry and return path</td><td>Restrict appliance admin access to management networks; log and review admin logins</td></tr>
-              <tr><td class="mono"><a href="https://attack.mitre.org/techniques/T1021/001/" target="_blank">T1021.001</a> Remote Services: RDP</td><td>Lateral Movement</td><td>RDP for lateral movement after entry</td><td>Segment networks; block lateral RDP; require MFA internally</td></tr>
-              <tr><td class="mono"><a href="https://attack.mitre.org/techniques/T1003/" target="_blank">T1003</a> OS Credential Dumping</td><td>Credential Access</td><td>LSASS dumping; 2026 dumper targets backup-software credentials</td><td>Protect LSASS; alert on credential-dumping signatures; isolate backup consoles</td></tr>
-              <tr><td class="mono"><a href="https://attack.mitre.org/techniques/T1562/001/" target="_blank">T1562.001</a> Impair Defenses: Disable or Modify Tools</td><td>Defense Evasion</td><td>BYOVD tooling to disable endpoint protection (INC, 2026)</td><td>Enable vulnerable-driver blocklists; alert on unsigned or known-bad driver loads</td></tr>
-              <tr><td class="mono"><a href="https://attack.mitre.org/techniques/T1490/" target="_blank">T1490</a> Inhibit System Recovery</td><td>Impact</td><td>Shadow-copy and ESXi snapshot deletion before encryption</td><td>Alert on shadow-copy deletion; keep immutable offline backups</td></tr>
-              <tr><td class="mono"><a href="https://attack.mitre.org/techniques/T1486/" target="_blank">T1486</a> Data Encrypted for Impact</td><td>Impact</td><td>Rust encryptors for Windows, Linux and ESXi; multi-architecture Linux builds</td><td>Deploy EDR ransomware-behaviour detection on Linux and ESXi hosts, not only Windows</td></tr>
-              <tr><td class="mono"><a href="https://attack.mitre.org/techniques/T1567/" target="_blank">T1567</a> Exfiltration Over Web Service</td><td>Exfiltration</td><td>Data theft before encryption for double extortion</td><td>Alert on anomalous outbound volume; block unsanctioned file-sharing and backup tools</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="attack-nav-link" style="margin:12px 0 4px;padding:10px 14px;border-left:3px solid var(--gray-600);font-size:13px;line-height:1.5;">
-          <strong>Full technique matrix (external):</strong> <a href="https://mitre-attack.github.io/attack-navigator/#layerURL=https://www.ransomware.live/attack-navigator/lynx" target="_blank" rel="noopener">Open the interactive MITRE ATT&amp;CK Navigator layer for Lynx / INC</a>. Built and maintained by ransomware.live from its TTP matrix; opens on MITRE's Navigator site. Use it for techniques only: MITRE group records can merge operator and affiliate identities, and this project does not import them as an authority on organization.
-        </div>
-        <p style="font-size:12px;color:var(--gray-600);">Curated for detection and hardening value; not an exhaustive mapping.</p>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Linked Advisories</div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Advisory</th><th>Date</th><th>Title</th><th>Defender Takeaway</th></tr></thead>
-            <tbody>
-              <tr><td class="mono"><a href="https://www.cyber.gov.au/about-us/view-all-content/alerts-and-advisories/inc-ransom-affiliate-model-enabling-targeting-of-critical-networks" target="_blank">ACSC / NZ NCSC / CERT Tonga</a></td><td>6 Mar 2026</td><td>INC Ransom Affiliate Model Enabling Targeting of Critical Networks</td><td>Franchise model, healthcare targeting, Tonga MoH case study, full IOC set</td></tr>
-              <tr><td class="mono"><a href="https://www.ic3.gov/CSA/2026/261006.pdf" target="_blank">FBI / USSS JCSA-20261006-01</a></td><td>6 Oct 2026</td><td>FortiBleed Operations Continue Targeting Exposed Systems Leading to Reports of Lockouts</td><td>Credential rotation and lockout recovery for FortiGate; INC/Lynx and Payload named as downstream ransomware</td></tr>
-              <tr><td class="mono"><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA KEV</a></td><td>14 Jul 2026</td><td>CVE-2026-15409 and CVE-2026-15410 (SonicWall SMA 1000)</td><td>Federal patch deadline; both later flagged for known ransomware use</td></tr>
-              <tr><td class="mono">SonicWall SNWLID-2026-0008</td><td>14 Jul 2026</td><td>SMA 1000 zero-day advisory</td><td>Vendor fixed release and mitigation steps</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="conf-block confirmed"><strong>Coverage note:</strong> there is still no dedicated CISA #StopRansomware advisory for INC, Lynx or Sinobi. The ACSC-led advisory is the most complete government description of the operation; the FBI/USSS advisory covers the supply line rather than the group.</div>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Top Defensive Priorities</div>
-        <div class="callout callout-success">
-          <strong>If you do only five things:</strong> (1) patch SonicWall SMA 1000 and every Fortinet and VPN CVE on the KEV list, (2) assume FortiGate credentials exposed during FortiBleed are sold and rotate them, with MFA on every remote path, (3) segment networks and block lateral RDP, (4) protect LSASS and backup-console credentials and enable vulnerable-driver blocklists, and (5) keep immutable offline backups and test ESXi restore, because the Linux and ESXi encryptors are the strongest in the lineage.
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 06: FINANCIAL -->
-    <section class="section" id="financial">
-      <div class="section-header">
-        <span class="section-num">06</span>
-        <h2 class="section-title">Financial Infrastructure</h2>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Payment Model by Brand</div>
-        <p>INC collects ransom centrally: affiliates deploy, the operator extorts and is paid (ACSC). That makes the INC payment path a single chokepoint rather than a per-affiliate spray. Lynx did the reverse, with affiliate-controlled wallets and negotiation (Group-IB). Sinobi's model is undocumented. Bitcoin is the documented payment currency; Monero support is mentioned in secondary reporting only. [1][7]</p>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">On-Chain Analysis</div>
-        <div class="callout callout-warning">
-          <strong>Key intelligence gap:</strong> no public blockchain-analytics firm (Chainalysis, TRM Labs, Elliptic, Crystal) has published named wallet attribution, payment totals or laundering routes for INC, Lynx or Sinobi as of October 2026. Ransomwhere carries no entries for any of the three. This page asserts no on-chain attribution.
-        </div>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Enforcement Weather: Services This Class of Operation Depends On</div>
-        <p>None of the following actions names this lineage. All of them narrow the cash-out and hosting environment it operates in. [33][34][35]</p>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Date</th><th>Action</th><th>Relevance to the lineage</th></tr></thead>
-            <tbody>
-              <tr><td>Feb 2025</td><td>Zservers sanctioned (OFAC) and raided; Stark Industries successor network: 800+ servers seized in the Netherlands (Dutch FIOD, May 2026)</td><td>Bulletproof hosting class used by lineage affiliates</td></tr>
-              <tr><td>Jul 2025</td><td>Aeza Group sanctioned (OFAC); successor fronts and Media Land sanctioned by US, UK and Australia (Nov 2025)</td><td>Aeza carried INC affiliate staging servers after designation</td></tr>
-              <tr><td>Aug 2025</td><td>Garantex seized and re-designated; successor Grinex and the A7 / A7A5 network sanctioned, with indictments and rewards</td><td>Russia-facing cash-out rails</td></tr>
-              <tr><td>Sep 2025</td><td>TradeOgre shut down, about 40 million US dollars seized (RCMP)</td><td>No-KYC exchange class</td></tr>
-              <tr><td>Jun 2026</td><td>AudiA6 mixer-as-a-service network dismantled; arrests in Georgia, extradition sought (DOJ, USSS, Europol); served at least 15 ransomware operations, clients unnamed</td><td>Laundering service class; lineage membership unknown</td></tr>
-              <tr><td>Jul 2026</td><td>First VPN Service and a cryptor seller sanctioned for ransomware support (OFAC)</td><td>Anonymising transport and crypting services</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Policy Levers in Force or Proposed</div>
-        <ul class="content-list">
-          <li><strong>US Executive Order 14390 (March 2026):</strong> directs a transnational-crime action plan and a victims-restoration program funded from forfeited assets</li>
-          <li><strong>Australia:</strong> mandatory ransomware-payment reporting, in enforcement since January 2026; directly relevant given the ACSC-documented shift to Australian and Pacific healthcare</li>
-          <li><strong>United Kingdom:</strong> proposed public-sector and critical-infrastructure payment ban, consulted on but not yet enacted</li>
-        </ul>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Sanctions Status</div>
-        <p>No OFAC, EU, UK OFSI or other allied designation names INC, Lynx, Sinobi, or any operator of the three as of 18 October 2026. The one publicly named infrastructure controller (Section 08) is not designated. Organisations face no lineage-specific compliance obligation beyond general ransomware payment guidance and the jurisdictional reporting rules above.</p>
-      </div>
-    </section>
-
-    <!-- SECTION 07: VICTIMS -->
-    <section class="section" id="victims">
-      <div class="section-header">
-        <span class="section-num">07</span>
-        <h2 class="section-title">Victim Profile and Targeting</h2>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Volume by Brand (tracker read 18 October 2026)</div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Brand</th><th>Lifetime listings</th><th>2026 pattern</th><th>Last post</th><th>Site status</th></tr></thead>
-            <tbody>
-              <tr><td>INC Ransom</td><td>980</td><td>29 to 46 a month; 52 in January; fourth or fifth globally in several quarterly counts</td><td>15 Oct 2026</td><td>Primary leak onion reachable</td></tr>
-              <tr><td>Lynx</td><td>417</td><td>About 25 in January, then single digits, then nothing</td><td>29 Aug 2026</td><td>Most sites down; admin and chat portals intermittent</td></tr>
-              <tr><td>Sinobi</td><td>274</td><td>About 56 in January, collapsed to zero by April</td><td>Before 8 May 2026</td><td>All tracked sites offline</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>Source: ransomware.live group pages, with 2026 tempo cross-checked against Group-IB, Hookphish, ZeroFox and Comparitech quarterly statistics. [31][32]</p>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Volume Over Time</div>
-        <div class="phase-list">
-          <div class="phase-item">
-            <div class="phase-num">1</div>
-            <div class="phase-body">
-              <div class="phase-title">INC alone (mid 2023 to mid 2024)</div>
-              <div class="phase-desc">Targeted double extortion across retail, real estate, professional services and healthcare; Secureworks profiled the operator as GOLD IONIC in April 2024. Source code offered for sale in spring 2024. [22][23]</div>
-            </div>
-          </div>
-          <div class="phase-item">
-            <div class="phase-num">2</div>
-            <div class="phase-body">
-              <div class="phase-title">Lynx build-out (mid 2024 to Aug 2025)</div>
-              <div class="phase-desc">Lynx grew from 20+ victims (September 2024) to 96 (January 2025) to nearly 300 (August 2025), while the INC site kept posting. MSPs identified as a priority target for Lynx and Akira (Acronis, August 2025). [7][11][25][26]</div>
-            </div>
-          </div>
-          <div class="phase-item">
-            <div class="phase-num">3</div>
-            <div class="phase-body">
-              <div class="phase-title">Three brands concurrent (Jun 2025 to Jan 2026)</div>
-              <div class="phase-desc">Sinobi appears around June 2025 on Lynx code. All three leak sites post in parallel; January 2026 is the peak month for every brand (INC 52, Sinobi about 56, Lynx about 25). [19][21][31]</div>
-            </div>
-          </div>
-          <div class="phase-item">
-            <div class="phase-num">4</div>
-            <div class="phase-body">
-              <div class="phase-title">Inversion (Feb 2026 to present)</div>
-              <div class="phase-desc">Sinobi collapses to zero by April and goes dark 8 May. Lynx fades to single digits and stops 29 August. INC holds 29 to 46 listings a month through October, reaching 980 lifetime with victims in 73 countries. Neither dormant brand announced a shutdown. [31]</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Sector Targeting</div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Sector</th><th>Finding</th><th>Source</th></tr></thead>
-            <tbody>
-              <tr><td>Professional services</td><td>Heaviest INC concentration in 2026; ten US law firms listed inside 48 hours in March 2026, suggesting an upstream platform or managed-service compromise (not confirmed)</td><td>Trackers, vendor reporting [31][32]</td></tr>
-              <tr><td>Healthcare</td><td>INC was the second most prolific group against healthcare providers in Q3 2026 (Comparitech); ACSC records a shift to Australian, New Zealand and Pacific healthcare from early 2025; Tonga MoH national disruption (June 2025)</td><td>ACSC, Comparitech, Cyble [1][29][30][32]</td></tr>
-              <tr><td>Manufacturing / industrials</td><td>Highest Lynx sector in 2025 (46 incidents per Blackpoint); remains a core INC sector</td><td>Blackpoint, Fortinet [8][11]</td></tr>
-              <tr><td>Technology and education</td><td>Significant INC share in 2026</td><td>Trackers [31][32]</td></tr>
-              <tr><td>Local government and emergency services</td><td>Maryland county emergency-services department; Canadian regional public-health body (about 60,000 people affected)</td><td>Vendor and press reporting</td></tr>
-              <tr><td>Construction, transport, legal, finance</td><td>Second-tier Lynx sectors in 2025 (29, 17, 17 incidents per Blackpoint; finance moderate)</td><td>Blackpoint [8]</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Geographic Distribution</div>
-        <ul class="content-list">
-          <li><strong>United States:</strong> majority of INC victims (543 of 980 on one tracker); over 60% for Lynx</li>
-          <li><strong>Canada, Germany, United Kingdom, Australia:</strong> next tier for INC; UK and Canada about 8% each for Lynx</li>
-          <li><strong>Australia, New Zealand, Pacific islands:</strong> deliberate shift from early 2025 per ACSC; Partnered Health (60+ clinics) and Tonga MoH among the named cases</li>
-          <li><strong>Russia and CIS:</strong> no confirmed victims for any brand</li>
-        </ul>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Victim Size Profile</div>
-        <p>Mid-market to enterprise across all three brands, consistent with Group-IB's description of affiliates pursuing high-value corporate targets and with the MSP targeting posture Acronis identified. The multi-architecture Linux builds found on INC affiliate servers in 2026 indicate deliberate reach into legacy and heterogeneous enterprise estates. [7][14][25]</p>
-      </div>
-    </section>
-
-    <!-- SECTION 08: ENFORCEMENT -->
-    <section class="section" id="enforcement">
-      <div class="section-header">
-        <span class="section-num">08</span>
-        <h2 class="section-title">Law Enforcement and Regulatory Response</h2>
-      </div>
-
-      <div id="enforcement-module"></div>
-      <script src="../scripts/enforcement-module.js" data-page="groups/lynx.html" defer></script>
-
-      <div class="callout callout-info">
-        <strong>Summary:</strong> as of 18 October 2026 no arrests, indictments, extraditions, rewards, OFAC or allied sanctions, or infrastructure seizures name INC, Lynx or Sinobi. The INC leak site remains reachable. Government attention consists of two advisories. For a brand now in the global top five by volume, the gap is conspicuous.
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Government Advisories</div>
-        <div class="conf conf-confirmed">Confirmed: primary government sources</div>
-        <ul class="content-list">
-          <li><strong>6 March 2026, ACSC with NZ NCSC and CERT Tonga:</strong> describes the INC franchise model (affiliates intrude and deploy; INC extorts and handles payment), documents the 15 June 2025 Tonga Ministry of Health attack (claimed by INC on 26 June 2025), records the shift toward Australian and Pacific healthcare from January 2025, and names Roman Khubov, alias "blackod", as a Russia-based cybercriminal who controlled the data-exfiltration infrastructure used in that incident. [1]</li>
-          <li><strong>6 October 2026, FBI and US Secret Service (JCSA-20261006-01):</strong> warns that FortiBleed operations continue, with administrator lockouts, and states that initial-access brokers using the chain supply "INC/Lynx ransomware and Payload ransomware". No individuals or hosting providers are named. [2]</li>
-        </ul>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Named Individual, Unactioned</div>
-        <p>The ACSC advisory's naming of Roman Khubov ("blackod") is the most advanced public attribution in the entire lineage. The same handle appears in a leaked forum database as a seller of corporate VPN access. As of 18 October 2026 there is no indictment, sanction or reward tied to him or to any INC, Lynx or Sinobi operator. [1]</p>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Adjacent Actions</div>
-        <ul class="content-list">
-          <li><strong>RAMP forum seizure (28 January 2026, FBI / SDFL / CCIPS):</strong> removed Lynx's documented recruitment venue. No charges connected to the lineage. [5]</li>
-          <li><strong>Aeza designation (1 July 2025, OFAC):</strong> INC affiliate staging servers were still found on Aeza (AS210644) in mid 2026, after designation. [33]</li>
-          <li><strong>Hosting and laundering actions in Section 06:</strong> none names the lineage; all narrow its environment.</li>
-        </ul>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Infrastructure Seizures and Sanctions</div>
-        <p>None. No seizure banner has appeared on any INC, Lynx or Sinobi site; the dormant brands went quiet without announcement or takedown. No OFAC, EU, UK OFSI or allied designation names the brands, their operators, or the named infrastructure controller.</p>
-      </div>
-    </section>
-
-    <!-- SECTION 09: ATTRIBUTION -->
-    <section class="section" id="attribution">
-      <div class="section-header">
-        <span class="section-num">09</span>
-        <h2 class="section-title">Attribution and State Nexus</h2>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Jurisdiction Assessment</div>
-        <div class="conf conf-credible">Credible: converging indicators; one individual confirmed Russia-based by a government advisory</div>
-        <ul class="content-list">
-          <li>CIS locale checks in INC and Lynx binaries; zero confirmed CIS victims across all three brands</li>
-          <li>Russian-language forum activity: source-code sale on Exploit and XSS, affiliate recruitment on RAMP</li>
-          <li>ACSC explicitly characterises the named infrastructure controller as "Russia based"</li>
-          <li>Hosting and transport concentrated in Russia-nexus providers (Aeza, Railnet / Virtualine, F.N.S Holdings, Global Connectivity Solutions)</li>
-        </ul>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Named Individuals and Handles</div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Name or handle</th><th>Role</th><th>Source</th><th>Confidence</th></tr></thead>
-            <tbody>
-              <tr><td>Roman Khubov, "blackod"</td><td>Russia-based; controlled the data-exfiltration infrastructure in the Tonga MoH attack claimed by INC; same handle sells corporate VPN access on a leaked forum database</td><td>ACSC / NZ NCSC / CERT Tonga advisory [1]</td><td>CONFIRMED (government advisory); no charge, sanction or reward</td></tr>
-              <tr><td>"salfetka"</td><td>Seller of INC source code on Exploit and XSS, spring 2024</td><td>BleepingComputer [23]</td><td>CONFIRMED (forum posting)</td></tr>
-              <tr><td>"rinc" / "farnetwork"</td><td>Actor linked to "salfetka" by the researcher 3xp0rt; associated with Nokoyawa, JSWORM, Nefilim, Karma and Nemty</td><td>3xp0rt via BleepingComputer [23]</td><td>CREDIBLE (single researcher)</td></tr>
-              <tr><td>"silencer"</td><td>Lynx affiliate recruiter on RAMP from August 2024</td><td>Blackpoint, Group-IB [7][8]</td><td>CONFIRMED (posting alias only; no identity)</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Operator Tracking Designations</div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Vendor</th><th>Designation</th><th>Scope</th></tr></thead>
-            <tbody>
-              <tr><td>Secureworks (Sophos)</td><td>GOLD IONIC</td><td>INC Ransom operator (April 2024) [22]</td></tr>
-              <tr><td>Microsoft</td><td>Storm-2113</td><td>Lynx operator group [8]</td></tr>
-              <tr><td>Trend Micro</td><td>Water Lalawag</td><td>Lynx operator group [8]</td></tr>
-              <tr><td>ACSC advisory alias list</td><td>Tarnished Scorpion</td><td>Listed as an INC alias; the advisory does not state which vendor coined it [1]</td></tr>
-              <tr><td>CrowdStrike</td><td>Not published</td><td>No formal designation for any of the three brands</td></tr>
-              <tr><td>Mandiant (Google)</td><td>Not published</td><td>No formal designation for any of the three brands</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Russian Intelligence Service (RIS) Nexus</div>
-        <div class="conf conf-inference">Analyst Inference: no vendor assessment of state nexus</div>
-        <p>No vendor attributes INC, Lynx or Sinobi to Russian state intelligence. The operation is uniformly assessed as financially motivated. The relationship with the state is best read as tolerance, not tasking: a CIS-based crew that avoids domestic victims and faces no domestic enforcement. Assessment: <strong>not established; implicit tolerance only.</strong></p>
-      </div>
-    </section>
-
-    <!-- SECTION 10: TRAJECTORY -->
-    <section class="section" id="trajectory">
-      <div class="section-header">
-        <span class="section-num">10</span>
-        <h2 class="section-title">Trajectory Assessment</h2>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Operational Tempo</div>
-        <p>Measured at cluster level the operation is at scale and uncontested; measured at brand level it has concentrated. Lynx and Sinobi both peaked in January 2026 and then stopped; INC absorbed the tempo and has posted daily into mid October 2026. Four-plus years of cluster activity carry zero enforcement exposure beyond two advisories. [31][32]</p>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Rebranding Signals</div>
-        <div class="conf conf-inference">Analyst Inference: consolidation is the best fit, not a stated fact</div>
-        <p>Whether Lynx and Sinobi dormancy is consolidation, pause or quiet rebrand is unresolved. No vendor has announced a shutdown; no new family on the same codebase has been reported. If this is consolidation onto one brand, the operation is currently concentrated, which is the opposite of the resilience that rebrand-and-disperse usually buys. The measurable signal of the alternative is the emergence of a new family that BinDiffs against the INC/Lynx reference set.</p>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Capability Evolution</div>
-        <p>Investment has moved to the INC side: Rust rewrites of the Windows and Linux/ESXi encryptors, a backup-software credential dumper, BYOVD defence evasion, and Linux builds for non-standard architectures. Lynx's affiliate-facing improvements (granular runtime options, call-centre service, multi-platform bundle) have not been updated in 2026. [7][14]</p>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Connected Group Cluster</div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Relationship</th><th>Assessment</th><th>Confidence</th></tr></thead>
-            <tbody>
-              <tr><td>INC (anchor)</td><td>Origin codebase; operator-controlled payments; the active brand</td><td>CONFIRMED</td></tr>
-              <tr><td>Lynx</td><td>Same codebase (48 to 91% by platform); shared registration email; one operator seen in both panels; FBI writes "INC/Lynx"</td><td>CONFIRMED (code) / CREDIBLE (same core team)</td></tr>
-              <tr><td>Sinobi</td><td>63.2% binary overlap with Lynx; replicated Lynx panel layout; assessed as rebrand or offshoot by five vendors; dark since May 2026</td><td>CREDIBLE</td></tr>
-              <tr><td>Payload</td><td>Shares the FortiBleed initial-access supply with INC/Lynx (FBI/USSS); no code or personnel link reported</td><td>CONFIRMED (shared supplier only)</td></tr>
-              <tr><td>DeadLock</td><td>One DeadLock affiliate previously associated with the Lynx and INC ecosystems (Microsoft, Aug 2026); affiliate-level link, not operator-level</td><td>CREDIBLE</td></tr>
-              <tr><td>Nemty, Nemty X, Karma, Nokoyawa</td><td>ACSC assesses significant TTP overlap; 3xp0rt links the INC code seller to that actor set</td><td>CREDIBLE (two independent lines)</td></tr>
-              <tr><td>LockBit influence</td><td>Lynx modifications to INC code "likely influenced by the LockBit operation" (Blackpoint, single source)</td><td>CREDIBLE (single-source; no corroboration)</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p style="font-size:12px;color:var(--gray-600);">Mandiant and Recorded Future have not published a formal cluster assessment for this lineage.</p>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Key Intelligence Gaps</div>
-        <ul class="content-list">
-          <li>No public on-chain attribution for any of the three brands; wallets, totals and laundering paths are unpublished</li>
-          <li>Leak-site hosting IPs, Tor relay data and TLS fingerprints are unpublished</li>
-          <li>INC's revenue split, affiliate count and recruitment channel are undocumented</li>
-          <li>Whether Lynx and Sinobi dormancy is consolidation, pause or quiet rebrand is unresolved</li>
-          <li>The identities behind the FortiBleed broker crew and the SMA 1000 operators, and their precise relationship to the INC core, are not established in open source</li>
-          <li>No CrowdStrike, Mandiant or Recorded Future formal assessment of any brand</li>
-        </ul>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Overall Trajectory Indicator</div>
-        <div class="callout callout-alert">
-          <strong>Assessment: uncontested operation at scale, now concentrated on the INC brand.</strong> The May 2026 read that Lynx was the expanding brand did not hold; by October 2026 Lynx and Sinobi are dormant and INC is a top-five brand by volume with daily posting, two identifiable access suppliers, and a healthcare tilt that is the likeliest driver of future government attention. The primary disruption risk remains a coordinated action analogous to Operation Cronos, and none has been signalled. The window in which the operation is concentrated on one brand, one payment path and two suppliers is the analytically significant feature of the current period (Section 11).
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 11: STRUCTURAL LEVERAGE POINTS -->
-    <section class="section" id="leverage">
-      <div class="section-header">
-        <span class="section-num">11</span>
-        <h2 class="section-title">Structural Leverage Points</h2>
-      </div>
-
-      <p>This section records where the operation's structure is exposed, on open-source evidence only, and what observable change would show that a given dependency has been degraded. Every point is tied to a cited fact and a measurable indicator. It describes exposure; it does not assign tasks. Priority order reflects impact against reversibility.</p>
-
-      <div class="lp-grid">
-        <div class="lp-card confirmed">
-          <div class="lp-num">Point 1: highest value</div>
-          <div class="lp-title">INC's operator-controlled payment channel</div>
-          <div class="lp-row"><strong>Exposure:</strong> unlike Lynx, INC collects ransom centrally; affiliates deploy, the operator extorts and is paid. One payment path serves every INC victim.</div>
-          <div class="lp-row"><strong>Evidence:</strong> ACSC / NZ NCSC / CERT Tonga advisory, 6 March 2026 [1]; contrast Group-IB on Lynx [7].</div>
-          <div class="lp-row"><strong>Indicator:</strong> inbound consolidation from many victims to a small operator-controlled address set; a change in INC listing rate or negotiation behaviour following any off-ramp action.</div>
-          <div class="lp-row"><strong>Confidence:</strong> CONFIRMED on the model; wallet attribution is not public.</div>
-        </div>
-        <div class="lp-card confirmed">
-          <div class="lp-num">Point 2</div>
-          <div class="lp-title">Two identifiable initial-access suppliers</div>
-          <div class="lp-row"><strong>Exposure:</strong> INC's 2026 volume rides on brokered FortiBleed credentials and the SonicWall SMA 1000 zero-day cluster. Neither is INC's own work.</div>
-          <div class="lp-row"><strong>Evidence:</strong> FBI / USSS advisory, 6 October 2026 [2]; Rapid7, Resecurity, Volexity on SMA 1000 [15][16][37]; CISA KEV [3].</div>
-          <div class="lp-row"><strong>Indicator:</strong> INC listing rate against patch and remediation milestones on those two vectors; share of INC intrusions with a Fortinet or SonicWall entry point in vendor case reporting.</div>
-          <div class="lp-row"><strong>Confidence:</strong> CONFIRMED.</div>
-        </div>
-        <div class="lp-card credible">
-          <div class="lp-num">Point 3</div>
-          <div class="lp-title">Sanctioned and fronted hosting</div>
-          <div class="lp-row"><strong>Exposure:</strong> INC affiliate staging servers sat on Aeza after its OFAC designation; Lynx affiliate access ran through Railnet / Virtualine; SonicWall exploitation came from F.N.S Holdings and Global Connectivity Solutions ranges. None of these hosting ties has been actioned in connection with the lineage.</div>
-          <div class="lp-row"><strong>Evidence:</strong> The DFIR Report [24]; SOCRadar and exposed-server analysis [13][19]; OFAC Aeza designation [33].</div>
-          <div class="lp-row"><strong>Indicator:</strong> reachability and migration churn of leak-site and affiliate infrastructure; provider mix of attacker IPs in subsequent advisories.</div>
-          <div class="lp-row"><strong>Confidence:</strong> CREDIBLE (vendor attribution of hosting); the Aeza designation itself is CONFIRMED.</div>
-        </div>
-        <div class="lp-card confirmed">
-          <div class="lp-num">Point 4</div>
-          <div class="lp-title">The named, unactioned individual</div>
-          <div class="lp-row"><strong>Exposure:</strong> a government advisory has publicly named a Russia-based infrastructure controller for an INC incident. No charge, sanction or reward follows. This is the most advanced public attribution in the lineage and it currently carries no consequence.</div>
-          <div class="lp-row"><strong>Evidence:</strong> ACSC / NZ NCSC / CERT Tonga advisory [1].</div>
-          <div class="lp-row"><strong>Indicator:</strong> any designation, indictment or reward listing that cites the advisory; any change in exfiltration infrastructure patterns in later INC incidents.</div>
-          <div class="lp-row"><strong>Confidence:</strong> CONFIRMED.</div>
-        </div>
-        <div class="lp-card inference">
-          <div class="lp-num">Point 5</div>
-          <div class="lp-title">The brand-consolidation moment</div>
-          <div class="lp-row"><strong>Exposure:</strong> Lynx and Sinobi are dormant while INC runs hot. If this is consolidation, the operation is concentrated on one brand, one payment path and one leak site, the opposite of the dispersal that rebranding normally buys.</div>
-          <div class="lp-row"><strong>Evidence:</strong> tracker data [31]; no vendor statement of shutdown or rebrand.</div>
-          <div class="lp-row"><strong>Indicator:</strong> emergence of a new family on the same codebase (BinDiff against the INC/Lynx reference set); reactivation of Lynx or Sinobi sites.</div>
-          <div class="lp-row"><strong>Confidence:</strong> ANALYST INFERENCE.</div>
-        </div>
-        <div class="lp-card credible">
-          <div class="lp-num">Point 6</div>
-          <div class="lp-title">Western-reachable extortion plumbing</div>
-          <div class="lp-row"><strong>Exposure:</strong> the 2026 INC extortion campaign used a clear-web contact domain registered through a reachable registrar on Cloudflare nameservers, and a US telephone number for victim pressure calls. Low impact on the core, but inside Western provider reach and existing authorities.</div>
-          <div class="lp-row"><strong>Evidence:</strong> vendor incident reporting, 2026 [36].</div>
-          <div class="lp-row"><strong>Indicator:</strong> turnover of contact domains and numbers in ransom notes; registrar and nameserver mix over time.</div>
-          <div class="lp-row"><strong>Confidence:</strong> CREDIBLE.</div>
-        </div>
-      </div>
-
-      <div class="callout callout-info">
-        <strong>Reading this section:</strong> points 1, 2 and 4 are documented by government advisories and are the structural facts of the operation. Point 3 rests on vendor hosting attribution. Points 5 and 6 are the analyst's read of the current moment and of the lowest-cost surfaces. None of this page's content draws on closed holdings.
-      </div>
-    </section>
-
-    <!-- SECTION: RECENT REPORTING -->
-    <section class="section" id="recent-reporting">
-      <div class="section-header">
-        <span class="section-num"></span>
-        <h2 class="section-title">Recent Reporting <span class="live-badge" style="font-size:10px;vertical-align:middle;">LIVE</span></h2>
-      </div>
-      <p style="font-size:13px;color:var(--gray-600);margin-bottom:4px;">
+</section><section class="section" id="recent-reporting">
+<div class="section-header">
+<span class="section-num"></span>
+<h2 class="section-title">Recent Reporting <span class="live-badge" style="font-size:10px;vertical-align:middle;">LIVE</span></h2>
+</div>
+<p style="font-size:13px;color:var(--gray-600);margin-bottom:4px;">
         Open-source reporting on INC, Lynx and Sinobi from monitored threat intelligence sources. Refreshed automatically every 8 hours via ransomware.live and major TI blog feeds. Authored analysis above is unaffected by this feed.
       </p>
-      <div class="feed-grid" id="feed-grid">
-        <div class="feed-loading" id="feed-loading">Loading recent reporting&hellip;</div>
-      </div>
-    </section>
+<div class="feed-grid" id="feed-grid">
+<div class="feed-loading" id="feed-loading">Loading recent reporting…</div>
+</div>
+</section><section class="section" id="sources">
+<div class="section-header">
+<span class="section-num"></span>
+<h2 class="section-title">Sources</h2>
+</div>
 
-    <!-- SECTION: SOURCES -->
-    <section class="section" id="sources">
-      <div class="section-header">
-        <span class="section-num"></span>
-        <h2 class="section-title">Sources</h2>
-      </div>
-      <button class="source-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
-        &#9660; Show / Hide Source List
-      </button>
-      <div class="source-list">
-        <div class="source-category">Government and Law Enforcement</div>
-        <div class="source-item"><span class="source-num">[1]</span><div>Australian Cyber Security Centre, New Zealand NCSC and CERT Tonga: <a href="https://www.cyber.gov.au/about-us/view-all-content/alerts-and-advisories/inc-ransom-affiliate-model-enabling-targeting-of-critical-networks" target="_blank">"INC Ransom Affiliate Model Enabling Targeting of Critical Networks"</a> (6 March 2026); <a href="https://www.ncsc.govt.nz/assets/guidance/Documents/INC-Ransom-Affiliate-Model-Enabling-Targeting-of-Critical-Networks.pdf" target="_blank">full PDF via NZ NCSC</a></div></div>
-        <div class="source-item"><span class="source-num">[2]</span><div>FBI and US Secret Service: <a href="https://www.ic3.gov/CSA/2026/261006.pdf" target="_blank">"FortiBleed Operations Continue Targeting Exposed Systems Leading to Reports of Lockouts"</a>, JCSA-20261006-01, TLP:CLEAR (6 October 2026)</div></div>
-        <div class="source-item"><span class="source-num">[3]</span><div>CISA: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">Known Exploited Vulnerabilities Catalog</a>, entries for CVE-2026-15409 and CVE-2026-15410 (added 14 July 2026)</div></div>
-        <div class="source-item"><span class="source-num">[4]</span><div>SonicWall: security advisory SNWLID-2026-0008, SMA 1000 Series (14 July 2026)</div></div>
-        <div class="source-item"><span class="source-num">[5]</span><div>BleepingComputer: <a href="https://www.bleepingcomputer.com/news/security/fbi-seizes-ramp-cybercrime-forum-used-by-ransomware-gangs/" target="_blank">"FBI seizes RAMP cybercrime forum used by ransomware gangs"</a> (28 January 2026)</div></div>
-        <div class="source-category">Vendor and Researcher Reporting</div>
-        <div class="source-item"><span class="source-num">[6]</span><div>Palo Alto Networks Unit 42: <a href="https://unit42.paloaltonetworks.com/inc-ransomware-rebrand-to-lynx/" target="_blank">"Lynx Ransomware: A Rebranding of INC Ransomware"</a> (October 2024)</div></div>
-        <div class="source-item"><span class="source-num">[7]</span><div>Group-IB: <a href="https://www.group-ib.com/blog/cat-s-out-of-the-bag-lynx-ransomware/" target="_blank">"Cat's Out of the Bag: Lynx Ransomware-as-a-Service"</a> (January 2025)</div></div>
-        <div class="source-item"><span class="source-num">[8]</span><div>Blackpoint Cyber: <a href="https://blackpointcyber.com/wp-content/uploads/2026/02/Lynx.pdf" target="_blank">"Lynx Ransomware Threat Profile"</a> (February 2026)</div></div>
-        <div class="source-item"><span class="source-num">[9]</span><div>BlackBerry Research and Intelligence Team: <a href="https://blogs.blackberry.com/en/2024/10/lynx-ransomware" target="_blank">"Lynx on the Prowl: Targeting SMBs with Double-Extortion Tactics"</a> (October 2024)</div></div>
-        <div class="source-item"><span class="source-num">[10]</span><div>Rapid7: <a href="https://www.rapid7.com/blog/post/2024/09/12/ransomware-groups-demystified-lynx-ransomware/" target="_blank">"Ransomware Groups Demystified: Lynx Ransomware"</a> (September 2024)</div></div>
-        <div class="source-item"><span class="source-num">[11]</span><div>Fortinet FortiGuard Labs: <a href="https://www.fortinet.com/blog/threat-research/ransomware-roundup-lynx" target="_blank">"Ransomware Roundup: Lynx"</a> (February 2025)</div></div>
-        <div class="source-item"><span class="source-num">[12]</span><div>Nextron Systems: <a href="https://www.nextron-systems.com/2024/10/11/in-depth-analysis-of-lynx-ransomware/" target="_blank">"In-Depth Analysis of Lynx Ransomware"</a> (October 2024)</div></div>
-        <div class="source-item"><span class="source-num">[13]</span><div>SOCRadar: <a href="https://socradar.io/blog/fortibleed-inc-lynx-ransomware-link/" target="_blank">"SOCRadar Links FortiBleed Campaign to INC and Lynx Ransomware Operations"</a> (July 2026); gated whitepaper June and July 2026</div></div>
-        <div class="source-item"><span class="source-num">[14]</span><div>Acronis Threat Research Unit: <a href="https://www.acronis.com/en/tru/posts/from-emerging-threat-to-top-tier-ransomware-as-a-service-the-evolution-of-inc-ransomware/" target="_blank">"From emerging threat to top-tier ransomware-as-a-service: The evolution of INC ransomware"</a> (17 June 2026): Rust rewrite, credential dumper, BYOVD, affiliate migration</div></div>
-        <div class="source-item"><span class="source-num">[15]</span><div>Resecurity: <a href="https://www.resecurity.com/blog/article/from-wsproxy-to-root-inc-ransomware-and-sonicwall-sma-exploit-chain" target="_blank">"From WSProxy to Root: INC Ransomware and SonicWall SMA Exploit Chain"</a> (August 2026)</div></div>
-        <div class="source-item"><span class="source-num">[16]</span><div>Dark Reading: <a href="https://www.darkreading.com/vulnerabilities-threats/inc-ransomware-exploits-sonicwall-sma-zero-days" target="_blank">"Inc Ransomware Exploits SonicWall SMA Zero-Days"</a> (17 July 2026), reporting Rapid7's attribution</div></div>
-        <div class="source-item"><span class="source-num">[17]</span><div>BleepingComputer: <a href="https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-sma1000-flaws-exploited-in-zero-day-attacks-patch-now/" target="_blank">"SonicWall warns of SMA1000 flaws exploited in zero-day attacks"</a> (July 2026)</div></div>
-        <div class="source-item"><span class="source-num">[18]</span><div>eSecurity Planet: <a href="https://www.esecurityplanet.com/cybersecurity/news-deadlock-ransomware-server-takedowns/" target="_blank">"Microsoft Warns DeadLock Ransomware Can Keep Operating After Servers Go Down"</a> (12 August 2026), reporting Microsoft Threat Intelligence's 10 August 2026 analysis</div></div>
-        <div class="source-item"><span class="source-num">[19]</span><div>SOCRadar: <a href="https://socradar.io/blog/dark-web-profile-sinobi-ransomware/" target="_blank">"Dark Web Profile: Sinobi Ransomware"</a> (2025 to 2026): binary comparison, infrastructure tiers</div></div>
-        <div class="source-item"><span class="source-num">[20]</span><div>Hive Pro: <a href="https://www.hivepro.com/threat-advisory/sinobi-ransomware-a-fast-rising-mid-market-threat-to-watch-in-2026" target="_blank">"Sinobi Ransomware: A Fast-Rising Mid-Market Threat to Watch in 2026"</a>; Barracuda, Picus and AttackIQ Sinobi analyses (2025 to 2026)</div></div>
-        <div class="source-item"><span class="source-num">[21]</span><div>eSentire Threat Response Unit, Sinobi intrusion and code overlap with Lynx (27 August 2025), as reported by <a href="https://securityonline.info/is-this-a-rebrand-new-sinobi-ransomware-group-shows-code-overlap-with-lynx/" target="_blank">SecurityOnline</a></div></div>
-        <div class="source-item"><span class="source-num">[22]</span><div>Secureworks (Sophos): <a href="https://www.sophos.com/en-us/blog/gold-ionic-deploys-inc-ransomware" target="_blank">"GOLD IONIC Deploys INC Ransomware"</a> (April 2024)</div></div>
-        <div class="source-item"><span class="source-num">[23]</span><div>BleepingComputer: <a href="https://www.bleepingcomputer.com/news/security/inc-ransomware-source-code-selling-on-hacking-forums-for-300-000/" target="_blank">"INC ransomware source code selling on hacking forums for $300,000"</a> (May 2024), including 3xp0rt's link from "salfetka" to "rinc" / "farnetwork"</div></div>
-        <div class="source-item"><span class="source-num">[24]</span><div>The DFIR Report: <a href="https://thedfirreport.com/2025/11/17/cats-got-your-files-lynx-ransomware/" target="_blank">"Cat's Got Your Files: Lynx Ransomware"</a> (November 2025; Railnet / Virtualine hosting)</div></div>
-        <div class="source-item"><span class="source-num">[25]</span><div>Acronis Threat Research Unit: <a href="https://www.acronis.com/en/tru/posts/msps-a-top-target-for-akira-and-lynx-ransomware/" target="_blank">"MSPs a top target for Akira and Lynx Ransomware"</a> (August 2025)</div></div>
-        <div class="source-item"><span class="source-num">[26]</span><div>SOCRadar: <a href="https://socradar.io/blog/dark-web-profile-lynx-ransomware/" target="_blank">"Dark Web Profile: Lynx Ransomware"</a> (August 2025, updated April 2026)</div></div>
-        <div class="source-item"><span class="source-num">[27]</span><div>Darktrace: <a href="https://www.darktrace.com/blog/new-threat-on-the-prowl-investigating-lynx-ransomware" target="_blank">"New Threat on the Prowl: Investigating Lynx Ransomware"</a> (2024)</div></div>
-        <div class="source-item"><span class="source-num">[28]</span><div>Picus Security: <a href="https://www.picussecurity.com/resource/blog/lynx-ransomware" target="_blank">"Lynx Ransomware: Exposing How INC Ransomware Rebrands Itself"</a> (February 2025)</div></div>
-        <div class="source-item"><span class="source-num">[29]</span><div>Cyble: <a href="https://cyble.com/blog/inc-ransom-attacks-australia-new-zealand/" target="_blank">INC Ransom attacks on Australia and New Zealand</a> (2026)</div></div>
-        <div class="source-item"><span class="source-num">[30]</span><div>Dark Reading: <a href="https://darkreading.com/threat-intelligence/inc-ransomware-healthcare-oceania" target="_blank">INC ransomware targeting healthcare in Oceania</a> (2025)</div></div>
-        <div class="source-category">Trackers and Statistics</div>
-        <div class="source-item"><span class="source-num">[31]</span><div>ransomware.live group pages for <a href="https://www.ransomware.live/group/incransom" target="_blank">INC Ransom</a>, <a href="https://www.ransomware.live/group/lynx" target="_blank">Lynx</a> and <a href="https://www.ransomware.live/group/sinobi" target="_blank">Sinobi</a> (read 18 October 2026): listing counts, last-post dates, site reachability</div></div>
-        <div class="source-item"><span class="source-num">[32]</span><div>Group-IB, Hookphish, ZeroFox, GalaxyWarden and Comparitech ransomware statistics for 2026 quarterly tempo, ranking and sector data (Comparitech Q3 2026 healthcare ranking)</div></div>
-        <div class="source-category">Regulatory Context</div>
-        <div class="source-item"><span class="source-num">[33]</span><div>US Treasury OFAC press releases: Zservers (February 2025), Aeza Group (July 2025), Garantex and Grinex with the A7 / A7A5 network (August 2025), Aeza successor network and Media Land with UK and Australia (November 2025), First VPN Service and a cryptor provider (July 2026); Dutch FIOD Stark Industries successor seizure (May 2026)</div></div>
-        <div class="source-item"><span class="source-num">[34]</span><div>US Department of Justice, US Secret Service, Europol and partners: AudiA6 laundering-network takedown (10 to 11 June 2026)</div></div>
-        <div class="source-item"><span class="source-num">[35]</span><div>Royal Canadian Mounted Police: TradeOgre seizure (announced 18 September 2025)</div></div>
-        <div class="source-category">Supplementary</div>
-        <div class="source-item"><span class="source-num">[36]</span><div>Huntress: INC intrusion analysis (21 September 2026), extortion contact infrastructure</div></div>
-        <div class="source-item"><span class="source-num">[37]</span><div>Volexity: SonicWall SMA pre-disclosure exploitation cluster (17 July 2026)</div></div>
-        <div class="source-item"><span class="source-num">[38]</span><div>Malpedia (Fraunhofer FKIE): <a href="https://malpedia.caad.fkie.fraunhofer.de/details/win.lynx" target="_blank">Lynx (win.lynx) entry</a></div></div>
-      </div>
-    </section>
-
-  </div><!-- /content -->
-
-  <footer class="page-footer">
-    Ransomware EDP, Threat Actor Library &nbsp;&bull;&nbsp; INC / Lynx / Sinobi Profile &nbsp;&bull;&nbsp; Last updated <span id="footer-last-updated">18 October 2026</span><br>
-    Compiled from open-source intelligence. All confidence assessments reflect analyst judgment at time of publication.
-    <span class="reno-credit">Developed by RENO</span>
-  </footer>
-
-</main>
-</div><!-- /layout -->
-
+<details class="src"><summary>Show all 38 sources</summary><div class="source-list">
+<div class="source-category">Government and Law Enforcement</div>
+<div class="source-item"><span class="source-num">[1]</span><div>Australian Cyber Security Centre, New Zealand NCSC and CERT Tonga: <a href="https://www.cyber.gov.au/about-us/view-all-content/alerts-and-advisories/inc-ransom-affiliate-model-enabling-targeting-of-critical-networks" target="_blank">"INC Ransom Affiliate Model Enabling Targeting of Critical Networks"</a> (6 March 2026); <a href="https://www.ncsc.govt.nz/assets/guidance/Documents/INC-Ransom-Affiliate-Model-Enabling-Targeting-of-Critical-Networks.pdf" target="_blank">full PDF via NZ NCSC</a></div></div>
+<div class="source-item"><span class="source-num">[2]</span><div>FBI and US Secret Service: <a href="https://www.ic3.gov/CSA/2026/261006.pdf" target="_blank">"FortiBleed Operations Continue Targeting Exposed Systems Leading to Reports of Lockouts"</a>, JCSA-20261006-01, TLP:CLEAR (6 October 2026)</div></div>
+<div class="source-item"><span class="source-num">[3]</span><div>CISA: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">Known Exploited Vulnerabilities Catalog</a>, entries for CVE-2026-15409 and CVE-2026-15410 (added 14 July 2026)</div></div>
+<div class="source-item"><span class="source-num">[4]</span><div>SonicWall: security advisory SNWLID-2026-0008, SMA 1000 Series (14 July 2026)</div></div>
+<div class="source-item"><span class="source-num">[5]</span><div>BleepingComputer: <a href="https://www.bleepingcomputer.com/news/security/fbi-seizes-ramp-cybercrime-forum-used-by-ransomware-gangs/" target="_blank">"FBI seizes RAMP cybercrime forum used by ransomware gangs"</a> (28 January 2026)</div></div>
+<div class="source-category">Vendor and Researcher Reporting</div>
+<div class="source-item"><span class="source-num">[6]</span><div>Palo Alto Networks Unit 42: <a href="https://unit42.paloaltonetworks.com/inc-ransomware-rebrand-to-lynx/" target="_blank">"Lynx Ransomware: A Rebranding of INC Ransomware"</a> (October 2024)</div></div>
+<div class="source-item"><span class="source-num">[7]</span><div>Group-IB: <a href="https://www.group-ib.com/blog/cat-s-out-of-the-bag-lynx-ransomware/" target="_blank">"Cat's Out of the Bag: Lynx Ransomware-as-a-Service"</a> (January 2025)</div></div>
+<div class="source-item"><span class="source-num">[8]</span><div>Blackpoint Cyber: <a href="https://blackpointcyber.com/wp-content/uploads/2026/02/Lynx.pdf" target="_blank">"Lynx Ransomware Threat Profile"</a> (February 2026)</div></div>
+<div class="source-item"><span class="source-num">[9]</span><div>BlackBerry Research and Intelligence Team: <a href="https://blogs.blackberry.com/en/2024/10/lynx-ransomware" target="_blank">"Lynx on the Prowl: Targeting SMBs with Double-Extortion Tactics"</a> (October 2024)</div></div>
+<div class="source-item"><span class="source-num">[10]</span><div>Rapid7: <a href="https://www.rapid7.com/blog/post/2024/09/12/ransomware-groups-demystified-lynx-ransomware/" target="_blank">"Ransomware Groups Demystified: Lynx Ransomware"</a> (September 2024)</div></div>
+<div class="source-item"><span class="source-num">[11]</span><div>Fortinet FortiGuard Labs: <a href="https://www.fortinet.com/blog/threat-research/ransomware-roundup-lynx" target="_blank">"Ransomware Roundup: Lynx"</a> (February 2025)</div></div>
+<div class="source-item"><span class="source-num">[12]</span><div>Nextron Systems: <a href="https://www.nextron-systems.com/2024/10/11/in-depth-analysis-of-lynx-ransomware/" target="_blank">"In-Depth Analysis of Lynx Ransomware"</a> (October 2024)</div></div>
+<div class="source-item"><span class="source-num">[13]</span><div>SOCRadar: <a href="https://socradar.io/blog/fortibleed-inc-lynx-ransomware-link/" target="_blank">"SOCRadar Links FortiBleed Campaign to INC and Lynx Ransomware Operations"</a> (July 2026); gated whitepaper June and July 2026</div></div>
+<div class="source-item"><span class="source-num">[14]</span><div>Acronis Threat Research Unit: <a href="https://www.acronis.com/en/tru/posts/from-emerging-threat-to-top-tier-ransomware-as-a-service-the-evolution-of-inc-ransomware/" target="_blank">"From emerging threat to top-tier ransomware-as-a-service: The evolution of INC ransomware"</a> (17 June 2026): Rust rewrite, credential dumper, BYOVD, affiliate migration</div></div>
+<div class="source-item"><span class="source-num">[15]</span><div>Resecurity: <a href="https://www.resecurity.com/blog/article/from-wsproxy-to-root-inc-ransomware-and-sonicwall-sma-exploit-chain" target="_blank">"From WSProxy to Root: INC Ransomware and SonicWall SMA Exploit Chain"</a> (August 2026)</div></div>
+<div class="source-item"><span class="source-num">[16]</span><div>Dark Reading: <a href="https://www.darkreading.com/vulnerabilities-threats/inc-ransomware-exploits-sonicwall-sma-zero-days" target="_blank">"Inc Ransomware Exploits SonicWall SMA Zero-Days"</a> (17 July 2026), reporting Rapid7's attribution</div></div>
+<div class="source-item"><span class="source-num">[17]</span><div>BleepingComputer: <a href="https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-sma1000-flaws-exploited-in-zero-day-attacks-patch-now/" target="_blank">"SonicWall warns of SMA1000 flaws exploited in zero-day attacks"</a> (July 2026)</div></div>
+<div class="source-item"><span class="source-num">[18]</span><div>eSecurity Planet: <a href="https://www.esecurityplanet.com/cybersecurity/news-deadlock-ransomware-server-takedowns/" target="_blank">"Microsoft Warns DeadLock Ransomware Can Keep Operating After Servers Go Down"</a> (12 August 2026), reporting Microsoft Threat Intelligence's 10 August 2026 analysis</div></div>
+<div class="source-item"><span class="source-num">[19]</span><div>SOCRadar: <a href="https://socradar.io/blog/dark-web-profile-sinobi-ransomware/" target="_blank">"Dark Web Profile: Sinobi Ransomware"</a> (2025 to 2026): binary comparison, infrastructure tiers</div></div>
+<div class="source-item"><span class="source-num">[20]</span><div>Hive Pro: <a href="https://www.hivepro.com/threat-advisory/sinobi-ransomware-a-fast-rising-mid-market-threat-to-watch-in-2026" target="_blank">"Sinobi Ransomware: A Fast-Rising Mid-Market Threat to Watch in 2026"</a>; Barracuda, Picus and AttackIQ Sinobi analyses (2025 to 2026)</div></div>
+<div class="source-item"><span class="source-num">[21]</span><div>eSentire Threat Response Unit, Sinobi intrusion and code overlap with Lynx (27 August 2025), as reported by <a href="https://securityonline.info/is-this-a-rebrand-new-sinobi-ransomware-group-shows-code-overlap-with-lynx/" target="_blank">SecurityOnline</a></div></div>
+<div class="source-item"><span class="source-num">[22]</span><div>Secureworks (Sophos): <a href="https://www.sophos.com/en-us/blog/gold-ionic-deploys-inc-ransomware" target="_blank">"GOLD IONIC Deploys INC Ransomware"</a> (April 2024)</div></div>
+<div class="source-item"><span class="source-num">[23]</span><div>BleepingComputer: <a href="https://www.bleepingcomputer.com/news/security/inc-ransomware-source-code-selling-on-hacking-forums-for-300-000/" target="_blank">"INC ransomware source code selling on hacking forums for $300,000"</a> (May 2024), including 3xp0rt's link from "salfetka" to "rinc" / "farnetwork"</div></div>
+<div class="source-item"><span class="source-num">[24]</span><div>The DFIR Report: <a href="https://thedfirreport.com/2025/11/17/cats-got-your-files-lynx-ransomware/" target="_blank">"Cat's Got Your Files: Lynx Ransomware"</a> (November 2025; Railnet / Virtualine hosting)</div></div>
+<div class="source-item"><span class="source-num">[25]</span><div>Acronis Threat Research Unit: <a href="https://www.acronis.com/en/tru/posts/msps-a-top-target-for-akira-and-lynx-ransomware/" target="_blank">"MSPs a top target for Akira and Lynx Ransomware"</a> (August 2025)</div></div>
+<div class="source-item"><span class="source-num">[26]</span><div>SOCRadar: <a href="https://socradar.io/blog/dark-web-profile-lynx-ransomware/" target="_blank">"Dark Web Profile: Lynx Ransomware"</a> (August 2025, updated April 2026)</div></div>
+<div class="source-item"><span class="source-num">[27]</span><div>Darktrace: <a href="https://www.darktrace.com/blog/new-threat-on-the-prowl-investigating-lynx-ransomware" target="_blank">"New Threat on the Prowl: Investigating Lynx Ransomware"</a> (2024)</div></div>
+<div class="source-item"><span class="source-num">[28]</span><div>Picus Security: <a href="https://www.picussecurity.com/resource/blog/lynx-ransomware" target="_blank">"Lynx Ransomware: Exposing How INC Ransomware Rebrands Itself"</a> (February 2025)</div></div>
+<div class="source-item"><span class="source-num">[29]</span><div>Cyble: <a href="https://cyble.com/blog/inc-ransom-attacks-australia-new-zealand/" target="_blank">INC Ransom attacks on Australia and New Zealand</a> (2026)</div></div>
+<div class="source-item"><span class="source-num">[30]</span><div>Dark Reading: <a href="https://darkreading.com/threat-intelligence/inc-ransomware-healthcare-oceania" target="_blank">INC ransomware targeting healthcare in Oceania</a> (2025)</div></div>
+<div class="source-category">Trackers and Statistics</div>
+<div class="source-item"><span class="source-num">[31]</span><div>ransomware.live group pages for <a href="https://www.ransomware.live/group/incransom" target="_blank">INC Ransom</a>, <a href="https://www.ransomware.live/group/lynx" target="_blank">Lynx</a> and <a href="https://www.ransomware.live/group/sinobi" target="_blank">Sinobi</a> (read 18 October 2026): listing counts, last-post dates, site reachability</div></div>
+<div class="source-item"><span class="source-num">[32]</span><div>Group-IB, Hookphish, ZeroFox, GalaxyWarden and Comparitech ransomware statistics for 2026 quarterly tempo, ranking and sector data (Comparitech Q3 2026 healthcare ranking)</div></div>
+<div class="source-category">Regulatory Context</div>
+<div class="source-item"><span class="source-num">[33]</span><div>US Treasury OFAC press releases: Zservers (February 2025), Aeza Group (July 2025), Garantex and Grinex with the A7 / A7A5 network (August 2025), Aeza successor network and Media Land with UK and Australia (November 2025), First VPN Service and a cryptor provider (July 2026); Dutch FIOD Stark Industries successor seizure (May 2026)</div></div>
+<div class="source-item"><span class="source-num">[34]</span><div>US Department of Justice, US Secret Service, Europol and partners: AudiA6 laundering-network takedown (10 to 11 June 2026)</div></div>
+<div class="source-item"><span class="source-num">[35]</span><div>Royal Canadian Mounted Police: TradeOgre seizure (announced 18 September 2025)</div></div>
+<div class="source-category">Supplementary</div>
+<div class="source-item"><span class="source-num">[36]</span><div>Huntress: INC intrusion analysis (21 September 2026), extortion contact infrastructure</div></div>
+<div class="source-item"><span class="source-num">[37]</span><div>Volexity: SonicWall SMA pre-disclosure exploitation cluster (17 July 2026)</div></div>
+<div class="source-item"><span class="source-num">[38]</span><div>Malpedia (Fraunhofer FKIE): <a href="https://malpedia.caad.fkie.fraunhofer.de/details/win.lynx" target="_blank">Lynx (win.lynx) entry</a></div></div>
+</div></details>
+</section></div></div>
+</div></main>
+<footer><div class="wrap"><div>The biggest little threat intel project in the world. By RENO.</div><div><a href="https://therenoproject.org/contact.html">Contact and citation</a><a href="https://endkrysha.com/">End Krysha</a></div></div></footer>
+<div hidden><span id="topbar-live"></span><span id="topbar-refresh-label"></span><span id="footer-last-updated"></span><button id="theme-toggle"></button></div>
 <script>
 // ---------------------------------------------------------------
 // DARK MODE
 // Persists preference in localStorage across page loads.
 // ---------------------------------------------------------------
-(function initTheme() {
-  const root = document.documentElement;
-  let saved = null;
-  try { saved = localStorage.getItem('reno-theme'); } catch (e) {}
-  if (saved === 'dark') root.setAttribute('data-theme', 'dark');
 
-  function updateToggle() {
-    const btn = document.getElementById('theme-toggle');
-    if (!btn) return;
-    const isDark = root.getAttribute('data-theme') === 'dark';
-    btn.innerHTML = isDark ? '&#9728; Light' : '&#9790; Dark';
-  }
-
-  updateToggle();
-
-  document.getElementById('theme-toggle').addEventListener('click', function() {
-    const isDark = root.getAttribute('data-theme') === 'dark';
-    root.setAttribute('data-theme', isDark ? 'light' : 'dark');
-    try { localStorage.setItem('reno-theme', isDark ? 'light' : 'dark'); } catch (e) {}
-    updateToggle();
-  });
-})();
 
 // ---------------------------------------------------------------
 // LIVE DATA LOADER
@@ -1674,9 +938,6 @@ const observer = new IntersectionObserver((entries) => {
 
 sections.forEach(section => observer.observe(section));
 </script>
-
 <script src="groups-data.js"></script>
-<script src="nav.js"></script>
-<script src="../assets/node-library.js?v=7"></script>
-</body>
-</html>
+<script src="/assets/profile.js?v=1"></script>
+</body></html>

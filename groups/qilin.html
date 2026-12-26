@@ -1,1397 +1,668 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Qilin | Ransomware EDP Threat Actor Library</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root {
-  --navy:        #0f1b2d;
-  --navy-mid:    #1a2d45;
-  --navy-light:  #243a56;
-  --accent:      #c0392b;
-  --accent-soft: #e8d5d3;
-  --blue:        #2471a3;
-  --blue-soft:   #d4e6f1;
-  --teal:        #148f77;
-  --teal-soft:   #d0ece7;
-  --amber:       #b7770d;
-  --amber-soft:  #fdebd0;
-  --green:       #1e8449;
-  --green-soft:  #d5f5e3;
-  --gray-100:    #f8f9fb;
-  --gray-200:    #eef0f3;
-  --gray-300:    #d8dce2;
-  --gray-400:    #9aa3af;
-  --gray-600:    #5a6472;
-  --gray-800:    #2c3440;
-  --text:        #1c2530;
-  --sidebar-w:   280px;
-  --header-h:    56px;
-}
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-body {
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 14px;
-  color: var(--text);
-  background: var(--gray-100);
-  line-height: 1.6;
-}
-
-/* TOP BAR */
-.topbar {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  height: var(--header-h);
-  background: var(--navy);
-  display: flex; align-items: center; padding: 0 24px;
-  border-bottom: 2px solid var(--accent);
-}
-.topbar-brand { color: #fff; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
-.topbar-brand span { color: var(--accent); }
-.topbar-tag { margin-left: auto; font-size: 11px; color: var(--gray-400); letter-spacing: 0.05em; }
-
-/* LAYOUT */
-.layout {
-  display: flex;
-  margin-top: var(--header-h);
-  min-height: calc(100vh - var(--header-h));
-}
-
-/* SIDEBAR */
-.sidebar {
-  width: var(--sidebar-w);
-  min-width: var(--sidebar-w);
-  background: var(--navy-mid);
-  position: sticky;
-  top: var(--header-h);
-  height: calc(100vh - var(--header-h));
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  padding-bottom: 32px;
-}
-.sidebar::-webkit-scrollbar { width: 4px; }
-.sidebar::-webkit-scrollbar-track { background: transparent; }
-.sidebar::-webkit-scrollbar-thumb { background: var(--navy-light); border-radius: 2px; }
-
-.sidebar-section-label {
-  font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--gray-400);
-  padding: 20px 20px 8px;
-}
-
-.group-list { padding: 0 12px 8px; }
-.group-item {
-  display: flex; align-items: center; gap: 10px;
-  padding: 9px 12px; border-radius: 8px;
-  font-size: 13px; font-weight: 500;
-  cursor: pointer; text-decoration: none;
-  transition: background 0.15s;
-  color: var(--gray-400);
-  margin-bottom: 2px;
-}
-.group-item.active { background: var(--navy-light); color: #fff; }
-.group-item:hover:not(.active) { background: rgba(255,255,255,0.05); color: var(--gray-300); }
-.group-item.coming-soon { cursor: default; opacity: 0.5; }
-.group-item.coming-soon:hover { background: transparent; color: var(--gray-400); }
-.group-dot {
-  width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
-}
-.dot-active { background: #e74c3c; }
-.dot-st-active { background: #2ecc71; }
-.dot-st-disrupted { background: #f1c40f; }
-.dot-st-inactive { background: #9ba1ab; }
-.dot-st-defunct { background: #e05252; }
-.group-details { border-top: 1px solid var(--navy-light); margin-top: 4px; }
-.group-summary { list-style: none; cursor: pointer; padding: 12px 16px 10px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray-400); display: flex; align-items: center; gap: 8px; }
-.group-summary::-webkit-details-marker { display: none; }
-.group-summary::before { content: '\25B8'; font-size: 10px; transition: transform 0.15s; }
-.group-details[open] .group-summary::before { transform: rotate(90deg); }
-.group-count { margin-left: auto; font-family: monospace; font-size: 10px; background: var(--navy-light); color: var(--gray-400); padding: 1px 7px; border-radius: 10px; }
-.dot-dim { background: var(--gray-400); }
-.dot-conti { background: #c0392b; }
-.coming-tag {
-  margin-left: auto; font-size: 9px; font-weight: 600;
-  letter-spacing: 0.06em; color: var(--gray-400);
-  border: 1px solid var(--navy-light); border-radius: 4px;
-  padding: 1px 5px; text-transform: uppercase;
-}
-
-.section-nav { padding: 0 12px; }
-.section-nav a {
-  display: block; padding: 7px 12px; border-radius: 6px;
-  font-size: 12.5px; color: var(--gray-400); text-decoration: none;
-  transition: all 0.15s; border-left: 2px solid transparent;
-  margin-bottom: 1px;
-}
-.section-nav a:hover { color: var(--gray-300); background: rgba(255,255,255,0.04); }
-.section-nav a.active { color: #fff; border-left-color: var(--accent); background: rgba(255,255,255,0.05); }
-
-/* MAIN */
-.main { flex: 1; min-width: 0; padding: 0 0 80px; }
-
-/* HERO */
-.hero {
-  background: var(--navy);
-  padding: 40px 48px 36px;
-  border-bottom: 1px solid var(--navy-light);
-}
-.hero-eyebrow {
-  font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--gray-400); margin-bottom: 10px;
-}
-.hero-title {
-  font-size: 42px; font-weight: 700; color: #fff;
-  letter-spacing: -0.02em; line-height: 1.1;
-}
-.hero-subtitle {
-  font-size: 15px; color: var(--gray-400); margin-top: 6px; margin-bottom: 20px;
-}
-.hero-badges { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 32px; }
-.badge {
-  font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
-  text-transform: uppercase; padding: 5px 12px; border-radius: 20px;
-}
-.badge-critical { background: var(--accent); color: #fff; }
-.badge-operational { background: #1e8449; color: #fff; }
-.badge-raas { background: var(--navy-light); color: var(--gray-300); border: 1px solid var(--navy-light); }
-
-.kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
-.kpi-card {
-  background: var(--navy-mid);
-  border: 1px solid var(--navy-light);
-  border-radius: 10px; padding: 16px;
-}
-.kpi-label { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-400); margin-bottom: 6px; }
-.kpi-value { font-size: 22px; font-weight: 700; color: #fff; line-height: 1; }
-.kpi-sub { font-size: 11px; color: var(--gray-400); margin-top: 4px; }
-
-/* CONTENT */
-.content { padding: 0 48px; }
-.section { padding: 40px 0; border-bottom: 1px solid var(--gray-200); }
-.section:last-child { border-bottom: none; }
-
-.section-header {
-  display: flex; align-items: baseline; gap: 12px; margin-bottom: 24px;
-}
-.section-num {
-  font-size: 12px; font-weight: 700; color: var(--gray-400);
-  letter-spacing: 0.06em; min-width: 28px;
-}
-.section-title {
-  font-size: 20px; font-weight: 700; color: var(--navy);
-  letter-spacing: -0.01em;
-}
-.subsection { margin-bottom: 28px; }
-.subsection-title {
-  font-size: 14px; font-weight: 700; color: var(--navy);
-  margin-bottom: 10px; padding-bottom: 6px;
-  border-bottom: 1px solid var(--gray-200);
-}
-
-p { margin-bottom: 12px; line-height: 1.7; color: var(--gray-800); }
-p:last-child { margin-bottom: 0; }
-
-ul.content-list { padding-left: 0; list-style: none; margin-bottom: 12px; }
-ul.content-list li {
-  padding: 5px 0 5px 18px; position: relative; color: var(--gray-800);
-  line-height: 1.6;
-}
-ul.content-list li::before {
-  content: ''; position: absolute; left: 0; top: 13px;
-  width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
-}
-
-/* CONFIDENCE LABELS */
-.conf {
-  display: inline-flex; align-items: center; gap: 5px;
-  font-size: 11px; font-weight: 700; letter-spacing: 0.07em;
-  text-transform: uppercase; padding: 4px 10px; border-radius: 4px;
-  margin-bottom: 10px;
-}
-.conf-confirmed { background: var(--green-soft); color: var(--green); }
-.conf-credible  { background: var(--blue-soft);  color: var(--blue); }
-.conf-inference { background: var(--amber-soft); color: var(--amber); }
-.conf::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
-
-.conf-block {
-  border-left: 3px solid; border-radius: 0 6px 6px 0;
-  padding: 10px 14px; margin-bottom: 14px; font-size: 13px;
-}
-.conf-block.confirmed { border-color: var(--green); background: var(--green-soft); color: #145a32; }
-.conf-block.credible  { border-color: var(--blue);  background: var(--blue-soft);  color: #1a3a5c; }
-.conf-block.inference { border-color: var(--amber); background: var(--amber-soft); color: #7d5316; }
-.conf-block strong { font-weight: 700; }
-
-/* TABLES */
-.table-wrap { overflow-x: auto; margin: 16px 0; border-radius: 8px; border: 1px solid var(--gray-300); }
-table {
-  width: 100%; border-collapse: collapse;
-  font-size: 13px;
-}
-table thead tr { background: var(--navy); }
-table thead th {
-  padding: 11px 14px; text-align: left;
-  font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
-  text-transform: uppercase; color: #fff; white-space: nowrap;
-}
-table tbody tr:nth-child(even) { background: var(--gray-100); }
-table tbody tr:hover { background: var(--blue-soft); }
-table tbody td {
-  padding: 10px 14px; color: var(--gray-800);
-  border-bottom: 1px solid var(--gray-200);
-  vertical-align: top; line-height: 1.5;
-}
-table tbody tr:last-child td { border-bottom: none; }
-.mono { font-family: 'JetBrains Mono', monospace; font-size: 12px; }
-
-/* CALLOUTS */
-.callout {
-  border-radius: 8px; padding: 16px 18px; margin: 16px 0; font-size: 13.5px;
-}
-.callout-warning { background: var(--amber-soft); border-left: 4px solid var(--amber); color: #6d4208; }
-.callout-info    { background: var(--blue-soft);  border-left: 4px solid var(--blue);  color: #174a70; }
-.callout-alert   { background: var(--accent-soft); border-left: 4px solid var(--accent); color: #7b1e1e; }
-.callout-success { background: var(--green-soft); border-left: 4px solid var(--green); color: #145a32; }
-.callout strong  { font-weight: 700; }
-
-/* METRIC GRID */
-.metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 16px 0; }
-.metric-card {
-  background: #fff; border: 1px solid var(--gray-300);
-  border-radius: 8px; padding: 14px 16px;
-}
-.metric-label { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-400); margin-bottom: 4px; }
-.metric-val   { font-size: 20px; font-weight: 700; color: var(--navy); }
-.metric-note  { font-size: 11px; color: var(--gray-400); margin-top: 2px; }
-.metric-card.highlight { border-color: var(--blue); background: var(--blue-soft); }
-.metric-card.highlight .metric-val { color: var(--blue); }
-
-/* SOURCE LIST */
-.source-toggle {
-  background: none; border: 1px solid var(--gray-300); border-radius: 6px;
-  padding: 8px 16px; font-size: 13px; cursor: pointer; color: var(--gray-600);
-  display: flex; align-items: center; gap: 8px;
-  transition: all 0.15s;
-}
-.source-toggle:hover { background: var(--gray-200); }
-.source-list { display: none; margin-top: 16px; }
-.source-list.open { display: block; }
-.source-category { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-400); margin: 16px 0 8px; }
-.source-item {
-  padding: 7px 12px; border-radius: 6px; margin-bottom: 3px;
-  font-size: 12.5px; color: var(--gray-800); background: #fff;
-  border: 1px solid var(--gray-200); display: flex; gap: 10px; align-items: baseline;
-}
-.source-num { font-size: 11px; font-weight: 700; color: var(--gray-400); min-width: 24px; }
-.source-item a { color: var(--blue); text-decoration: none; }
-.source-item a:hover { text-decoration: underline; }
-
-/* PILLAR CARDS */
-.pillar-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
-.pillar-card {
-  background: #fff; border: 1px solid var(--gray-300); border-radius: 8px;
-  padding: 16px; position: relative; overflow: hidden;
-}
-.pillar-card::before {
-  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
-}
-.pillar-card.confirmed::before { background: var(--green); }
-.pillar-card.credible::before  { background: var(--blue); }
-.pillar-card.inference::before { background: var(--amber); }
-.pillar-num { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-400); margin-bottom: 6px; }
-.pillar-title { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
-.pillar-body { font-size: 12.5px; color: var(--gray-800); line-height: 1.55; }
-
-/* LAUNDERING PHASES */
-.phase-list { margin: 16px 0; }
-.phase-item {
-  display: flex; gap: 16px; margin-bottom: 16px; align-items: flex-start;
-}
-.phase-num {
-  width: 32px; height: 32px; border-radius: 50%; background: var(--navy);
-  color: #fff; font-size: 13px; font-weight: 700; display: flex;
-  align-items: center; justify-content: center; flex-shrink: 0;
-  margin-top: 2px;
-}
-.phase-body { flex: 1; }
-.phase-title { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
-.phase-desc { font-size: 13px; color: var(--gray-800); line-height: 1.55; }
-
-/* IMAGE GALLERY */
-.img-gallery {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  margin: 20px 0;
-}
-.img-gallery.three-col { grid-template-columns: 1fr 1fr 1fr; }
-.img-panel {
-  background: #fff;
-  border: 1px solid var(--gray-300);
-  border-radius: 8px;
-  overflow: hidden;
-}
-.img-panel img {
-  width: 100%;
-  height: 220px;
-  object-fit: cover;
-  object-position: top;
-  display: block;
-  border-bottom: 1px solid var(--gray-200);
-}
-.img-panel.tall img { height: 300px; }
-.img-panel.myth img { object-position: center; object-fit: contain; background: #f5f0e8; padding: 8px; }
-.img-caption {
-  padding: 10px 12px;
-  font-size: 11.5px;
-  color: var(--gray-600);
-  line-height: 1.5;
-}
-.img-caption strong { color: var(--gray-800); display: block; margin-bottom: 2px; }
-.img-source { font-size: 10.5px; color: var(--gray-400); margin-top: 4px; display: block; }
-
-/* FOOTER */
-.page-footer {
-  text-align: center; padding: 32px 48px;
-  font-size: 12px; color: var(--gray-400);
-  border-top: 1px solid var(--gray-200);
-}
-
-html { scroll-behavior: smooth; }
-
-@media print {
-  .sidebar, .topbar { display: none; }
-  .main { padding: 0; }
-  .content { padding: 0 24px; }
-}
-
-/* DARK MODE TOGGLE BUTTON */
-.theme-toggle {
-  background: none;
-  border: 1px solid rgba(255,255,255,0.18);
-  border-radius: 5px;
-  color: var(--gray-400);
-  cursor: pointer;
-  font-size: 11px;
-  font-family: inherit;
-  letter-spacing: 0.03em;
-  padding: 3px 10px;
-  margin-left: 14px;
-  transition: border-color 0.15s, color 0.15s;
-  flex-shrink: 0;
-}
-.theme-toggle:hover { border-color: rgba(255,255,255,0.4); color: #fff; }
-
-/* VICTIM STRIP */
-.victim-strip {
-  margin: 20px 40px 0;
-  background: #fff;
-  border: 1px solid var(--gray-300);
-  border-radius: 8px;
-  overflow: hidden;
-}
-.victim-strip-header {
-  display: flex; align-items: center; gap: 8px;
-  padding: 9px 16px;
-  border-bottom: 1px solid var(--gray-200);
-  font-size: 10px; font-weight: 700;
-  letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--gray-600);
-}
-.victim-strip-sub {
-  font-weight: 400; letter-spacing: 0; text-transform: none;
-  color: var(--gray-400); font-size: 10px; margin-left: 4px;
-}
-.victim-row {
-  display: flex; align-items: center; gap: 0;
-  padding: 7px 16px;
-  border-bottom: 1px solid var(--gray-200);
-  font-size: 12px;
-}
-.victim-row:last-child { border-bottom: none; }
-.victim-name { font-weight: 600; color: var(--text); flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.victim-meta { display: flex; gap: 14px; font-size: 11px; color: var(--gray-600); flex-shrink: 0; }
-.victim-country { color: var(--gray-400); }
-.victim-sector { color: var(--gray-400); font-style: italic; }
-
-/* "DEVELOPED BY RENO" CREDIT */
-.reno-credit {
-  display: block;
-  margin-top: 8px;
-  font-size: 10px;
-  letter-spacing: 0.06em;
-  color: var(--gray-400);
-  opacity: 0.7;
-}
-
-/* DARK MODE OVERRIDES */
-[data-theme="dark"] body { background: #0d1117; color: #e6edf3; }
-[data-theme="dark"] .hero { background: #161b22; border-bottom: 1px solid #21262d; }
-[data-theme="dark"] .hero-eyebrow { color: #6b7280; }
-[data-theme="dark"] .hero-title { color: #e6edf3; }
-[data-theme="dark"] .hero-subtitle { color: #8b949e; }
-[data-theme="dark"] .kpi-card { background: #1f2937; border-color: #374151; }
-[data-theme="dark"] .kpi-label { color: #9ca3af; }
-[data-theme="dark"] .kpi-value { color: #f3f4f6; }
-[data-theme="dark"] .kpi-sub { color: #6b7280; }
-[data-theme="dark"] .kpi-live .kpi-sub { color: #27ae60; }
-[data-theme="dark"] .victim-strip { background: #161b22; border-color: #30363d; }
-[data-theme="dark"] .victim-strip-header { border-bottom-color: #21262d; color: #8b949e; }
-[data-theme="dark"] .victim-row { border-bottom-color: #21262d; }
-[data-theme="dark"] .victim-name { color: #c9d1d9; }
-[data-theme="dark"] .victim-meta { color: #6b7280; }
-[data-theme="dark"] .content { background: #0d1117; }
-[data-theme="dark"] .section { border-bottom-color: #21262d; }
-[data-theme="dark"] .section-title { color: #e6edf3; }
-[data-theme="dark"] .section-num { color: #6b7280; }
-[data-theme="dark"] .subsection-title { color: #c9d1d9; border-bottom-color: #21262d; }
-[data-theme="dark"] p { color: #c9d1d9; }
-[data-theme="dark"] li { color: #c9d1d9; }
-[data-theme="dark"] .callout { filter: brightness(0.8) saturate(0.9); }
-[data-theme="dark"] .table-wrap { border-color: #30363d; }
-[data-theme="dark"] table { background: #161b22; }
-[data-theme="dark"] thead { background: #21262d; }
-[data-theme="dark"] thead th { color: #8b949e; border-bottom-color: #30363d; }
-[data-theme="dark"] tbody tr { border-bottom-color: #21262d; }
-[data-theme="dark"] tbody tr:hover { background: #1f2937; }
-[data-theme="dark"] td { color: #c9d1d9; }
-[data-theme="dark"] .pillar-card { background: #161b22; border-color: #30363d; }
-[data-theme="dark"] .pillar-title { color: #e6edf3; }
-[data-theme="dark"] .pillar-num { color: #8b949e; }
-[data-theme="dark"] .pillar-body { color: #c9d1d9; }
-[data-theme="dark"] .source-toggle { background: #21262d; border-color: #30363d; color: #8b949e; }
-[data-theme="dark"] .source-list { background: #161b22; border-color: #30363d; }
-[data-theme="dark"] .source-item { border-bottom-color: #21262d; color: #8b949e; }
-[data-theme="dark"] .source-category { background: #21262d; color: #8b949e; }
-[data-theme="dark"] .img-panel { background: #161b22; border-color: #30363d; }
-[data-theme="dark"] .img-caption { color: #8b949e; }
-[data-theme="dark"] .img-caption strong { color: #c9d1d9; }
-[data-theme="dark"] .feed-card { background: #161b22; border-color: #30363d; }
-[data-theme="dark"] .feed-card a { color: #c9d1d9; }
-[data-theme="dark"] .feed-card:hover { box-shadow: 0 2px 10px rgba(0,0,0,0.4); }
-[data-theme="dark"] .feed-meta { color: #6b7280; }
-[data-theme="dark"] .feed-source { color: #58a6ff; }
-[data-theme="dark"] .mono { background: #21262d; color: #79c0ff; }
-[data-theme="dark"] a { color: #58a6ff; }
-[data-theme="dark"] .page-footer { background: #0d1117; border-top-color: #21262d; color: #6b7280; }
-[data-theme="dark"] .reno-credit { color: #4b5563; }
-
-/* LIVE DATA INDICATORS */
-.topbar-live {
-  margin-left: auto;
-  display: flex; align-items: center; gap: 7px;
-  font-size: 11px; color: var(--gray-400);
-  letter-spacing: 0.03em;
-}
-.topbar-tag { margin-left: 20px; }
-
-@keyframes pulse-ring {
-  0%   { transform: scale(1);   opacity: 1; }
-  70%  { transform: scale(2.2); opacity: 0; }
-  100% { transform: scale(2.2); opacity: 0; }
-}
-.live-pulse {
-  position: relative;
-  display: inline-block;
-  width: 7px; height: 7px;
-  flex-shrink: 0;
-}
-.live-pulse::before, .live-pulse::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: #27ae60;
-}
-.live-pulse::after {
-  background: transparent;
-  border: 1.5px solid #27ae60;
-  animation: pulse-ring 2s ease-out infinite;
-}
-
-.live-badge {
-  display: inline-block;
-  font-size: 9px; font-weight: 700;
-  letter-spacing: 0.1em;
-  color: #27ae60;
-  border: 1px solid #27ae60;
-  border-radius: 3px;
-  padding: 1px 4px;
-  vertical-align: middle;
-  margin-left: 5px;
-  line-height: 1.4;
-}
-
-.kpi-live { border-top: 2px solid #27ae60; }
-.kpi-live .kpi-sub { color: #27ae60; }
-
-/* RECENT REPORTING SECTION */
-.feed-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-  margin-top: 16px;
-}
-@media (max-width: 900px) { .feed-grid { grid-template-columns: 1fr; } }
-
-.feed-card {
-  background: #fff;
-  border: 1px solid var(--gray-300);
-  border-left: 3px solid var(--blue);
-  border-radius: 6px;
-  padding: 14px 16px;
-  transition: border-color 0.15s, box-shadow 0.15s;
-}
-.feed-card:hover { border-left-color: var(--accent); box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
-.feed-card a { text-decoration: none; color: var(--text); }
-.feed-card a:hover { color: var(--blue); }
-.feed-title { font-size: 13px; font-weight: 600; line-height: 1.45; margin-bottom: 6px; }
-.feed-meta { font-size: 11px; color: var(--gray-600); display: flex; gap: 10px; flex-wrap: wrap; }
-.feed-source { font-weight: 600; color: var(--blue); }
-.feed-date { color: var(--gray-400); }
-.feed-empty {
-  grid-column: 1 / -1;
-  font-size: 13px; color: var(--gray-400);
-  padding: 20px 0;
-  font-style: italic;
-}
-.feed-loading { grid-column: 1 / -1; font-size: 13px; color: var(--gray-400); padding: 20px 0; }
-
-</style>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/mobile.css?v=1">
-</head>
-<body class="m-group">
-
-<!-- TOP BAR -->
-<header class="topbar">
-  <div class="topbar-brand">Ransomware<span>EDP</span> &nbsp;/&nbsp; Threat Actor Library</div>
-  <div class="topbar-live" id="topbar-live" style="display:none;">
-    <span class="live-pulse"></span>
-    <span id="topbar-refresh-label">Intelligence data refreshed…</span>
+<link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/favicon.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Space+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/profile.css?v=1">
+</head><body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="https://therenoproject.org/">The Observatory</a>
+    <nav class="top" aria-label="Main">
+      <a href="/map">Map</a>
+      <a href="/groups">Groups</a>
+      <a href="/exchanges">Exchanges</a>
+      <a href="/bphs">Hosting</a>
+      <a href="/most-wanted.html">Most wanted</a>
+      <a href="/library/">Library</a>
+    </nav>
+    <button class="allbtn" id="all" aria-expanded="false" aria-controls="panel">All pages</button>
   </div>
-  <div class="topbar-tag">Developed by RENO &nbsp;&bull;&nbsp; Analytical profiles compiled from open-source intelligence</div>
-  <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">&#9790; Dark</button>
+  <div class="panel" id="panel"><div class="wrap pgrid" id="pgrid"></div></div>
 </header>
-
-<div class="layout">
-
-<!-- SIDEBAR -->
-<aside class="sidebar">
-  <div class="node-library"></div>
-  <div class="sidebar-section-label">On This Page</div>
-  <nav class="section-nav" id="section-nav">
-    <a href="#overview">Overview</a>
-    <a href="#lineage">Lineage &amp; Heritage</a>
-    <a href="#operations">Operational Model</a>
-    <a href="#technical">Technical Capabilities</a>
-    <a href="#defensive">Defensive Mapping</a>
-    <a href="#financial">Financial Infrastructure</a>
-    <a href="#victims">Victim Profile</a>
-    <a href="#le">LE &amp; Regulatory Response</a>
-    <a href="#attribution">Attribution &amp; Nexus</a>
-    <a href="#trajectory">Trajectory Assessment</a>
-    <a href="#recent-reporting">Recent Reporting</a>
-    <a href="#sources">Sources</a>
-  </nav>
-
-  
-</aside>
-
-<!-- MAIN -->
-<main class="main">
-
-  <!-- HERO -->
-  <div class="hero">
-    <div class="hero-eyebrow">Threat Actor Profile: Last updated <span id="hero-last-updated">4 September 2026</span></div>
-    <div class="hero-title">Qilin</div>
-    <div class="hero-subtitle">Ransomware-as-a-Service &nbsp;&bull;&nbsp; Double Extortion &nbsp;&bull;&nbsp; Cross-Platform (Go / Rust)</div>
-    <div class="hero-badges">
-      <span class="badge badge-critical">Critical Threat</span>
-      <span class="badge badge-operational">Fully Operational</span>
-      <span class="badge badge-raas">RaaS</span>
-    </div>
-    <div class="kpi-row">
-      <div class="kpi-card">
-        <div class="kpi-label">First Observed</div>
-        <div class="kpi-value">Jul 2022</div>
-        <div class="kpi-sub">As "Agenda"; rebranded ~late 2022</div>
-      </div>
-      <div class="kpi-card kpi-live">
-        <div class="kpi-label">Total Victims (DLS) <span class="live-badge">LIVE</span></div>
-        <div class="kpi-value" id="kpi-victim-count">2,187+</div>
-        <div class="kpi-sub" id="kpi-victim-sub">Internal collection, 31 Aug 2026</div>
-      </div>
-      <div class="kpi-card kpi-live">
-        <div class="kpi-label">Countries Targeted <span class="live-badge">LIVE</span></div>
-        <div class="kpi-value" id="kpi-country-count">72+</div>
-        <div class="kpi-sub" id="kpi-country-sub">Via ransomware.live</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Peak Market Share</div>
-        <div class="kpi-value">24%</div>
-        <div class="kpi-sub">U.S. SLTT incidents, Q2 2025</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Affiliate Split</div>
-        <div class="kpi-value">80 / 85%</div>
-        <div class="kpi-sub">Under / over $3M ransom</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">LE Disruptions</div>
-        <div class="kpi-value">1 arrest</div>
-        <div class="kpi-sub">May 2026; no takedowns, no sanctions</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Lineage</div>
-        <div class="kpi-value">Standalone</div>
-        <div class="kpi-sub">No predecessor; The Gentlemen splintered out Jul 2025</div>
-      </div>
-    </div>
-    <div class="victim-strip" id="victim-strip" style="display:none;">
-      <div class="victim-strip-header">
-        <span class="live-pulse"></span>
+<main><div class="wrap">
+<div class="ph"><div><a class="up" href="/groups">All group profiles</a><h1>Qilin</h1><p class="stand">Qilin rents its ransomware to other criminals and keeps a share of each ransom. It appeared in July 2022 as Agenda and became <b>the busiest crew attacking large organizations</b>. One suspected core member is in German custody; no servers have been seized.</p><p class="rel" id="related" hidden></p></div><dl class="facts"><div><dt>Status</dt><dd>Active</dd></div><div><dt>Threat</dt><dd>Critical</dd></div><div><dt>Also known as</dt><dd>Agenda</dd></div><div><dt>Sanctions</dt><dd>None as of December 2026</dd></div><div><dt>Years active</dt><dd>2022 to present</dd></div><div><dt>Type</dt><dd>Ransomware service</dd></div><div><dt>Text revised</dt><dd>December 2026</dd></div><div><dt>Live counts collected</dt><dd><span id="hero-last-updated">26 December 2026</span></dd></div></dl></div>
+<div class="kpi-row">
+<div class="kpi-card">
+<div class="kpi-label">First Observed</div>
+<div class="kpi-value">Jul 2022</div>
+<div class="kpi-sub">As "Agenda"; rebranded ~late 2022</div>
+</div>
+<div class="kpi-card kpi-live">
+<div class="kpi-label">Total Victims (DLS) <span class="live-badge">LIVE</span></div>
+<div class="kpi-value" id="kpi-victim-count">2,187+</div>
+<div class="kpi-sub" id="kpi-victim-sub">Internal collection, 31 Aug 2026</div>
+</div>
+<div class="kpi-card kpi-live">
+<div class="kpi-label">Countries Targeted <span class="live-badge">LIVE</span></div>
+<div class="kpi-value" id="kpi-country-count">72+</div>
+<div class="kpi-sub" id="kpi-country-sub">Via ransomware.live</div>
+</div>
+<div class="kpi-card">
+<div class="kpi-label">Peak Market Share</div>
+<div class="kpi-value">24%</div>
+<div class="kpi-sub">U.S. SLTT incidents, Q2 2025</div>
+</div>
+<div class="kpi-card">
+<div class="kpi-label">Affiliate Split</div>
+<div class="kpi-value">80 / 85%</div>
+<div class="kpi-sub">Under / over $3M ransom</div>
+</div>
+<div class="kpi-card">
+<div class="kpi-label">LE Disruptions</div>
+<div class="kpi-value">1 arrest</div>
+<div class="kpi-sub">May 2026; no takedowns, no sanctions</div>
+</div>
+<div class="kpi-card">
+<div class="kpi-label">Lineage</div>
+<div class="kpi-value">Standalone</div>
+<div class="kpi-sub">No predecessor; The Gentlemen splintered out Jul 2025</div>
+</div>
+</div><div class="victim-strip" id="victim-strip" style="display:none;">
+<div class="victim-strip-header">
+<span class="live-pulse"></span>
         Recent Victims
         <span class="live-badge">LIVE</span>
-        <span class="victim-strip-sub">via ransomware.live Pro</span>
+<span class="victim-strip-sub">via ransomware.live Pro</span>
+</div>
+<div id="victim-list"></div>
+</div>
+<div class="cat"><aside class="side"><details open><summary>On this page</summary><nav><a href="#overview">Overview</a><a href="#lineage">Lineage & Heritage</a><a href="#operations">Operational Model</a><a href="#technical">Technical Capabilities</a><a href="#defensive">Defensive Mapping</a><a href="#financial">Financial Infrastructure</a><a href="#victims">Victim Profile</a><a href="#le">LE & Regulatory Response</a><a href="#attribution">Attribution & Nexus</a><a href="#trajectory">Trajectory Assessment</a><a href="#recent-reporting">Recent Reporting</a><a href="#sources">Sources</a></nav><label for="go">Go to another profile</label><select id="go" onchange="if(this.value)location.href=this.value"><option value="8base">8Base / Phobos</option><option value="akira">Akira</option><option value="alphv">ALPHV / BlackCat</option><option value="blackbasta">Black Basta</option><option value="clop">Cl0p</option><option value="conti">Conti</option><option value="darkside">DarkSide / BlackMatter</option><option value="direwolf">DireWolf</option><option value="dragonforce">DragonForce</option><option value="dyre">Dyre / Dyreza</option><option value="lynx">INC / Lynx / Sinobi</option><option value="lockbit">LockBit</option><option value="silentransom">Luna Moth / SRG</option><option value="medusa">Medusa</option><option value="nightspire">NightSpire</option><option value="payload">Payload</option><option value="qilin" selected>Qilin</option><option value="revil">REvil / Sodinokibi</option><option value="royal">Royal / BlackSuit / Chaos</option><option value="ryuk">Ryuk</option><option value="scatteredspider">Scattered Spider</option><option value="shinyhunters">ShinyHunters</option><option value="thegentlemen">The Gentlemen</option><option value="trickbot">TrickBot</option><option value="worldleaks">World Leaks / Hunters Intl</option><option value="zeus">Zeus / GameOver Zeus</option></select></details></aside>
+<div class="art"><div class="key"><b>How sure each statement is</b><span><span class="badge badge-confirmed">Confirmed</span> official or several independent sources</span><span><span class="badge badge-credible">Credible</span> one strong source, or several weaker ones</span><span><span class="badge badge-inference">Analyst inference</span> our reading of confirmed facts</span><span><span class="badge badge-single">Single source</span> not backed up elsewhere yet</span></div><section class="section" id="overview">
+<div class="section-header">
+<span class="section-num">01</span>
+<h2 class="section-title">Executive Summary and Group Overview</h2>
+</div>
+<p>Qilin (also tracked as Agenda) is a Russian-language ransomware-as-a-service (RaaS) operation first observed in July 2022. Originally named Agenda, the group rebranded around late 2022 under the Qilin name visible on its Tor-hosted data leak site. The operation has been continuously active through September 2026 and is the highest-volume enterprise ransomware actor globally. In Q2 2025, Qilin surpassed RansomHub as the leading ransomware threat to U.S. state, local, tribal, and territorial (SLTT) organizations, accounting for 24% of reported incidents. The group claimed approximately 958 victims in 2025 and held the global top position for five consecutive quarters through mid-2026. In June and July 2026 it briefly lost the monthly top slot to The Gentlemen, the RaaS founded by its own former ArmCorp affiliate crew, then retook first place in August 2026 with its best month on record (161 victims in internal collection, 157 per Breachsense, ahead of its previous peak of 131 in March 2026). Breachsense counts 893 Qilin victims year-to-date 2026 against 675 for The Gentlemen; internal collection has 2,187 lifetime claims through 31 August 2026.</p>
+<p>The group operates a dual-language (Go/Rust) payload capable of targeting Windows and Linux/VMware ESXi environments. Qilin employs standard double extortion, threatens regulatory and media escalation, and has demonstrated novel credential-harvesting techniques including GPO-deployed Chrome data theft across entire victim domains. Its most consequential publicly documented incident is the June 2024 ransomware attack on UK pathology provider Synnovis, which disrupted seven London NHS hospitals, cancelled thousands of procedures, and contributed as a factor in at least one patient death.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Attribute</th><th>Detail</th></tr></thead>
+<tbody>
+<tr><td>Primary alias</td><td>Qilin</td></tr>
+<tr><td>Secondary alias</td><td>Agenda (original name; same operation, confirmed)</td></tr>
+<tr><td>Vendor designations</td><td>SentinelOne: "Agenda (aka Qilin)"; Group-IB: "Qilin Ransomware"; Check Point: "Qilin (Agenda)"; KELA: "Qilin ransomware group"; Blackpoint Cyber: "Qilin (AKA Agenda)"; Darktrace: "Qilin RaaS operator"; FortiGuard Labs: "Qilin Ransomware" (formal threat actor page); Palo Alto Unit 42: <strong>Spikey Scorpius</strong> (in use by July 2026)</td></tr>
+<tr><td>CrowdStrike designation</td><td>Not confirmed in open-source reporting as of September 2026</td></tr>
+<tr><td>Mandiant / Secureworks designations</td><td>Not confirmed in open-source reporting as of September 2026</td></tr>
+<tr><td>Operational model</td><td>Ransomware-as-a-Service</td></tr>
+<tr><td>Extortion mechanic</td><td>Double extortion (encryption + data leak threat); elements of triple extortion (regulatory/media escalation) documented</td></tr>
+<tr><td>Assessed jurisdiction</td><td>Russia / CIS (CREDIBLE)</td></tr>
+<tr><td>LE disruption status</td><td>One suspected core member arrested in Japan (May 2026), now in German custody. No infrastructure seized as of December 2026 [L1] [L2]</td></tr>
+<tr><td>OFAC sanctions status</td><td>None as of December 2026</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout callout-alert">
+<strong>Overall Assessment:</strong> Qilin is the highest-volume RaaS operation in the ecosystem, with demonstrated capability against critical infrastructure and healthcare. Its cross-platform payload, active development cycle, novel credential-harvesting techniques, and willingness to attack NHS-level targets position it as a tier-1 threat. Its first recorded arrest came in 2026: a suspected core member was held in Osaka in May and is now in German custody. No infrastructure has been seized and no sanctions have been issued. [L1] [L2] Its main structural pressure in 2026 is not law enforcement but affiliate economics: The Gentlemen, founded by a former Qilin affiliate crew after a payment dispute, competes directly for affiliates with a more generous split and matched Qilin's volume from June 2026 onward.
       </div>
-      <div id="victim-list"></div>
-    </div>
-  </div>
-
-  <div class="content">
-
-    <!-- SECTION 1: OVERVIEW -->
-    <section class="section" id="overview">
-      <div class="section-header">
-        <span class="section-num">01</span>
-        <h2 class="section-title">Executive Summary and Group Overview</h2>
-      </div>
-
-      <p>Qilin (also tracked as Agenda) is a Russian-language ransomware-as-a-service (RaaS) operation first observed in July 2022. Originally named Agenda, the group rebranded around late 2022 under the Qilin name visible on its Tor-hosted data leak site. The operation has been continuously active through September 2026 and is the highest-volume enterprise ransomware actor globally. In Q2 2025, Qilin surpassed RansomHub as the leading ransomware threat to U.S. state, local, tribal, and territorial (SLTT) organizations, accounting for 24% of reported incidents. The group claimed approximately 958 victims in 2025 and held the global top position for five consecutive quarters through mid-2026. In June and July 2026 it briefly lost the monthly top slot to The Gentlemen, the RaaS founded by its own former ArmCorp affiliate crew, then retook first place in August 2026 with its best month on record (161 victims in internal collection, 157 per Breachsense, ahead of its previous peak of 131 in March 2026). Breachsense counts 893 Qilin victims year-to-date 2026 against 675 for The Gentlemen; internal collection has 2,187 lifetime claims through 31 August 2026.</p>
-
-      <p>The group operates a dual-language (Go/Rust) payload capable of targeting Windows and Linux/VMware ESXi environments. Qilin employs standard double extortion, threatens regulatory and media escalation, and has demonstrated novel credential-harvesting techniques including GPO-deployed Chrome data theft across entire victim domains. Its most consequential publicly documented incident is the June 2024 ransomware attack on UK pathology provider Synnovis, which disrupted seven London NHS hospitals, cancelled thousands of procedures, and contributed as a factor in at least one patient death.</p>
-
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Attribute</th><th>Detail</th></tr></thead>
-          <tbody>
-            <tr><td>Primary alias</td><td>Qilin</td></tr>
-            <tr><td>Secondary alias</td><td>Agenda (original name; same operation, confirmed)</td></tr>
-            <tr><td>Vendor designations</td><td>SentinelOne: "Agenda (aka Qilin)"; Group-IB: "Qilin Ransomware"; Check Point: "Qilin (Agenda)"; KELA: "Qilin ransomware group"; Blackpoint Cyber: "Qilin (AKA Agenda)"; Darktrace: "Qilin RaaS operator"; FortiGuard Labs: "Qilin Ransomware" (formal threat actor page); Palo Alto Unit 42: <strong>Spikey Scorpius</strong> (in use by July 2026)</td></tr>
-            <tr><td>CrowdStrike designation</td><td>Not confirmed in open-source reporting as of September 2026</td></tr>
-            <tr><td>Mandiant / Secureworks designations</td><td>Not confirmed in open-source reporting as of September 2026</td></tr>
-            <tr><td>Operational model</td><td>Ransomware-as-a-Service</td></tr>
-            <tr><td>Extortion mechanic</td><td>Double extortion (encryption + data leak threat); elements of triple extortion (regulatory/media escalation) documented</td></tr>
-            <tr><td>Assessed jurisdiction</td><td>Russia / CIS (CREDIBLE)</td></tr>
-            <tr><td>LE disruption status</td><td>One suspected core member arrested in Japan (May 2026), now in German custody. No infrastructure seized as of December 2026 [L1] [L2]</td></tr>
-            <tr><td>OFAC sanctions status</td><td>None as of December 2026</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="callout callout-alert">
-        <strong>Overall Assessment:</strong> Qilin is the highest-volume RaaS operation in the ecosystem, with demonstrated capability against critical infrastructure and healthcare. Its cross-platform payload, active development cycle, novel credential-harvesting techniques, and willingness to attack NHS-level targets position it as a tier-1 threat. Its first recorded arrest came in 2026: a suspected core member was held in Osaka in May and is now in German custody. No infrastructure has been seized and no sanctions have been issued. [L1] [L2] Its main structural pressure in 2026 is not law enforcement but affiliate economics: The Gentlemen, founded by a former Qilin affiliate crew after a payment dispute, competes directly for affiliates with a more generous split and matched Qilin's volume from June 2026 onward.
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Visual Reference: Branding and Mythology</div>
-        <p>The group's name and branding draw on the qilin (Chinese: 麒麟), a mythological creature from East Asian traditions regarded as an omen of sage rulers and benevolent prosperity. The ransomware operators selected the name deliberately -- a creature associated with ancient power and good fortune, repurposed as threat branding.</p>
-
-        <div class="img-gallery">
-          <div class="img-panel tall">
-            <img src="https://images.contentstack.io/v3/assets/bltabe50a4554f8e97f/blta6d0b0213e44b80b/68e50c17c2504e4d7c1fdfb6/SANS_Blog_The_Evolution_of_Qilin_RaaS_fig1_725_x_495.jpg"
-                 alt="Qilin ransomware data leak site showing group branding and victim listings"
-                 onerror="this.parentElement.style.display='none'">
-            <div class="img-caption">
-              <strong>Qilin Data Leak Site (DLS)</strong>
+<div class="subsection">
+<div class="subsection-title">Visual Reference: Branding and Mythology</div>
+<p>The group's name and branding draw on the qilin (Chinese: 麒麟), a mythological creature from East Asian traditions regarded as an omen of sage rulers and benevolent prosperity. The ransomware operators selected the name deliberately -- a creature associated with ancient power and good fortune, repurposed as threat branding.</p>
+<div class="img-gallery">
+<div class="img-panel tall">
+<img alt="Qilin ransomware data leak site showing group branding and victim listings" onerror="this.parentElement.style.display='none'" src="https://images.contentstack.io/v3/assets/bltabe50a4554f8e97f/blta6d0b0213e44b80b/68e50c17c2504e4d7c1fdfb6/SANS_Blog_The_Evolution_of_Qilin_RaaS_fig1_725_x_495.jpg"/>
+<div class="img-caption">
+<strong>Qilin Data Leak Site (DLS)</strong>
               The Tor-hosted DLS where Qilin lists victims, posts countdown timers, and publishes exfiltrated data. The site displays the group's qilin/dragon-style logo alongside victim entries with data volume claims and download links.
               <span class="img-source">Source: SANS Institute, "The Evolution of Qilin RaaS" (Oct 2025)</span>
-            </div>
-          </div>
-          <div class="img-panel tall">
-            <img src="https://images.contentstack.io/v3/assets/bltabe50a4554f8e97f/blt4af53cf668cef8ae/68e50c514ac423fbb82c6669/SANS_Blog_The_Evolution_of_Qilin_RaaS_fig4_725_x_420.jpg"
-                 alt="Qilin Network logo displayed on Arkana Security's data leak site"
-                 onerror="this.parentElement.style.display='none'">
-            <div class="img-caption">
-              <strong>"Qilin Network" Affiliation Branding</strong>
+</div>
+</div>
+<div class="img-panel tall">
+<img alt="Qilin Network logo displayed on Arkana Security's data leak site" onerror="this.parentElement.style.display='none'" src="https://images.contentstack.io/v3/assets/bltabe50a4554f8e97f/blt4af53cf668cef8ae/68e50c514ac423fbb82c6669/SANS_Blog_The_Evolution_of_Qilin_RaaS_fig4_725_x_420.jpg"/>
+<div class="img-caption">
+<strong>"Qilin Network" Affiliation Branding</strong>
               In March 2025, the Arkana Security extortion group displayed a "Qilin Network" logo on its DLS "About and Contact" page, signaling an affiliation relationship. This shows Qilin's branding extending into a broader network structure.
               <span class="img-source">Source: SANS Institute, "The Evolution of Qilin RaaS" (Oct 2025)</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="img-gallery three-col" style="margin-top:16px">
-          <div class="img-panel">
-            <img src="https://images.contentstack.io/v3/assets/bltabe50a4554f8e97f/bltbecc1cb4c3b814f6/68e50c337173c4176beb81c3/SANS_Blog_The_Evolution_of_Qilin_RaaS_fig2_725_x_385.jpg"
-                 alt="Devman affiliate post on Qilin's DLS"
-                 onerror="this.parentElement.style.display='none'">
-            <div class="img-caption">
-              <strong>Affiliate Self-Identification</strong>
+</div>
+</div>
+</div>
+<div class="img-gallery three-col" style="margin-top:16px">
+<div class="img-panel">
+<img alt="Devman affiliate post on Qilin's DLS" onerror="this.parentElement.style.display='none'" src="https://images.contentstack.io/v3/assets/bltabe50a4554f8e97f/bltbecc1cb4c3b814f6/68e50c337173c4176beb81c3/SANS_Blog_The_Evolution_of_Qilin_RaaS_fig2_725_x_385.jpg"/>
+<div class="img-caption">
+<strong>Affiliate Self-Identification</strong>
               April 2025: affiliate "Devman" included "Pwn3d By Qilin &amp; Devman" in a victim post, demonstrating the RaaS affiliate layer's independence. Ransom demand disclosed: $60,000 USD.
               <span class="img-source">SANS Institute (Oct 2025)</span>
-            </div>
-          </div>
-          <div class="img-panel">
-            <img src="https://images.contentstack.io/v3/assets/bltabe50a4554f8e97f/bltc50972c5eeca4400/68e50c5e758f5baabdd9dd27/SANS_Blog_The_Evolution_of_Qilin_RaaS_fig4_725_x_430.jpg"
-                 alt="Qilin administrator Haise announcing 'call lawyer' feature on RAMP forum"
-                 onerror="this.parentElement.style.display='none'">
-            <div class="img-caption">
-              <strong>Operator "Haise" on RAMP Forum</strong>
+</div>
+</div>
+<div class="img-panel">
+<img alt="Qilin administrator Haise announcing 'call lawyer' feature on RAMP forum" onerror="this.parentElement.style.display='none'" src="https://images.contentstack.io/v3/assets/bltabe50a4554f8e97f/bltc50972c5eeca4400/68e50c5e758f5baabdd9dd27/SANS_Blog_The_Evolution_of_Qilin_RaaS_fig4_725_x_430.jpg"/>
+<div class="img-caption">
+<strong>Operator "Haise" on RAMP Forum</strong>
               June 2025: Qilin administrator "Haise" announces a "call lawyer" legal intimidation feature for the affiliate panel on RAMP -- designed to amplify regulatory and compliance pressure on victims.
               <span class="img-source">SANS Institute (Oct 2025)</span>
-            </div>
-          </div>
-          <div class="img-panel myth">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/7/76/Kirin_by_Kano_Tan%27yu_1666.jpg"
-                 alt="Qilin (Kirin) mythological creature, ink drawing by Kano Tan'yu, 1666"
-                 onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Kirin%2C_a_Japanese_mythical_beast.jpg/400px-Kirin%2C_a_Japanese_mythical_beast.jpg'">
-            <div class="img-caption">
-              <strong>The Mythological Qilin (Kirin, 1666)</strong>
+</div>
+</div>
+<div class="img-panel myth">
+<img alt="Qilin (Kirin) mythological creature, ink drawing by Kano Tan'yu, 1666" onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Kirin%2C_a_Japanese_mythical_beast.jpg/400px-Kirin%2C_a_Japanese_mythical_beast.jpg'" src="https://upload.wikimedia.org/wikipedia/commons/7/76/Kirin_by_Kano_Tan%27yu_1666.jpg"/>
+<div class="img-caption">
+<strong>The Mythological Qilin (Kirin, 1666)</strong>
               Ink drawing by Kano Tan'yu (1602-1674), Edo period. The qilin is a chimerical creature from Chinese mythology -- dragon-like head, scaled body, deer hooves, often depicted with sacred flames. Regarded as a benevolent omen heralding just rulers.
               <span class="img-source">Public domain. Wikimedia Commons / Kano Tan'yu, 1666</span>
-            </div>
-          </div>
+</div>
+</div>
+</div>
+</div>
+</section><section class="section" id="lineage">
+<div class="section-header">
+<span class="section-num">02</span>
+<h2 class="section-title">Lineage and Organizational Heritage</h2>
+</div>
+<div class="subsection">
+<div class="subsection-title">Emergence</div>
+<p>Agenda ransomware was first publicly analyzed in July-August 2022, with early victims reported in Indonesia and Saudi Arabia. The group began operating its dedicated data leak site under the "Qilin" brand around late 2022. Most contemporary vendor reporting treats the Agenda and Qilin names as referring to the same underlying operation. [1] [2] [4]</p>
+<p>A forum profile operating under the handle <strong>"Haise"</strong> joined the RAMP cybercrime forum on May 29, 2022 and advertised Qilin on February 13, 2023. This is the clearest open-source data point linking a specific operator alias to the group's founding period. [12] Note: A July 2025 Telegram channel claiming to be Europol offered a $50,000 bounty for information on Qilin administrators "Haise" and "XORacle" -- Europol confirmed this channel was a scam and no such bounty exists. The aliases themselves appear in prior legitimate forum tracking and are treated as credible at the handle level.</p>
+</div>
+<div class="subsection">
+<div class="subsection-title">Predecessor and Rebrand Assessment</div>
+<div class="conf conf-confirmed">Confirmed: Agenda = Qilin (same operation)</div>
+<div class="conf conf-credible" style="margin-left:0">Credible: Russian-language criminal ecosystem origin</div>
+<div class="conf conf-inference" style="margin-left:0">Analyst Inference: Personnel may have prior criminal histories; unconfirmed</div>
+<p>Open-source and vendor analysis consistently presents Qilin/Agenda as a <strong>standalone operation</strong>, not a rebranded or direct successor to any prior named group such as Conti, Hive, or REvil. No multi-source evidence of code forking from a specific predecessor has been confirmed. Some features (multi-threaded encryption, service killing, safe-mode rebooting) mirror common patterns across the Russian-language RaaS ecosystem but do not establish lineage. [4] [11] [5]</p>
+<p>Confidence that Qilin is a direct code fork of a specific prior group: <strong>LOW</strong>. Confidence that the group's operators have familiarity with Russian-language RaaS tradecraft: <strong>HIGH</strong>.</p>
+</div>
+<div class="subsection">
+<div class="subsection-title">Evidentiary Pillars: Origin Assessment</div>
+<div class="pillar-grid">
+<div class="pillar-card confirmed">
+<div class="pillar-num">Pillar 1: Confirmed</div>
+<div class="pillar-title">Russian-Language Operations</div>
+<div class="pillar-body">Qilin recruits affiliates on Russian-language criminal forums. Operator communications are in Russian. Multiple vendors (KELA, Group-IB, Blackpoint Cyber) explicitly characterize it as a Russian-origin group. [12] [11] [5]</div>
+</div>
+<div class="pillar-card confirmed">
+<div class="pillar-num">Pillar 2: Confirmed</div>
+<div class="pillar-title">CIS Exclusion Behavior</div>
+<div class="pillar-body">No documented CIS-region victims in any open-source database. Binaries are reported to include locale/language checks consistent with CIS avoidance. Absence of CIS targeting across three-plus years of activity is consistent with safe-harbor operation. [13] [5]</div>
+</div>
+<div class="pillar-card credible">
+<div class="pillar-num">Pillar 3: Credible</div>
+<div class="pillar-title">Forum Advertisement Record</div>
+<div class="pillar-body">Handle "Haise" joined RAMP forum May 29, 2022 and posted Qilin advertisement February 13, 2023. This is single-source but consistent with the group's documented emergence timeline. [12]</div>
+</div>
+<div class="pillar-card inference">
+<div class="pillar-num">Pillar 4: Analyst Inference</div>
+<div class="pillar-title">No Named Personnel Confirmation</div>
+<div class="pillar-body">No government has named a Qilin member. KrebsOnSecurity published a proposed identity for the administrator "Haise" in November 2026; it rests on circumstantial links and is not confirmed. [L4] The RAMP handle "Haise" and reference to "XORacle" in a fraudulent Europol post are the main named aliases in open reporting. Personnel lineage to prior groups remains unconfirmed. [5] [8]</div>
+</div>
+</div>
+</div>
+<div class="subsection">
+<div class="subsection-title">Outbound Lineage: The Gentlemen Splinter (July 2025)</div>
+<div class="conf conf-credible">Credible: multi-vendor consensus (Halcyon, IBM X-Force, Ransom-ISAC, Unit 42, SOCRadar)</div>
+<p>Qilin has no confirmed predecessor, but it now has a confirmed descendant. The operator behind the handles hastalamuerte and zeta88 ran a high-volume Qilin affiliate crew known as <strong>ArmCorp</strong>, posting a dozen-plus victims under Qilin's banner in mid-2025. On 2 July 2025 hastalamuerte filed a public arbitration complaint on the RAMP forum alleging Qilin withheld roughly $48,000 in commission and deleted the negotiation Tox history. The first sample of <a href="thegentlemen.html">The Gentlemen</a> ransomware appeared on VirusTotal on 17 July 2025 with its leak-site URL already hardcoded, so the departure was premeditated and the dispute was the public break, not the cause. The Gentlemen launched with a 90/10 affiliate split explicitly positioned against Qilin's 80/85 model, and by 2026 was Qilin's only volume peer. In June 2026 Krebs identified the operator as Alexander Andreevich Yapaev of Izhevsk, Russia (CREDIBLE, single-outlet). This is a splinter, not a rebrand: Qilin continued operating at scale throughout, and the two are organizationally distinct. [SP1] [SR1] [H1]</p>
+<p>Ecosystem note: RAMP, the forum that arbitrated the dispute, went dark in early 2026 (184 days offline as of July 2026). The venue through which Qilin's affiliate disputes were publicly mediated no longer exists, removing one visible pressure valve for affiliate grievances.</p>
+</div>
+<div class="subsection">
+<div class="subsection-title">Vendor Designation Disambiguation</div>
+<p>Qilin has no confirmed parent-organization designation comparable to Wizard Spider (CrowdStrike) or Gold Ulrick (Secureworks) for Conti. Vendors that have published formal designations for Qilin itself include SentinelOne, Group-IB, Check Point, KELA, Blackpoint Cyber, Darktrace, FortiGuard Labs, and Palo Alto Unit 42, whose Spikey Scorpius codename for Qilin was in published use by July 2026. CrowdStrike, Mandiant, and Secureworks have not confirmed public group-specific designations for Qilin as of September 2026, though detailed profiles may exist behind paywalls. [4] [11] [10] [12] [5] [U1]</p>
+</div>
+</section><section class="section" id="operations">
+<div class="section-header">
+<span class="section-num">03</span>
+<h2 class="section-title">Operational Model</h2>
+</div>
+<div class="subsection">
+<div class="subsection-title">RaaS Structure</div>
+<p>Qilin operates as a Ransomware-as-a-Service platform. Core operators maintain the payload, affiliate panel, negotiation infrastructure, and data leak site. Affiliates conduct intrusions, exfiltration, and encryption, then share revenue with the platform. [9] [10] [11] [12] [5]</p>
+<p>Affiliate recruitment occurs on Russian-language cybercrime forums. The platform is assessed as affiliate-friendly: Blackpoint Cyber reports affiliates retain <strong>80% of ransoms below $3 million</strong> and <strong>85% for ransoms above $3 million</strong>, with the core team retaining the remainder. This split was at the high end of documented RaaS norms until The Gentlemen, founded by Qilin's former ArmCorp affiliate crew, undercut it with a 90/10 affiliate-favoring split and affiliate-owned wallets. Halcyon assesses that this differential drove measurable affiliate migration in mid-2026, and Qilin's June-July 2026 volume dip coincided with The Gentlemen's peak; Qilin's August 2026 record month indicates the platform retained or replaced enough affiliate capacity to absorb the pressure. [5] [H1]</p>
+<p>In Q2 2024, Microsoft (Threat Intelligence) attributed Octo Tempest / Scattered Spider as a Qilin affiliate, representing a significant escalation: Scattered Spider brings sophisticated social engineering and cloud environment capabilities to Qilin's payload. [Credible - Microsoft attribution; no corroborating independent confirmation in open sources as of research date]</p>
+</div>
+<div class="subsection">
+<div class="subsection-title">Extortion Mechanics</div>
+<ul class="content-list">
+<li><strong>Double extortion (standard):</strong> Data exfiltrated prior to encryption creates two independent leverage points. All Qilin incidents involve both components. [2] [10] [4] [11] [12] [5]</li>
+<li><strong>Triple extortion (documented, not systematic):</strong> Qilin has threatened to contact customers, regulators, and media to amplify reputational damage. Not documented as a formalized "phase" but present in multiple incident accounts. [6] [14]</li>
+<li><strong>Teaser-to-full-dump progression:</strong> DLS publications begin with sample data, escalating to full dataset publication if negotiations fail. Claimed exfiltration volumes include 550 GB (The Big Issue parent company) and 400 GB (Synnovis). [6] [B1]</li>
+<li><strong>Countdown timers:</strong> DLS posts include deadlines that, when missed, trigger ransom increases or accelerated publication. [6]</li>
+</ul>
+</div>
+<div class="subsection">
+<div class="subsection-title">Negotiation Behavior</div>
+<p>Negotiations are conducted through a Tor-hosted victim negotiation portal, accessed via a unique URL in the ransom note. Initial demands for large enterprise targets reach into the millions. Negotiators and incident responders report reductions of 30-50% or more during active negotiations, though hard statistics are sparse. Qilin communication is professional and coercive, emphasizing data control leverage. [13] [14] [5]</p>
+<p>Some affiliate-dependent variation in victim communication has been documented, with TOX/email handles appearing in ransom notes alongside Tor portal references depending on the affiliate. [5] [13]</p>
+</div>
+</section><section class="section" id="technical">
+<div class="section-header">
+<span class="section-num">04</span>
+<h2 class="section-title">Technical Capabilities</h2>
+</div>
+<div class="subsection">
+<div class="subsection-title">Payload Evolution</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Generation</th><th>Language</th><th>Platforms</th><th>Period</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Agenda v1</td><td>Go (Golang)</td><td>Windows</td><td>2022</td><td>Initial release; per-victim config, service killing</td></tr>
+<tr><td>Agenda/Qilin v2</td><td>Go (Golang)</td><td>Windows, Linux/ESXi</td><td>2022-2023</td><td>Cross-platform expansion; ESXi targeting added</td></tr>
+<tr><td>Qilin Rust</td><td>Rust</td><td>Windows, Linux/ESXi</td><td>2023-present</td><td>Full Rust rewrite; improved evasion, speed, cross-platform capability</td></tr>
+</tbody>
+</table>
+</div>
+<p>No public universal decryptor exists for any Qilin/Agenda variant as of September 2026. The No More Ransom portal does not list a Qilin decryptor. Case-by-case recovery via backup restoration or operational mistake exploitation is documented but not indicative of a cryptographic flaw. [7] [4] [13]</p>
+</div>
+<div class="subsection">
+<div class="subsection-title">Initial Access Vectors</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Vector</th><th>Confidence</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Phishing / malicious attachments</td><td>CONFIRMED (multi-source)</td><td>Broadly documented across Qilin affiliate campaigns [3] [5] [14]</td></tr>
+<tr><td>Compromised VPN / RDP credentials (no MFA)</td><td>CONFIRMED (multi-source)</td><td>Dominant vector per Sophos incident response (July 2024) [14] [5]</td></tr>
+<tr><td>CVE-2024-21762 (FortiOS SSL VPN RCE)</td><td>CONFIRMED</td><td>CVSS 9.6; actively exploited by Qilin affiliates per CIS-ISG reporting [CIS1]</td></tr>
+<tr><td>CVE-2024-55591 (FortiOS auth bypass)</td><td>CONFIRMED</td><td>Exploited alongside CVE-2024-21762 [CIS1]</td></tr>
+<tr><td>CVE-2025-31324 (SAP NetWeaver Visual Composer RCE)</td><td>CREDIBLE</td><td>CVSS 10.0; Qilin-linked actors exploited this vulnerability weeks before public disclosure per OP Innovate investigation [OP1]</td></tr>
+<tr><td>Backup service and web application vulnerabilities</td><td>CREDIBLE (multi-source)</td><td>ESXi management interfaces frequently cited [5] [3] [14]</td></tr>
+<tr><td>NETXLOADER (loader delivery)</td><td>CONFIRMED</td><td>Trend Micro (Nov 2024): .NET loader protected with .NET Reactor 6, JIT hooking, deployed with SmokeLoader to stage Qilin payload [TM1] [5]</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="subsection">
+<div class="subsection-title">Notable Technique: Chrome Credential Harvesting via GPO (August 2024)</div>
+<div class="callout callout-alert">
+<strong>Distinctive TTP:</strong> In a July 2024 incident analyzed by Sophos, Qilin affiliates deployed a GPO-based PowerShell script on the victim's domain controller that harvested credentials stored in Google Chrome across all domain-connected machines at logon. Because the GPO applied domain-wide, every device a user logged into during the compromise period was subject to credential collection. This technique extends Qilin's data theft capability far beyond the target organization's own systems -- enabling downstream attacks against financial accounts, cloud services, and third-party platforms. [S1]
         </div>
-      </div>
-    </section>
-
-    <!-- SECTION 2: LINEAGE -->
-    <section class="section" id="lineage">
-      <div class="section-header">
-        <span class="section-num">02</span>
-        <h2 class="section-title">Lineage and Organizational Heritage</h2>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Emergence</div>
-        <p>Agenda ransomware was first publicly analyzed in July-August 2022, with early victims reported in Indonesia and Saudi Arabia. The group began operating its dedicated data leak site under the "Qilin" brand around late 2022. Most contemporary vendor reporting treats the Agenda and Qilin names as referring to the same underlying operation. [1] [2] [4]</p>
-        <p>A forum profile operating under the handle <strong>"Haise"</strong> joined the RAMP cybercrime forum on May 29, 2022 and advertised Qilin on February 13, 2023. This is the clearest open-source data point linking a specific operator alias to the group's founding period. [12] Note: A July 2025 Telegram channel claiming to be Europol offered a $50,000 bounty for information on Qilin administrators "Haise" and "XORacle" -- Europol confirmed this channel was a scam and no such bounty exists. The aliases themselves appear in prior legitimate forum tracking and are treated as credible at the handle level.</p>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Predecessor and Rebrand Assessment</div>
-        <div class="conf conf-confirmed">Confirmed: Agenda = Qilin (same operation)</div>
-        <div class="conf conf-credible" style="margin-left:0">Credible: Russian-language criminal ecosystem origin</div>
-        <div class="conf conf-inference" style="margin-left:0">Analyst Inference: Personnel may have prior criminal histories; unconfirmed</div>
-
-        <p>Open-source and vendor analysis consistently presents Qilin/Agenda as a <strong>standalone operation</strong>, not a rebranded or direct successor to any prior named group such as Conti, Hive, or REvil. No multi-source evidence of code forking from a specific predecessor has been confirmed. Some features (multi-threaded encryption, service killing, safe-mode rebooting) mirror common patterns across the Russian-language RaaS ecosystem but do not establish lineage. [4] [11] [5]</p>
-        <p>Confidence that Qilin is a direct code fork of a specific prior group: <strong>LOW</strong>. Confidence that the group's operators have familiarity with Russian-language RaaS tradecraft: <strong>HIGH</strong>.</p>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Evidentiary Pillars: Origin Assessment</div>
-        <div class="pillar-grid">
-          <div class="pillar-card confirmed">
-            <div class="pillar-num">Pillar 1: Confirmed</div>
-            <div class="pillar-title">Russian-Language Operations</div>
-            <div class="pillar-body">Qilin recruits affiliates on Russian-language criminal forums. Operator communications are in Russian. Multiple vendors (KELA, Group-IB, Blackpoint Cyber) explicitly characterize it as a Russian-origin group. [12] [11] [5]</div>
-          </div>
-          <div class="pillar-card confirmed">
-            <div class="pillar-num">Pillar 2: Confirmed</div>
-            <div class="pillar-title">CIS Exclusion Behavior</div>
-            <div class="pillar-body">No documented CIS-region victims in any open-source database. Binaries are reported to include locale/language checks consistent with CIS avoidance. Absence of CIS targeting across three-plus years of activity is consistent with safe-harbor operation. [13] [5]</div>
-          </div>
-          <div class="pillar-card credible">
-            <div class="pillar-num">Pillar 3: Credible</div>
-            <div class="pillar-title">Forum Advertisement Record</div>
-            <div class="pillar-body">Handle "Haise" joined RAMP forum May 29, 2022 and posted Qilin advertisement February 13, 2023. This is single-source but consistent with the group's documented emergence timeline. [12]</div>
-          </div>
-          <div class="pillar-card inference">
-            <div class="pillar-num">Pillar 4: Analyst Inference</div>
-            <div class="pillar-title">No Named Personnel Confirmation</div>
-            <div class="pillar-body">No government has named a Qilin member. KrebsOnSecurity published a proposed identity for the administrator "Haise" in November 2026; it rests on circumstantial links and is not confirmed. [L4] The RAMP handle "Haise" and reference to "XORacle" in a fraudulent Europol post are the main named aliases in open reporting. Personnel lineage to prior groups remains unconfirmed. [5] [8]</div>
-          </div>
+</div>
+<div class="subsection">
+<div class="subsection-title">Post-Exploitation Kill Chain</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Phase</th><th>Observed Tools / Techniques</th></tr></thead>
+<tbody>
+<tr><td>Persistence</td><td>Additional admin account creation, web shells, RDP/VPN config modification [13] [14] [5]</td></tr>
+<tr><td>Lateral Movement</td><td>Stolen credentials, RDP, PsExec, WMIC, domain GPO for ransomware push [5] [13] [14]</td></tr>
+<tr><td>Privilege Escalation</td><td>Domain controller access; Kerberoasting likely (ANALYST INFERENCE from toolset pattern)</td></tr>
+<tr><td>Defense Evasion</td><td>Security tool disabling, backup and database service termination, Windows Safe Mode reboot before encryption [4] [13] [5]</td></tr>
+<tr><td>C2 / Remote Access</td><td>Cobalt Strike, commercial RMM tools, built-in OS utilities (PowerShell, PsExec) [13] [14] [5]</td></tr>
+<tr><td>Exfiltration</td><td>Volume-based (hundreds of GB claimed per incident); specific tools affiliate-dependent</td></tr>
+<tr><td>Encryption</td><td>Hybrid symmetric/asymmetric (AES or ChaCha20 + RSA); multi-threaded; partial encryption for large files; per-victim configuration [4] [11] [13]</td></tr>
+<tr><td>ESXi targeting</td><td>Linux variant terminates VMs before encrypting virtual disk files; esxcli use documented [4] [11] [5]</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="subsection">
+<div class="subsection-title">CIS Exclusion Behavior</div>
+<div class="conf conf-credible">Credible -- medium confidence; inferred from absence and binary analysis</div>
+<p>Qilin is assessed to exclude CIS-region targets. Binary analysis documents locale and language checks (Russian keyboard/language settings). No CIS-region organization has been publicly documented as a Qilin victim across three-plus years of operation. This pattern is consistent with Russian-language RaaS operating norms and the safe-harbor dynamic observed across the broader ecosystem. Direct sample-level CIS exclusion code is less consistently described in public write-ups than the behavioral pattern warrants. [13] [5]</p>
+</div>
+</section><section class="section" id="defensive">
+<div class="section-header">
+<span class="section-num">05</span>
+<h2 class="section-title">Defensive Mapping</h2>
+</div>
+<p>This section translates reporting into defender action items. No dedicated CISA advisory as of September 2026. Sourced from CIS (MS-ISAC) SLTT reporting and vendor analysis (CyberAngel, Cybereason). Qilin is a Rust/Go RaaS that absorbed many former RansomHub affiliates in 2025; confidence is Credible. Rows are rated <strong>Credible</strong> based on source. Techniques reflect documented tradecraft; no single intrusion uses all of them.</p>
+<div class="subsection">
+<div class="subsection-title">MITRE ATT&amp;CK Techniques: Priority Set</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Technique</th><th>Tactic</th><th>Usage</th><th>Defender Action</th></tr></thead>
+<tbody>
+<tr><td class="mono"><a href="https://attack.mitre.org/techniques/T1190/" target="_blank">T1190</a> Exploit Public-Facing Application</td><td>Initial Access</td><td>Exploits exposed applications and VPN appliances</td><td>Patch KEV-listed edge and VPN CVEs; remove management interfaces from the internet</td></tr>
+<tr><td class="mono"><a href="https://attack.mitre.org/techniques/T1566/" target="_blank">T1566</a> Phishing</td><td>Initial Access</td><td>Phishing for credentials and payload delivery</td><td>Phishing-resistant MFA; user reporting; external email banners</td></tr>
+<tr><td class="mono"><a href="https://attack.mitre.org/techniques/T1078/" target="_blank">T1078</a> Valid Accounts</td><td>Initial Access</td><td>Uses purchased and harvested credentials</td><td>Enforce MFA on all remote access; alert on anomalous logins</td></tr>
+<tr><td class="mono"><a href="https://attack.mitre.org/techniques/T1003/001/" target="_blank">T1003.001</a> OS Credential Dumping: LSASS Memory</td><td>Credential Access</td><td>Dumps LSASS for privilege escalation</td><td>Enable LSASS protection (PPL/Credential Guard); alert on dumping</td></tr>
+<tr><td class="mono"><a href="https://attack.mitre.org/techniques/T1562/001/" target="_blank">T1562.001</a> Impair Defenses</td><td>Defense Evasion</td><td>Disables EDR/AV, including bring-your-own-vulnerable-driver techniques</td><td>Tamper-protect endpoint agents; enable vulnerable-driver blocklists</td></tr>
+<tr><td class="mono"><a href="https://attack.mitre.org/techniques/T1490/" target="_blank">T1490</a> Inhibit System Recovery</td><td>Impact</td><td>Deletes shadow copies before encryption</td><td>Alert on shadow-copy deletion; keep immutable offline backups</td></tr>
+<tr><td class="mono"><a href="https://attack.mitre.org/techniques/T1486/" target="_blank">T1486</a> Data Encrypted for Impact</td><td>Impact</td><td>Rust and Go encryptors targeting Windows, Linux, and VMware ESXi</td><td>Harden ESXi; deploy EDR ransomware-behavior detection; segment to contain spread</td></tr>
+<tr><td class="mono"><a href="https://attack.mitre.org/techniques/T1567/" target="_blank">T1567</a> Exfiltration Over Web Service</td><td>Exfiltration</td><td>Steals data for double extortion prior to encryption</td><td>Alert on anomalous outbound transfers; block unsanctioned file-sharing</td></tr>
+</tbody>
+</table>
+</div>
+<div class="attack-nav-link" style="margin:12px 0 4px;padding:10px 14px;border-left:3px solid var(--gray-600);font-size:13px;line-height:1.5;">
+<strong>Full technique matrix (external):</strong> <a href="https://mitre-attack.github.io/attack-navigator/#layerURL=https://www.ransomware.live/attack-navigator/qilin" rel="noopener" target="_blank">Open the interactive MITRE ATT&amp;CK Navigator layer for Qilin</a>. Built and maintained by ransomware.live from its TTP matrix; opens on MITRE's Navigator site. Use it for techniques only: MITRE group records can merge operator and affiliate identities, and this project does not import them as an authority on organization.
         </div>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Outbound Lineage: The Gentlemen Splinter (July 2025)</div>
-        <div class="conf conf-credible">Credible: multi-vendor consensus (Halcyon, IBM X-Force, Ransom-ISAC, Unit 42, SOCRadar)</div>
-        <p>Qilin has no confirmed predecessor, but it now has a confirmed descendant. The operator behind the handles hastalamuerte and zeta88 ran a high-volume Qilin affiliate crew known as <strong>ArmCorp</strong>, posting a dozen-plus victims under Qilin's banner in mid-2025. On 2 July 2025 hastalamuerte filed a public arbitration complaint on the RAMP forum alleging Qilin withheld roughly $48,000 in commission and deleted the negotiation Tox history. The first sample of <a href="thegentlemen.html">The Gentlemen</a> ransomware appeared on VirusTotal on 17 July 2025 with its leak-site URL already hardcoded, so the departure was premeditated and the dispute was the public break, not the cause. The Gentlemen launched with a 90/10 affiliate split explicitly positioned against Qilin's 80/85 model, and by 2026 was Qilin's only volume peer. In June 2026 Krebs identified the operator as Alexander Andreevich Yapaev of Izhevsk, Russia (CREDIBLE, single-outlet). This is a splinter, not a rebrand: Qilin continued operating at scale throughout, and the two are organizationally distinct. [SP1] [SR1] [H1]</p>
-        <p>Ecosystem note: RAMP, the forum that arbitrated the dispute, went dark in early 2026 (184 days offline as of July 2026). The venue through which Qilin's affiliate disputes were publicly mediated no longer exists, removing one visible pressure valve for affiliate grievances.</p>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Vendor Designation Disambiguation</div>
-        <p>Qilin has no confirmed parent-organization designation comparable to Wizard Spider (CrowdStrike) or Gold Ulrick (Secureworks) for Conti. Vendors that have published formal designations for Qilin itself include SentinelOne, Group-IB, Check Point, KELA, Blackpoint Cyber, Darktrace, FortiGuard Labs, and Palo Alto Unit 42, whose Spikey Scorpius codename for Qilin was in published use by July 2026. CrowdStrike, Mandiant, and Secureworks have not confirmed public group-specific designations for Qilin as of September 2026, though detailed profiles may exist behind paywalls. [4] [11] [10] [12] [5] [U1]</p>
-      </div>
-    </section>
-
-    <!-- SECTION 3: OPERATIONS -->
-    <section class="section" id="operations">
-      <div class="section-header">
-        <span class="section-num">03</span>
-        <h2 class="section-title">Operational Model</h2>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">RaaS Structure</div>
-        <p>Qilin operates as a Ransomware-as-a-Service platform. Core operators maintain the payload, affiliate panel, negotiation infrastructure, and data leak site. Affiliates conduct intrusions, exfiltration, and encryption, then share revenue with the platform. [9] [10] [11] [12] [5]</p>
-        <p>Affiliate recruitment occurs on Russian-language cybercrime forums. The platform is assessed as affiliate-friendly: Blackpoint Cyber reports affiliates retain <strong>80% of ransoms below $3 million</strong> and <strong>85% for ransoms above $3 million</strong>, with the core team retaining the remainder. This split was at the high end of documented RaaS norms until The Gentlemen, founded by Qilin's former ArmCorp affiliate crew, undercut it with a 90/10 affiliate-favoring split and affiliate-owned wallets. Halcyon assesses that this differential drove measurable affiliate migration in mid-2026, and Qilin's June-July 2026 volume dip coincided with The Gentlemen's peak; Qilin's August 2026 record month indicates the platform retained or replaced enough affiliate capacity to absorb the pressure. [5] [H1]</p>
-        <p>In Q2 2024, Microsoft (Threat Intelligence) attributed Octo Tempest / Scattered Spider as a Qilin affiliate, representing a significant escalation: Scattered Spider brings sophisticated social engineering and cloud environment capabilities to Qilin's payload. [Credible - Microsoft attribution; no corroborating independent confirmation in open sources as of research date]</p>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Extortion Mechanics</div>
-        <ul class="content-list">
-          <li><strong>Double extortion (standard):</strong> Data exfiltrated prior to encryption creates two independent leverage points. All Qilin incidents involve both components. [2] [10] [4] [11] [12] [5]</li>
-          <li><strong>Triple extortion (documented, not systematic):</strong> Qilin has threatened to contact customers, regulators, and media to amplify reputational damage. Not documented as a formalized "phase" but present in multiple incident accounts. [6] [14]</li>
-          <li><strong>Teaser-to-full-dump progression:</strong> DLS publications begin with sample data, escalating to full dataset publication if negotiations fail. Claimed exfiltration volumes include 550 GB (The Big Issue parent company) and 400 GB (Synnovis). [6] [B1]</li>
-          <li><strong>Countdown timers:</strong> DLS posts include deadlines that, when missed, trigger ransom increases or accelerated publication. [6]</li>
-        </ul>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Negotiation Behavior</div>
-        <p>Negotiations are conducted through a Tor-hosted victim negotiation portal, accessed via a unique URL in the ransom note. Initial demands for large enterprise targets reach into the millions. Negotiators and incident responders report reductions of 30-50% or more during active negotiations, though hard statistics are sparse. Qilin communication is professional and coercive, emphasizing data control leverage. [13] [14] [5]</p>
-        <p>Some affiliate-dependent variation in victim communication has been documented, with TOX/email handles appearing in ransom notes alongside Tor portal references depending on the affiliate. [5] [13]</p>
-      </div>
-    </section>
-
-    <!-- SECTION 4: TECHNICAL -->
-    <section class="section" id="technical">
-      <div class="section-header">
-        <span class="section-num">04</span>
-        <h2 class="section-title">Technical Capabilities</h2>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Payload Evolution</div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Generation</th><th>Language</th><th>Platforms</th><th>Period</th><th>Notes</th></tr></thead>
-            <tbody>
-              <tr><td>Agenda v1</td><td>Go (Golang)</td><td>Windows</td><td>2022</td><td>Initial release; per-victim config, service killing</td></tr>
-              <tr><td>Agenda/Qilin v2</td><td>Go (Golang)</td><td>Windows, Linux/ESXi</td><td>2022-2023</td><td>Cross-platform expansion; ESXi targeting added</td></tr>
-              <tr><td>Qilin Rust</td><td>Rust</td><td>Windows, Linux/ESXi</td><td>2023-present</td><td>Full Rust rewrite; improved evasion, speed, cross-platform capability</td></tr>
-            </tbody>
-          </table>
+<p style="font-size:12px;color:var(--gray-600);">Curated for detection and hardening value; not an exhaustive mapping.</p>
+</div>
+<div class="subsection">
+<div class="subsection-title">Linked Advisories</div>
+<div class="conf-block credible"><strong>Coverage note:</strong> No dedicated CISA or FBI advisory names Qilin as of September 2026, despite Qilin becoming a top SLTT threat in 2025 (per CIS/MS-ISAC) and the global volume leader through 2026. Mappings above are Credible, drawn from MS-ISAC reporting and vendor analysis. Expect a government advisory if current victim volume persists.</div>
+</div>
+<div class="subsection">
+<div class="subsection-title">Top Defensive Priorities</div>
+<div class="callout callout-info">
+<strong>If you do only five things:</strong> (1) patch KEV-listed edge and VPN CVEs, (2) enforce phishing-resistant MFA everywhere, (3) protect LSASS and enable vulnerable-driver blocklists, (4) harden and segment VMware ESXi, and (5) keep immutable offline backups with tested restores.
         </div>
-        <p>No public universal decryptor exists for any Qilin/Agenda variant as of September 2026. The No More Ransom portal does not list a Qilin decryptor. Case-by-case recovery via backup restoration or operational mistake exploitation is documented but not indicative of a cryptographic flaw. [7] [4] [13]</p>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Initial Access Vectors</div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Vector</th><th>Confidence</th><th>Notes</th></tr></thead>
-            <tbody>
-              <tr><td>Phishing / malicious attachments</td><td>CONFIRMED (multi-source)</td><td>Broadly documented across Qilin affiliate campaigns [3] [5] [14]</td></tr>
-              <tr><td>Compromised VPN / RDP credentials (no MFA)</td><td>CONFIRMED (multi-source)</td><td>Dominant vector per Sophos incident response (July 2024) [14] [5]</td></tr>
-              <tr><td>CVE-2024-21762 (FortiOS SSL VPN RCE)</td><td>CONFIRMED</td><td>CVSS 9.6; actively exploited by Qilin affiliates per CIS-ISG reporting [CIS1]</td></tr>
-              <tr><td>CVE-2024-55591 (FortiOS auth bypass)</td><td>CONFIRMED</td><td>Exploited alongside CVE-2024-21762 [CIS1]</td></tr>
-              <tr><td>CVE-2025-31324 (SAP NetWeaver Visual Composer RCE)</td><td>CREDIBLE</td><td>CVSS 10.0; Qilin-linked actors exploited this vulnerability weeks before public disclosure per OP Innovate investigation [OP1]</td></tr>
-              <tr><td>Backup service and web application vulnerabilities</td><td>CREDIBLE (multi-source)</td><td>ESXi management interfaces frequently cited [5] [3] [14]</td></tr>
-              <tr><td>NETXLOADER (loader delivery)</td><td>CONFIRMED</td><td>Trend Micro (Nov 2024): .NET loader protected with .NET Reactor 6, JIT hooking, deployed with SmokeLoader to stage Qilin payload [TM1] [5]</td></tr>
-            </tbody>
-          </table>
+</div>
+</section><section class="section" id="financial">
+<div class="section-header">
+<span class="section-num">06</span>
+<h2 class="section-title">Financial Infrastructure</h2>
+</div>
+<div class="subsection">
+<div class="subsection-title">Payment Model</div>
+<p>Qilin demands ransoms in <strong>Bitcoin</strong>, the dominant cryptocurrency in its observed ransom notes. Per-incident unique Bitcoin addresses are used, directing funds to victim-specific wallets before aggregation. Some affiliate flexibility in accepting alternative cryptocurrencies has been suggested in incident reporting but is not systematically documented. [13] [5]</p>
+</div>
+<div class="subsection">
+<div class="subsection-title">On-Chain Forensics: Intelligence Gap</div>
+<div class="callout callout-warning">
+<strong>Intelligence Gap:</strong> As of September 2026, no dedicated public blockchain forensics report from TRM Labs, Chainalysis, or Elliptic specifically profiling Qilin's wallet infrastructure or laundering flows has been identified. Unlike older groups (Conti, Ryuk), Qilin has not yet been the subject of a major public on-chain attribution campaign. This gap likely reflects (1) that investigations are ongoing in private threat intelligence channels, and (2) that Qilin's relatively shorter operational history has not yet generated the on-chain density required for public-facing attribution at the wallet cluster level. No OFAC-designated wallets tied to Qilin have been published.
         </div>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Notable Technique: Chrome Credential Harvesting via GPO (August 2024)</div>
-        <div class="callout callout-alert">
-          <strong>Distinctive TTP:</strong> In a July 2024 incident analyzed by Sophos, Qilin affiliates deployed a GPO-based PowerShell script on the victim's domain controller that harvested credentials stored in Google Chrome across all domain-connected machines at logon. Because the GPO applied domain-wide, every device a user logged into during the compromise period was subject to credential collection. This technique extends Qilin's data theft capability far beyond the target organization's own systems -- enabling downstream attacks against financial accounts, cloud services, and third-party platforms. [S1]
+</div>
+<div class="subsection">
+<div class="subsection-title">Assessed Laundering Methodology</div>
+<div class="phase-list">
+<div class="phase-item">
+<div class="phase-num">1</div>
+<div class="phase-body">
+<div class="phase-title">Collection via Per-Victim Wallets</div>
+<div class="phase-desc">Unique Bitcoin addresses per incident. Ransom payment directed to affiliate-controlled or platform-assigned wallet before split. [ANALYST INFERENCE from standard RaaS mechanics and general Qilin reporting]</div>
+</div>
+</div>
+<div class="phase-item">
+<div class="phase-num">2</div>
+<div class="phase-body">
+<div class="phase-title">Layering via Intermediate Wallets and Peeling Chains</div>
+<div class="phase-desc">Consistent with observed Russian-language RaaS laundering patterns. Funds moved through multiple intermediate addresses before reaching aggregation points. [CREDIBLE -- inferred from ecosystem norms; Qilin-specific chain not publicly documented]</div>
+</div>
+</div>
+<div class="phase-item">
+<div class="phase-num">3</div>
+<div class="phase-body">
+<div class="phase-title">Mixer / High-Risk Exchange Use</div>
+<div class="phase-desc">Russian-language RaaS operations commonly use mixers, tumblers, and loosely regulated or sanctions-adjacent exchanges. Qilin-specific mixer use is not confirmed in open-source reporting; application of ecosystem pattern is ANALYST INFERENCE. Adaptation to mixer takedowns (Tornado Cash, Sinbad) has been noted in general reporting on the ecosystem. [5] [13]</div>
+</div>
+</div>
+<div class="phase-item">
+<div class="phase-num">4</div>
+<div class="phase-body">
+<div class="phase-title">OTC Broker / Fiat Conversion</div>
+<div class="phase-desc">Final-stage conversion to fiat via OTC brokers operating in CIS jurisdictions is consistent with the broader ecosystem. No Qilin-specific OTC broker has been named in open-source reporting. [ANALYST INFERENCE]</div>
+</div>
+</div>
+</div>
+</div>
+<div class="subsection">
+<div class="subsection-title">Revenue Estimates</div>
+<p>No aggregate revenue figure for Qilin has been confirmed in open-source reporting. Given documented victim volume (~958 in 2025), enterprise targeting profile, and typical RaaS ransom magnitudes in the hundreds of thousands to millions of dollars, Qilin is assessed in the upper tier of contemporary RaaS operations by revenue generation. This is an <strong>ANALYST INFERENCE</strong> based on volume and targeting profile, not a confirmed figure.</p>
+</div>
+</section><section class="section" id="victims">
+<div class="section-header">
+<span class="section-num">07</span>
+<h2 class="section-title">Victim Profile and Targeting</h2>
+</div>
+<div class="metric-grid">
+<div class="metric-card highlight">
+<div class="metric-label">2025 Claimed Victims</div>
+<div class="metric-val">~958</div>
+<div class="metric-note">Approx. 30% more than Akira (717) in 2025</div>
+</div>
+<div class="metric-card highlight">
+<div class="metric-label">April 2025 (Peak Month)</div>
+<div class="metric-val">72</div>
+<div class="metric-note">Group-IB; #1 globally that month</div>
+</div>
+<div class="metric-card">
+<div class="metric-label">Q2 2025 SLTT Share</div>
+<div class="metric-val">24%</div>
+<div class="metric-note">Up from 9% in Q1 2025 (MS-ISAC)</div>
+</div>
+<div class="metric-card">
+<div class="metric-label">U.S. SLTT Incidents</div>
+<div class="metric-val">29</div>
+<div class="metric-note">Dec 2023 to Jun 30, 2025 (MS-ISAC)</div>
+</div>
+<div class="metric-card highlight">
+<div class="metric-label">2026 YTD Claimed Victims</div>
+<div class="metric-val">893</div>
+<div class="metric-note">Breachsense, through Aug 2026; #1 globally, ahead of The Gentlemen (675)</div>
+</div>
+<div class="metric-card highlight">
+<div class="metric-label">August 2026 (Record Month)</div>
+<div class="metric-val">161</div>
+<div class="metric-note">Internal collection (157 Breachsense); previous peak 131 in Mar 2026</div>
+</div>
+</div>
+<div class="subsection" style="margin-top:24px">
+<div class="subsection-title">Sector Targeting</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Sector</th><th>Assessed Priority</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Healthcare / Medical</td><td>HIGH -- primary target</td><td>Multiple hospital and health system incidents in 2024-2026; Synnovis attack most consequential [3] [7] [5]</td></tr>
+<tr><td>Education</td><td>HIGH</td><td>Universities and K-12 documented [2] [5] [1]</td></tr>
+<tr><td>Manufacturing / Industrial</td><td>HIGH</td><td>Including industrial supply chains [11] [5] [1] [2]</td></tr>
+<tr><td>Media / Publishing</td><td>MODERATE-HIGH</td><td>The Big Issue parent, Lee Enterprises [6] [8]</td></tr>
+<tr><td>Local Government / Public Services</td><td>MODERATE-HIGH</td><td>SLTT incidents rising sharply in 2025 [7] [5] [3]</td></tr>
+<tr><td>Real Estate / Construction</td><td>MODERATE</td><td>Documented in early reporting [1] [2]</td></tr>
+<tr><td>Technology / Financial / Telecom</td><td>MODERATE</td><td>Expanded targeting in 2025 per Trend Micro [TM1]</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="subsection">
+<div class="subsection-title">Geographic Distribution</div>
+<p>Qilin targets organizations across North America, Europe, and Latin America, with consistent reporting of U.S. dominance. SOCRadar specifically identifies the U.S., Brazil, and Argentina as primary target countries. UK-based organizations have been disproportionately represented in high-profile incidents (Synnovis, The Big Issue parent). No CIS-region victims documented. [2] [3] [6] [7] [8]</p>
+</div>
+<div class="subsection">
+<div class="subsection-title">Notable Named Victims</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Victim</th><th>Sector</th><th>Date</th><th>Impact</th></tr></thead>
+<tbody>
+<tr><td><strong>Synnovis (UK)</strong></td><td>Healthcare / Pathology</td><td>June 3, 2024</td><td>400 GB leaked; 7 London NHS hospitals affected; 10,000+ appointments/procedures cancelled; 300M+ patient interactions exposed; patient death cited as contributing factor; no ransom paid; 18-month investigation concluded Nov 2025 [B1] [B2] [B3]</td></tr>
+<tr><td><strong>Lee Enterprises (US)</strong></td><td>Media / Publishing</td><td>February 3, 2025</td><td>350 GB claimed; 39,779 individuals notified; 72 newspapers disrupted; SEC material impact filing; Social Security numbers among compromised data [8] [LE1]</td></tr>
+<tr><td><strong>The Big Issue parent (UK)</strong></td><td>Media / Publishing</td><td>2024</td><td>550 GB claimed; confidential files leaked on DLS [6]</td></tr>
+<tr><td><strong>US Bureau of Alcohol, Tobacco, Firearms and Explosives (ATF)</strong></td><td>Federal Law Enforcement</td><td>August 26, 2026</td><td>Posted to the DLS 26 Aug with no proof pack; ATF confirmed a "major incident" on a standalone system the same day without attributing it. After a 72-hour countdown Qilin published roughly 6.3GB including investigation target names, phone numbers, IP addresses, iCloud data and Cellebrite phone dumps. CONFIRMED incident and publication; claim-to-incident attribution CREDIBLE, not agency-confirmed. First publication of a US federal LE agency's case files by this group [ATF1] [ATF2]</td></tr>
+<tr><td>Multiple unnamed hospitals / health systems</td><td>Healthcare</td><td>2024-2026</td><td>Rust-based attacks; multiple healthcare advisories issued [3] [7]</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout callout-alert">
+<strong>ATF significance (August 2026):</strong> Publishing a federal law enforcement agency's investigation files, including apparent target and device-extraction data, is a categorical escalation beyond Qilin's SLTT and healthcare record and a direct test of the safe-harbor calculus: it invites exactly the kind of concentrated federal response that groups avoiding CIS targets otherwise sidestep. Reporting frames ATF as the third US federal law enforcement agency incident within six months, after FBI and DHS (CREDIBLE, single-source framing). The group's first known arrest was made public in October 2026, but it came from a separate German case that began in 2024. [L2] [ANALYST INFERENCE on the escalation reading]
         </div>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Post-Exploitation Kill Chain</div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Phase</th><th>Observed Tools / Techniques</th></tr></thead>
-            <tbody>
-              <tr><td>Persistence</td><td>Additional admin account creation, web shells, RDP/VPN config modification [13] [14] [5]</td></tr>
-              <tr><td>Lateral Movement</td><td>Stolen credentials, RDP, PsExec, WMIC, domain GPO for ransomware push [5] [13] [14]</td></tr>
-              <tr><td>Privilege Escalation</td><td>Domain controller access; Kerberoasting likely (ANALYST INFERENCE from toolset pattern)</td></tr>
-              <tr><td>Defense Evasion</td><td>Security tool disabling, backup and database service termination, Windows Safe Mode reboot before encryption [4] [13] [5]</td></tr>
-              <tr><td>C2 / Remote Access</td><td>Cobalt Strike, commercial RMM tools, built-in OS utilities (PowerShell, PsExec) [13] [14] [5]</td></tr>
-              <tr><td>Exfiltration</td><td>Volume-based (hundreds of GB claimed per incident); specific tools affiliate-dependent</td></tr>
-              <tr><td>Encryption</td><td>Hybrid symmetric/asymmetric (AES or ChaCha20 + RSA); multi-threaded; partial encryption for large files; per-victim configuration [4] [11] [13]</td></tr>
-              <tr><td>ESXi targeting</td><td>Linux variant terminates VMs before encrypting virtual disk files; esxcli use documented [4] [11] [5]</td></tr>
-            </tbody>
-          </table>
+<div class="callout callout-info">
+<strong>Synnovis significance:</strong> The June 2024 Synnovis attack is the most consequential publicly documented Qilin incident. It disrupted pathology services for King's College Hospital NHS Foundation Trust and Guy's and St Thomas' NHS Foundation Trust, among others. Blood transfusion and testing services were severely degraded. A coroner cited the attack as a contributing factor in a patient death at King's College Hospital. Synnovis did not pay the ransom. The 18-month forensic investigation reflects the complexity of the breach scope across NHS supply-chain data.
         </div>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">CIS Exclusion Behavior</div>
-        <div class="conf conf-credible">Credible -- medium confidence; inferred from absence and binary analysis</div>
-        <p>Qilin is assessed to exclude CIS-region targets. Binary analysis documents locale and language checks (Russian keyboard/language settings). No CIS-region organization has been publicly documented as a Qilin victim across three-plus years of operation. This pattern is consistent with Russian-language RaaS operating norms and the safe-harbor dynamic observed across the broader ecosystem. Direct sample-level CIS exclusion code is less consistently described in public write-ups than the behavioral pattern warrants. [13] [5]</p>
-      </div>
-    </section>
-
-    <!-- SECTION 5: DEFENSIVE MAPPING -->
-    <section class="section" id="defensive">
-      <div class="section-header">
-        <span class="section-num">05</span>
-        <h2 class="section-title">Defensive Mapping</h2>
-      </div>
-
-      <p>This section translates reporting into defender action items. No dedicated CISA advisory as of September 2026. Sourced from CIS (MS-ISAC) SLTT reporting and vendor analysis (CyberAngel, Cybereason). Qilin is a Rust/Go RaaS that absorbed many former RansomHub affiliates in 2025; confidence is Credible. Rows are rated <strong>Credible</strong> based on source. Techniques reflect documented tradecraft; no single intrusion uses all of them.</p>
-
-      <div class="subsection">
-        <div class="subsection-title">MITRE ATT&amp;CK Techniques: Priority Set</div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Technique</th><th>Tactic</th><th>Usage</th><th>Defender Action</th></tr></thead>
-            <tbody>
-              <tr><td class="mono"><a href="https://attack.mitre.org/techniques/T1190/" target="_blank">T1190</a> Exploit Public-Facing Application</td><td>Initial Access</td><td>Exploits exposed applications and VPN appliances</td><td>Patch KEV-listed edge and VPN CVEs; remove management interfaces from the internet</td></tr>
-              <tr><td class="mono"><a href="https://attack.mitre.org/techniques/T1566/" target="_blank">T1566</a> Phishing</td><td>Initial Access</td><td>Phishing for credentials and payload delivery</td><td>Phishing-resistant MFA; user reporting; external email banners</td></tr>
-              <tr><td class="mono"><a href="https://attack.mitre.org/techniques/T1078/" target="_blank">T1078</a> Valid Accounts</td><td>Initial Access</td><td>Uses purchased and harvested credentials</td><td>Enforce MFA on all remote access; alert on anomalous logins</td></tr>
-              <tr><td class="mono"><a href="https://attack.mitre.org/techniques/T1003/001/" target="_blank">T1003.001</a> OS Credential Dumping: LSASS Memory</td><td>Credential Access</td><td>Dumps LSASS for privilege escalation</td><td>Enable LSASS protection (PPL/Credential Guard); alert on dumping</td></tr>
-              <tr><td class="mono"><a href="https://attack.mitre.org/techniques/T1562/001/" target="_blank">T1562.001</a> Impair Defenses</td><td>Defense Evasion</td><td>Disables EDR/AV, including bring-your-own-vulnerable-driver techniques</td><td>Tamper-protect endpoint agents; enable vulnerable-driver blocklists</td></tr>
-              <tr><td class="mono"><a href="https://attack.mitre.org/techniques/T1490/" target="_blank">T1490</a> Inhibit System Recovery</td><td>Impact</td><td>Deletes shadow copies before encryption</td><td>Alert on shadow-copy deletion; keep immutable offline backups</td></tr>
-              <tr><td class="mono"><a href="https://attack.mitre.org/techniques/T1486/" target="_blank">T1486</a> Data Encrypted for Impact</td><td>Impact</td><td>Rust and Go encryptors targeting Windows, Linux, and VMware ESXi</td><td>Harden ESXi; deploy EDR ransomware-behavior detection; segment to contain spread</td></tr>
-              <tr><td class="mono"><a href="https://attack.mitre.org/techniques/T1567/" target="_blank">T1567</a> Exfiltration Over Web Service</td><td>Exfiltration</td><td>Steals data for double extortion prior to encryption</td><td>Alert on anomalous outbound transfers; block unsanctioned file-sharing</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="attack-nav-link" style="margin:12px 0 4px;padding:10px 14px;border-left:3px solid var(--gray-600);font-size:13px;line-height:1.5;">
-          <strong>Full technique matrix (external):</strong> <a href="https://mitre-attack.github.io/attack-navigator/#layerURL=https://www.ransomware.live/attack-navigator/qilin" target="_blank" rel="noopener">Open the interactive MITRE ATT&amp;CK Navigator layer for Qilin</a>. Built and maintained by ransomware.live from its TTP matrix; opens on MITRE's Navigator site. Use it for techniques only: MITRE group records can merge operator and affiliate identities, and this project does not import them as an authority on organization.
-        </div>
-        <p style="font-size:12px;color:var(--gray-600);">Curated for detection and hardening value; not an exhaustive mapping.</p>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Linked Advisories</div>
-        <div class="conf-block credible"><strong>Coverage note:</strong> No dedicated CISA or FBI advisory names Qilin as of September 2026, despite Qilin becoming a top SLTT threat in 2025 (per CIS/MS-ISAC) and the global volume leader through 2026. Mappings above are Credible, drawn from MS-ISAC reporting and vendor analysis. Expect a government advisory if current victim volume persists.</div>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Top Defensive Priorities</div>
-        <div class="callout callout-info">
-          <strong>If you do only five things:</strong> (1) patch KEV-listed edge and VPN CVEs, (2) enforce phishing-resistant MFA everywhere, (3) protect LSASS and enable vulnerable-driver blocklists, (4) harden and segment VMware ESXi, and (5) keep immutable offline backups with tested restores.
-        </div>
-      </div>
-    </section>
-
-
-    <!-- SECTION 5: FINANCIAL -->
-    <section class="section" id="financial">
-      <div class="section-header">
-        <span class="section-num">06</span>
-        <h2 class="section-title">Financial Infrastructure</h2>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Payment Model</div>
-        <p>Qilin demands ransoms in <strong>Bitcoin</strong>, the dominant cryptocurrency in its observed ransom notes. Per-incident unique Bitcoin addresses are used, directing funds to victim-specific wallets before aggregation. Some affiliate flexibility in accepting alternative cryptocurrencies has been suggested in incident reporting but is not systematically documented. [13] [5]</p>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">On-Chain Forensics: Intelligence Gap</div>
-        <div class="callout callout-warning">
-          <strong>Intelligence Gap:</strong> As of September 2026, no dedicated public blockchain forensics report from TRM Labs, Chainalysis, or Elliptic specifically profiling Qilin's wallet infrastructure or laundering flows has been identified. Unlike older groups (Conti, Ryuk), Qilin has not yet been the subject of a major public on-chain attribution campaign. This gap likely reflects (1) that investigations are ongoing in private threat intelligence channels, and (2) that Qilin's relatively shorter operational history has not yet generated the on-chain density required for public-facing attribution at the wallet cluster level. No OFAC-designated wallets tied to Qilin have been published.
-        </div>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Assessed Laundering Methodology</div>
-        <div class="phase-list">
-          <div class="phase-item">
-            <div class="phase-num">1</div>
-            <div class="phase-body">
-              <div class="phase-title">Collection via Per-Victim Wallets</div>
-              <div class="phase-desc">Unique Bitcoin addresses per incident. Ransom payment directed to affiliate-controlled or platform-assigned wallet before split. [ANALYST INFERENCE from standard RaaS mechanics and general Qilin reporting]</div>
-            </div>
-          </div>
-          <div class="phase-item">
-            <div class="phase-num">2</div>
-            <div class="phase-body">
-              <div class="phase-title">Layering via Intermediate Wallets and Peeling Chains</div>
-              <div class="phase-desc">Consistent with observed Russian-language RaaS laundering patterns. Funds moved through multiple intermediate addresses before reaching aggregation points. [CREDIBLE -- inferred from ecosystem norms; Qilin-specific chain not publicly documented]</div>
-            </div>
-          </div>
-          <div class="phase-item">
-            <div class="phase-num">3</div>
-            <div class="phase-body">
-              <div class="phase-title">Mixer / High-Risk Exchange Use</div>
-              <div class="phase-desc">Russian-language RaaS operations commonly use mixers, tumblers, and loosely regulated or sanctions-adjacent exchanges. Qilin-specific mixer use is not confirmed in open-source reporting; application of ecosystem pattern is ANALYST INFERENCE. Adaptation to mixer takedowns (Tornado Cash, Sinbad) has been noted in general reporting on the ecosystem. [5] [13]</div>
-            </div>
-          </div>
-          <div class="phase-item">
-            <div class="phase-num">4</div>
-            <div class="phase-body">
-              <div class="phase-title">OTC Broker / Fiat Conversion</div>
-              <div class="phase-desc">Final-stage conversion to fiat via OTC brokers operating in CIS jurisdictions is consistent with the broader ecosystem. No Qilin-specific OTC broker has been named in open-source reporting. [ANALYST INFERENCE]</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Revenue Estimates</div>
-        <p>No aggregate revenue figure for Qilin has been confirmed in open-source reporting. Given documented victim volume (~958 in 2025), enterprise targeting profile, and typical RaaS ransom magnitudes in the hundreds of thousands to millions of dollars, Qilin is assessed in the upper tier of contemporary RaaS operations by revenue generation. This is an <strong>ANALYST INFERENCE</strong> based on volume and targeting profile, not a confirmed figure.</p>
-      </div>
-    </section>
-
-    <!-- SECTION 6: VICTIMS -->
-    <section class="section" id="victims">
-      <div class="section-header">
-        <span class="section-num">07</span>
-        <h2 class="section-title">Victim Profile and Targeting</h2>
-      </div>
-
-      <div class="metric-grid">
-        <div class="metric-card highlight">
-          <div class="metric-label">2025 Claimed Victims</div>
-          <div class="metric-val">~958</div>
-          <div class="metric-note">Approx. 30% more than Akira (717) in 2025</div>
-        </div>
-        <div class="metric-card highlight">
-          <div class="metric-label">April 2025 (Peak Month)</div>
-          <div class="metric-val">72</div>
-          <div class="metric-note">Group-IB; #1 globally that month</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-label">Q2 2025 SLTT Share</div>
-          <div class="metric-val">24%</div>
-          <div class="metric-note">Up from 9% in Q1 2025 (MS-ISAC)</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-label">U.S. SLTT Incidents</div>
-          <div class="metric-val">29</div>
-          <div class="metric-note">Dec 2023 to Jun 30, 2025 (MS-ISAC)</div>
-        </div>
-        <div class="metric-card highlight">
-          <div class="metric-label">2026 YTD Claimed Victims</div>
-          <div class="metric-val">893</div>
-          <div class="metric-note">Breachsense, through Aug 2026; #1 globally, ahead of The Gentlemen (675)</div>
-        </div>
-        <div class="metric-card highlight">
-          <div class="metric-label">August 2026 (Record Month)</div>
-          <div class="metric-val">161</div>
-          <div class="metric-note">Internal collection (157 Breachsense); previous peak 131 in Mar 2026</div>
-        </div>
-      </div>
-
-      <div class="subsection" style="margin-top:24px">
-        <div class="subsection-title">Sector Targeting</div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Sector</th><th>Assessed Priority</th><th>Notes</th></tr></thead>
-            <tbody>
-              <tr><td>Healthcare / Medical</td><td>HIGH -- primary target</td><td>Multiple hospital and health system incidents in 2024-2026; Synnovis attack most consequential [3] [7] [5]</td></tr>
-              <tr><td>Education</td><td>HIGH</td><td>Universities and K-12 documented [2] [5] [1]</td></tr>
-              <tr><td>Manufacturing / Industrial</td><td>HIGH</td><td>Including industrial supply chains [11] [5] [1] [2]</td></tr>
-              <tr><td>Media / Publishing</td><td>MODERATE-HIGH</td><td>The Big Issue parent, Lee Enterprises [6] [8]</td></tr>
-              <tr><td>Local Government / Public Services</td><td>MODERATE-HIGH</td><td>SLTT incidents rising sharply in 2025 [7] [5] [3]</td></tr>
-              <tr><td>Real Estate / Construction</td><td>MODERATE</td><td>Documented in early reporting [1] [2]</td></tr>
-              <tr><td>Technology / Financial / Telecom</td><td>MODERATE</td><td>Expanded targeting in 2025 per Trend Micro [TM1]</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Geographic Distribution</div>
-        <p>Qilin targets organizations across North America, Europe, and Latin America, with consistent reporting of U.S. dominance. SOCRadar specifically identifies the U.S., Brazil, and Argentina as primary target countries. UK-based organizations have been disproportionately represented in high-profile incidents (Synnovis, The Big Issue parent). No CIS-region victims documented. [2] [3] [6] [7] [8]</p>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Notable Named Victims</div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Victim</th><th>Sector</th><th>Date</th><th>Impact</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Synnovis (UK)</strong></td><td>Healthcare / Pathology</td><td>June 3, 2024</td><td>400 GB leaked; 7 London NHS hospitals affected; 10,000+ appointments/procedures cancelled; 300M+ patient interactions exposed; patient death cited as contributing factor; no ransom paid; 18-month investigation concluded Nov 2025 [B1] [B2] [B3]</td></tr>
-              <tr><td><strong>Lee Enterprises (US)</strong></td><td>Media / Publishing</td><td>February 3, 2025</td><td>350 GB claimed; 39,779 individuals notified; 72 newspapers disrupted; SEC material impact filing; Social Security numbers among compromised data [8] [LE1]</td></tr>
-              <tr><td><strong>The Big Issue parent (UK)</strong></td><td>Media / Publishing</td><td>2024</td><td>550 GB claimed; confidential files leaked on DLS [6]</td></tr>
-              <tr><td><strong>US Bureau of Alcohol, Tobacco, Firearms and Explosives (ATF)</strong></td><td>Federal Law Enforcement</td><td>August 26, 2026</td><td>Posted to the DLS 26 Aug with no proof pack; ATF confirmed a "major incident" on a standalone system the same day without attributing it. After a 72-hour countdown Qilin published roughly 6.3GB including investigation target names, phone numbers, IP addresses, iCloud data and Cellebrite phone dumps. CONFIRMED incident and publication; claim-to-incident attribution CREDIBLE, not agency-confirmed. First publication of a US federal LE agency's case files by this group [ATF1] [ATF2]</td></tr>
-              <tr><td>Multiple unnamed hospitals / health systems</td><td>Healthcare</td><td>2024-2026</td><td>Rust-based attacks; multiple healthcare advisories issued [3] [7]</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="callout callout-alert">
-          <strong>ATF significance (August 2026):</strong> Publishing a federal law enforcement agency's investigation files, including apparent target and device-extraction data, is a categorical escalation beyond Qilin's SLTT and healthcare record and a direct test of the safe-harbor calculus: it invites exactly the kind of concentrated federal response that groups avoiding CIS targets otherwise sidestep. Reporting frames ATF as the third US federal law enforcement agency incident within six months, after FBI and DHS (CREDIBLE, single-source framing). The group's first known arrest was made public in October 2026, but it came from a separate German case that began in 2024. [L2] [ANALYST INFERENCE on the escalation reading]
-        </div>
-        <div class="callout callout-info">
-          <strong>Synnovis significance:</strong> The June 2024 Synnovis attack is the most consequential publicly documented Qilin incident. It disrupted pathology services for King's College Hospital NHS Foundation Trust and Guy's and St Thomas' NHS Foundation Trust, among others. Blood transfusion and testing services were severely degraded. A coroner cited the attack as a contributing factor in a patient death at King's College Hospital. Synnovis did not pay the ransom. The 18-month forensic investigation reflects the complexity of the breach scope across NHS supply-chain data.
-        </div>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Victim Selection Model</div>
-        <p>Qilin demonstrates <strong>positive selection</strong> for targets where operational disruption and data exposure create maximum leverage: critical infrastructure with low tolerance for downtime (healthcare), time-sensitive services (media/publishing), and organizations managing sensitive personal or financial data. The RaaS model creates heterogeneity in targeting -- more capable affiliates pursue enterprise targets while less sophisticated affiliates may target smaller organizations as collateral.</p>
-        <p><strong>Negative selection</strong> (CIS avoidance) is consistent with documented binary behavior and the absence of any CIS victim across the group's operational history.</p>
-      </div>
-    </section>
-
-    <!-- SECTION 7: LAW ENFORCEMENT -->
-    <section class="section" id="le">
-      <div class="section-header">
-        <span class="section-num">08</span>
-        <h2 class="section-title">Law Enforcement and Regulatory Response</h2>
-      </div>
-
-      <div id="enforcement-module"></div>
-      <script src="../scripts/enforcement-module.js" data-page="groups/qilin.html" defer></script>
-
-
-      <div class="subsection">
-        <div class="subsection-title">Arrests and Indictments</div>
-        <div class="conf conf-confirmed">Confirmed: one arrest made public, no public indictment as of December 2026</div>
-        <p>A 28-year-old Russian, described as a suspected core member, was arrested in Japan in May 2026 and handed to Germany. [L1] The case centers on a September 2024 attack on a German logistics company, with a ransom of about $165,000. Investigators say they were inside Qilin's systems for months. Authorities have not named him. [L2] Most reports date the handover to 2 October; one says June. [L3]</p>
-        <p>Qilin claims fell from about 140 in October to 80 in November. A link to the arrest is possible but unproven, because the group has swung this much before. [L5]</p>
-        <p>No U.S., UK, EU, or other public indictment has named any individual as a member of Qilin.</p>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Sanctions</div>
-        <div class="conf conf-confirmed">Confirmed: No OFAC designations as of December 2026</div>
-        <p>Neither "Qilin" nor "Agenda" appears in OFAC's Specially Designated Nationals list. No Qilin-linked wallet has been OFAC-designated in open-source data. This gap could change rapidly given the group's healthcare targeting profile and NHS-level impact. [13] [5]</p>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Infrastructure Seizures</div>
-        <p>Qilin's Tor-hosted data leak site and negotiation portal remain operational as of December 2026. No large-scale seizure of Qilin's core infrastructure has been publicly announced. Isolated sinkholing of affiliate-used C2 nodes is possible but not documented under the Qilin name. Across four-plus years of operation and five consecutive quarters at the top of the global volume table, enforcement against Qilin amounts to one publicly known arrest. [5] [L1]</p>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Advisories and Government Actions</div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Body</th><th>Action</th><th>Date</th><th>Notes</th></tr></thead>
-            <tbody>
-              <tr><td>MS-ISAC / CIS-ISG</td><td>Threat intelligence report: Qilin top SLTT threat</td><td>Q2 2025</td><td>Documented 29 U.S. SLTT incidents Dec 2023 to Jun 2025; 24% market share Q2 2025 [CIS1]</td></tr>
-              <tr><td>ECUCERT (Ecuador)</td><td>Technical advisory AL-2024-16</td><td>2024</td><td>Internal workings, configuration analysis, mitigation recommendations [13]</td></tr>
-              <tr><td>FBI / CISA</td><td>Joint advisory referencing NETXLOADER / Qilin affiliate activity</td><td>2025</td><td>Referenced in Blackpoint Cyber / Trend Micro reporting; dedicated #StopRansomware advisory for Qilin not confirmed in public CISA portal as of research date [5] [TM1]</td></tr>
-              <tr><td>UK NHS / NCSC</td><td>Sectoral alerts following Synnovis incident</td><td>2024</td><td>Patching, network segmentation, offline backup guidance issued to NHS supply chain [B1] [B2]</td></tr>
-              <tr><td>Healthcare ISACs (various)</td><td>Sectoral alerts</td><td>2024-2026</td><td>Qilin cited as top healthcare threat in multiple H-ISAC and MS-ISAC communications [7] [3]</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Decryptor Availability</div>
-        <p>No public universal decryptor for any Qilin or Agenda variant is available through the No More Ransom portal or any publicly disclosed vendor release as of September 2026. Recovery in documented incidents has relied on unaffected backups or, in isolated cases, operational mistakes by affiliates. No systemic cryptographic flaw has been publicly identified. [7] [4] [13]</p>
-      </div>
-    </section>
-
-    <!-- SECTION 8: ATTRIBUTION -->
-    <section class="section" id="attribution">
-      <div class="section-header">
-        <span class="section-num">09</span>
-        <h2 class="section-title">Attribution and State Nexus</h2>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Jurisdiction Assessment</div>
-        <div class="conf conf-credible">Credible: Russia / CIS-based criminal operation</div>
-        <p>Qilin is consistently assessed as a Russian-language, likely Russia-based or CIS-based criminal group. Supporting indicators: Russian-language forum recruitment and operator communications; CIS exclusion behavior across three-plus years of operation; SOCRadar, KELA, and Group-IB all formally characterize origin as Russian; Ecuador's ECUCERT advisory characterizes it as Russian-origin. [13] [12] [5]</p>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Named Individuals</div>
-        <p>The only named aliases associated with Qilin leadership in open-source reporting are <strong>"Haise"</strong> (RAMP forum, documented joining May 2022, Qilin advertisement February 2023) and <strong>"XORacle"</strong> (referenced only in the July 2025 fake Europol Telegram post). Europol confirmed the Telegram channel was not genuine. Neither alias has been attributed to a real-world identity in any public law enforcement action.</p>
-        <p>Confidence that "Haise" is a legitimate Qilin operator alias: <strong>CREDIBLE</strong> (documented forum record predating the fake Europol post). Confidence that real identity is known to open sources: <strong>LOW / NOT CONFIRMED</strong>.</p>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">State Nexus Assessment</div>
-        <div class="conf conf-confirmed">Confirmed: No evidence of Russian state direction, tasking, or formal nexus</div>
-        <div class="conf conf-inference" style="margin-left:0">Analyst Inference: De facto safe harbor consistent with Russian cybercrime ecosystem norms</div>
-        <p>No leaked communications, indictments, or credible technical reporting ties Qilin to FSB, SVR, GRU, or any other Russian state service. No evidence of overt intelligence collection on behalf of a state actor. No state-directed targeting has been documented.</p>
-        <p>The combination of CIS avoidance, Russian-language operation, and absence of domestic prosecution is consistent with a <strong>de facto safe harbor</strong> -- the expectation of non-prosecution in exchange for avoiding CIS targets -- that characterizes the broader Russian cybercrime ecosystem. This is an analytic inference about ecosystem dynamics, not a documented agreement. [5] [13] [12]</p>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Scattered Spider Affiliate Assessment</div>
-        <div class="conf conf-credible">Credible -- Microsoft attribution; not independently corroborated in open sources</div>
-        <p>Microsoft Threat Intelligence (mid-2024) reported that Octo Tempest, also known as Scattered Spider (CrowdStrike), had become a Qilin affiliate. Scattered Spider is a financially motivated, English-language threat group known for sophisticated social engineering, SIM-swapping, and cloud environment exploitation. Its adoption of Qilin as a payload represents a convergence of Western social engineering capability with Russian-language RaaS infrastructure. This affiliation does not indicate a state nexus but does materially expand the attacker population capable of deploying Qilin.</p>
-      </div>
-    </section>
-
-    <!-- SECTION 9: TRAJECTORY -->
-    <section class="section" id="trajectory">
-      <div class="section-header">
-        <span class="section-num">10</span>
-        <h2 class="section-title">Trajectory Assessment</h2>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Operational Stability Indicators</div>
-        <ul class="content-list">
-          <li>Continuous operation since July 2022 with no prolonged disappearance or disruption. [1] [3] [4] [11]</li>
-          <li>No leaked internal communications or fragmentation analogous to Conti's May 2022 collapse. The one visible affiliate dispute, the July 2025 RAMP arbitration filed by the ArmCorp crew, produced The Gentlemen splinter but did not destabilize Qilin's core: the platform kept operating at top-table volume throughout and posted its best month on record in August 2026. [4] [12] [5] [SR1]</li>
-          <li>Active payload development cycle: Go to Rust transition, NETXLOADER integration, Chrome credential GPO technique all represent non-trivial development investment. [TM1] [S1] [4]</li>
-          <li>Affiliate pool expansion: Scattered Spider adoption as an affiliate in 2024 demonstrates the group's attractiveness to sophisticated Western actors. [Microsoft]</li>
-        </ul>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Volume and Capability Trajectory</div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Period</th><th>Signal</th><th>Confidence</th></tr></thead>
-            <tbody>
-              <tr><td>2022-2023</td><td>Emergence and initial victim accumulation; Go-based payloads; moderate volume</td><td>CONFIRMED</td></tr>
-              <tr><td>2024</td><td>Rust payload deployment; Linux/ESXi targeting matured; Chrome GPO credential theft novel technique; Synnovis (NHS) attack largest impact incident; Scattered Spider affiliate affiliation</td><td>CONFIRMED</td></tr>
-              <tr><td>2025 (H1)</td><td>Became #1 ransomware by SLTT incident count; 72 victims in April alone; replaced RansomHub at top position; NETXLOADER / SmokeLoader integration documented</td><td>CONFIRMED</td></tr>
-              <tr><td>2025 (H2)</td><td>Continued high-volume healthcare and public sector targeting; ArmCorp affiliate crew departed July 2025 and founded The Gentlemen</td><td>CREDIBLE</td></tr>
-              <tr><td>2026 (Q1-Q2)</td><td>Global volume leader; internal peak of 131 in March; June-July dip (79 and 127) coincided with The Gentlemen's surge to the monthly top slot</td><td>CONFIRMED (internal collection + NCC Group)</td></tr>
-              <tr><td>2026 (Aug)</td><td>Best month on record: 161 victims (internal), 157 (Breachsense); retook first place, resolving the July position question as variance rather than structural loss. Two-leader pattern with The Gentlemen at roughly double all other groups holds since May 2026</td><td>CONFIRMED</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Connected Group Cluster</div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Relationship</th><th>Nature</th><th>Anchor Confidence</th><th>Extension Confidence</th></tr></thead>
-            <tbody>
-              <tr><td>Agenda = Qilin</td><td>Same operation, naming convergence</td><td>CONFIRMED (multi-vendor consensus; code, DLS, TTP continuity)</td><td>N/A -- same entity</td></tr>
-              <tr><td>Scattered Spider as affiliate</td><td>Affiliate affiliation</td><td>CREDIBLE (Microsoft Threat Intel)</td><td>Not independently corroborated in open sources</td></tr>
-              <tr><td>NETXLOADER ecosystem</td><td>Loader/IAB relationship</td><td>CONFIRMED (Trend Micro)</td><td>Broader loader network relationships not individually confirmed</td></tr>
-              <tr><td>Shared affiliates with Akira / LockBit</td><td>Affiliate overlap claims</td><td>CREDIBLE</td><td>Silent Push (Apr 2026) tracks one serial affiliate via Cobalt Strike watermarks across LockBit, Black Basta, Qilin, and The Gentlemen intrusions; personnel-level continuity, not organizational</td></tr>
-              <tr><td>The Gentlemen</td><td>Outbound splinter: former ArmCorp affiliate crew founded a competing RaaS after the July 2025 payment dispute</td><td>CREDIBLE (Halcyon, IBM, Ransom-ISAC, Unit 42, SOCRadar)</td><td>Distinct groups; now Qilin's only volume peer and its primary competitor for affiliates. See the outbound lineage subsection in Section 02</td></tr>
-              <tr><td>Direct rebrand of prior named group</td><td>Not assessed</td><td>LOW -- no evidence</td><td>N/A</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>No major vendor characterizes Qilin as a direct extension or rebrand of a prior named top-tier group. Mandiant and Recorded Future have not published a formal cluster assessment connecting Qilin to a specific parent organization as of September 2026 open-source research. [4] [11] [5] [1] [12]</p>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Rebranding Risk Assessment</div>
-        <p>Current signals do not suggest imminent rebranding. Qilin is at peak operational visibility and volume; conditions that historically precede rebranding (law enforcement attention, SLTT-level advisories) are present, and a suspected core member was arrested in 2026. No infrastructure has been seized and no rebrand has been seen since the arrest became public in October. [L1] The more live structural risk in 2026 is affiliate attrition rather than rebrand: the 90/10 split competitors led by The Gentlemen bid directly for Qilin's affiliate base, and the RAMP forum that once arbitrated its affiliate disputes no longer exists. August 2026's record month shows the platform absorbing that pressure so far. <strong>[ANALYST INFERENCE]</strong></p>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection-title">Key Intelligence Gaps</div>
-        <ul class="content-list">
-          <li>Real identities, locations, and organizational hierarchy of core operators and leading affiliates.</li>
-          <li>Dedicated on-chain wallet attribution from TRM Labs, Chainalysis, or Elliptic.</li>
-          <li>Any non-public law enforcement investigations or coordinated actions not yet disclosed.</li>
-          <li>Precise ransom demand distributions, negotiation reduction rates, and aggregate revenue figures.</li>
-          <li>Scope of any additional CVE exploitation chains beyond FortiOS and SAP NetWeaver vulnerabilities currently documented.</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- SECTION: RECENT REPORTING -->
-    <section class="section" id="recent-reporting">
-      <div class="section-header">
-        <span class="section-num"></span>
-        <h2 class="section-title">Recent Reporting <span class="live-badge" style="font-size:10px;vertical-align:middle;">LIVE</span></h2>
-      </div>
-      <p style="font-size:13px;color:var(--gray-600);margin-bottom:4px;">
+</div>
+<div class="subsection">
+<div class="subsection-title">Victim Selection Model</div>
+<p>Qilin demonstrates <strong>positive selection</strong> for targets where operational disruption and data exposure create maximum leverage: critical infrastructure with low tolerance for downtime (healthcare), time-sensitive services (media/publishing), and organizations managing sensitive personal or financial data. The RaaS model creates heterogeneity in targeting -- more capable affiliates pursue enterprise targets while less sophisticated affiliates may target smaller organizations as collateral.</p>
+<p><strong>Negative selection</strong> (CIS avoidance) is consistent with documented binary behavior and the absence of any CIS victim across the group's operational history.</p>
+</div>
+</section><section class="section" id="le">
+<div class="section-header">
+<span class="section-num">08</span>
+<h2 class="section-title">Law Enforcement and Regulatory Response</h2>
+</div>
+<div id="enforcement-module"></div>
+<script data-page="groups/qilin.html" defer="" src="../scripts/enforcement-module.js"></script>
+<div class="subsection">
+<div class="subsection-title">Arrests and Indictments</div>
+<div class="conf conf-confirmed">Confirmed: one arrest made public, no public indictment as of December 2026</div>
+<p>A 28-year-old Russian, described as a suspected core member, was arrested in Japan in May 2026 and handed to Germany. [L1] The case centers on a September 2024 attack on a German logistics company, with a ransom of about $165,000. Investigators say they were inside Qilin's systems for months. Authorities have not named him. [L2] Most reports date the handover to 2 October; one says June. [L3]</p>
+<p>Qilin claims fell from about 140 in October to 80 in November. A link to the arrest is possible but unproven, because the group has swung this much before. [L5]</p>
+<p>No U.S., UK, EU, or other public indictment has named any individual as a member of Qilin.</p>
+</div>
+<div class="subsection">
+<div class="subsection-title">Sanctions</div>
+<div class="conf conf-confirmed">Confirmed: No OFAC designations as of December 2026</div>
+<p>Neither "Qilin" nor "Agenda" appears in OFAC's Specially Designated Nationals list. No Qilin-linked wallet has been OFAC-designated in open-source data. This gap could change rapidly given the group's healthcare targeting profile and NHS-level impact. [13] [5]</p>
+</div>
+<div class="subsection">
+<div class="subsection-title">Infrastructure Seizures</div>
+<p>Qilin's Tor-hosted data leak site and negotiation portal remain operational as of December 2026. No large-scale seizure of Qilin's core infrastructure has been publicly announced. Isolated sinkholing of affiliate-used C2 nodes is possible but not documented under the Qilin name. Across four-plus years of operation and five consecutive quarters at the top of the global volume table, enforcement against Qilin amounts to one publicly known arrest. [5] [L1]</p>
+</div>
+<div class="subsection">
+<div class="subsection-title">Advisories and Government Actions</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Body</th><th>Action</th><th>Date</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>MS-ISAC / CIS-ISG</td><td>Threat intelligence report: Qilin top SLTT threat</td><td>Q2 2025</td><td>Documented 29 U.S. SLTT incidents Dec 2023 to Jun 2025; 24% market share Q2 2025 [CIS1]</td></tr>
+<tr><td>ECUCERT (Ecuador)</td><td>Technical advisory AL-2024-16</td><td>2024</td><td>Internal workings, configuration analysis, mitigation recommendations [13]</td></tr>
+<tr><td>FBI / CISA</td><td>Joint advisory referencing NETXLOADER / Qilin affiliate activity</td><td>2025</td><td>Referenced in Blackpoint Cyber / Trend Micro reporting; dedicated #StopRansomware advisory for Qilin not confirmed in public CISA portal as of research date [5] [TM1]</td></tr>
+<tr><td>UK NHS / NCSC</td><td>Sectoral alerts following Synnovis incident</td><td>2024</td><td>Patching, network segmentation, offline backup guidance issued to NHS supply chain [B1] [B2]</td></tr>
+<tr><td>Healthcare ISACs (various)</td><td>Sectoral alerts</td><td>2024-2026</td><td>Qilin cited as top healthcare threat in multiple H-ISAC and MS-ISAC communications [7] [3]</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="subsection">
+<div class="subsection-title">Decryptor Availability</div>
+<p>No public universal decryptor for any Qilin or Agenda variant is available through the No More Ransom portal or any publicly disclosed vendor release as of September 2026. Recovery in documented incidents has relied on unaffected backups or, in isolated cases, operational mistakes by affiliates. No systemic cryptographic flaw has been publicly identified. [7] [4] [13]</p>
+</div>
+</section><section class="section" id="attribution">
+<div class="section-header">
+<span class="section-num">09</span>
+<h2 class="section-title">Attribution and State Nexus</h2>
+</div>
+<div class="subsection">
+<div class="subsection-title">Jurisdiction Assessment</div>
+<div class="conf conf-credible">Credible: Russia / CIS-based criminal operation</div>
+<p>Qilin is consistently assessed as a Russian-language, likely Russia-based or CIS-based criminal group. Supporting indicators: Russian-language forum recruitment and operator communications; CIS exclusion behavior across three-plus years of operation; SOCRadar, KELA, and Group-IB all formally characterize origin as Russian; Ecuador's ECUCERT advisory characterizes it as Russian-origin. [13] [12] [5]</p>
+</div>
+<div class="subsection">
+<div class="subsection-title">Named Individuals</div>
+<p>The only named aliases associated with Qilin leadership in open-source reporting are <strong>"Haise"</strong> (RAMP forum, documented joining May 2022, Qilin advertisement February 2023) and <strong>"XORacle"</strong> (referenced only in the July 2025 fake Europol Telegram post). Europol confirmed the Telegram channel was not genuine. Neither alias has been attributed to a real-world identity in any public law enforcement action.</p>
+<p>Confidence that "Haise" is a legitimate Qilin operator alias: <strong>CREDIBLE</strong> (documented forum record predating the fake Europol post). Confidence that real identity is known to open sources: <strong>LOW / NOT CONFIRMED</strong>.</p>
+</div>
+<div class="subsection">
+<div class="subsection-title">State Nexus Assessment</div>
+<div class="conf conf-confirmed">Confirmed: No evidence of Russian state direction, tasking, or formal nexus</div>
+<div class="conf conf-inference" style="margin-left:0">Analyst Inference: De facto safe harbor consistent with Russian cybercrime ecosystem norms</div>
+<p>No leaked communications, indictments, or credible technical reporting ties Qilin to FSB, SVR, GRU, or any other Russian state service. No evidence of overt intelligence collection on behalf of a state actor. No state-directed targeting has been documented.</p>
+<p>The combination of CIS avoidance, Russian-language operation, and absence of domestic prosecution is consistent with a <strong>de facto safe harbor</strong> -- the expectation of non-prosecution in exchange for avoiding CIS targets -- that characterizes the broader Russian cybercrime ecosystem. This is an analytic inference about ecosystem dynamics, not a documented agreement. [5] [13] [12]</p>
+</div>
+<div class="subsection">
+<div class="subsection-title">Scattered Spider Affiliate Assessment</div>
+<div class="conf conf-credible">Credible -- Microsoft attribution; not independently corroborated in open sources</div>
+<p>Microsoft Threat Intelligence (mid-2024) reported that Octo Tempest, also known as Scattered Spider (CrowdStrike), had become a Qilin affiliate. Scattered Spider is a financially motivated, English-language threat group known for sophisticated social engineering, SIM-swapping, and cloud environment exploitation. Its adoption of Qilin as a payload represents a convergence of Western social engineering capability with Russian-language RaaS infrastructure. This affiliation does not indicate a state nexus but does materially expand the attacker population capable of deploying Qilin.</p>
+</div>
+</section><section class="section" id="trajectory">
+<div class="section-header">
+<span class="section-num">10</span>
+<h2 class="section-title">Trajectory Assessment</h2>
+</div>
+<div class="subsection">
+<div class="subsection-title">Operational Stability Indicators</div>
+<ul class="content-list">
+<li>Continuous operation since July 2022 with no prolonged disappearance or disruption. [1] [3] [4] [11]</li>
+<li>No leaked internal communications or fragmentation analogous to Conti's May 2022 collapse. The one visible affiliate dispute, the July 2025 RAMP arbitration filed by the ArmCorp crew, produced The Gentlemen splinter but did not destabilize Qilin's core: the platform kept operating at top-table volume throughout and posted its best month on record in August 2026. [4] [12] [5] [SR1]</li>
+<li>Active payload development cycle: Go to Rust transition, NETXLOADER integration, Chrome credential GPO technique all represent non-trivial development investment. [TM1] [S1] [4]</li>
+<li>Affiliate pool expansion: Scattered Spider adoption as an affiliate in 2024 demonstrates the group's attractiveness to sophisticated Western actors. [Microsoft]</li>
+</ul>
+</div>
+<div class="subsection">
+<div class="subsection-title">Volume and Capability Trajectory</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Period</th><th>Signal</th><th>Confidence</th></tr></thead>
+<tbody>
+<tr><td>2022-2023</td><td>Emergence and initial victim accumulation; Go-based payloads; moderate volume</td><td>CONFIRMED</td></tr>
+<tr><td>2024</td><td>Rust payload deployment; Linux/ESXi targeting matured; Chrome GPO credential theft novel technique; Synnovis (NHS) attack largest impact incident; Scattered Spider affiliate affiliation</td><td>CONFIRMED</td></tr>
+<tr><td>2025 (H1)</td><td>Became #1 ransomware by SLTT incident count; 72 victims in April alone; replaced RansomHub at top position; NETXLOADER / SmokeLoader integration documented</td><td>CONFIRMED</td></tr>
+<tr><td>2025 (H2)</td><td>Continued high-volume healthcare and public sector targeting; ArmCorp affiliate crew departed July 2025 and founded The Gentlemen</td><td>CREDIBLE</td></tr>
+<tr><td>2026 (Q1-Q2)</td><td>Global volume leader; internal peak of 131 in March; June-July dip (79 and 127) coincided with The Gentlemen's surge to the monthly top slot</td><td>CONFIRMED (internal collection + NCC Group)</td></tr>
+<tr><td>2026 (Aug)</td><td>Best month on record: 161 victims (internal), 157 (Breachsense); retook first place, resolving the July position question as variance rather than structural loss. Two-leader pattern with The Gentlemen at roughly double all other groups holds since May 2026</td><td>CONFIRMED</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="subsection">
+<div class="subsection-title">Connected Group Cluster</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Relationship</th><th>Nature</th><th>Anchor Confidence</th><th>Extension Confidence</th></tr></thead>
+<tbody>
+<tr><td>Agenda = Qilin</td><td>Same operation, naming convergence</td><td>CONFIRMED (multi-vendor consensus; code, DLS, TTP continuity)</td><td>N/A -- same entity</td></tr>
+<tr><td>Scattered Spider as affiliate</td><td>Affiliate affiliation</td><td>CREDIBLE (Microsoft Threat Intel)</td><td>Not independently corroborated in open sources</td></tr>
+<tr><td>NETXLOADER ecosystem</td><td>Loader/IAB relationship</td><td>CONFIRMED (Trend Micro)</td><td>Broader loader network relationships not individually confirmed</td></tr>
+<tr><td>Shared affiliates with Akira / LockBit</td><td>Affiliate overlap claims</td><td>CREDIBLE</td><td>Silent Push (Apr 2026) tracks one serial affiliate via Cobalt Strike watermarks across LockBit, Black Basta, Qilin, and The Gentlemen intrusions; personnel-level continuity, not organizational</td></tr>
+<tr><td>The Gentlemen</td><td>Outbound splinter: former ArmCorp affiliate crew founded a competing RaaS after the July 2025 payment dispute</td><td>CREDIBLE (Halcyon, IBM, Ransom-ISAC, Unit 42, SOCRadar)</td><td>Distinct groups; now Qilin's only volume peer and its primary competitor for affiliates. See the outbound lineage subsection in Section 02</td></tr>
+<tr><td>Direct rebrand of prior named group</td><td>Not assessed</td><td>LOW -- no evidence</td><td>N/A</td></tr>
+</tbody>
+</table>
+</div>
+<p>No major vendor characterizes Qilin as a direct extension or rebrand of a prior named top-tier group. Mandiant and Recorded Future have not published a formal cluster assessment connecting Qilin to a specific parent organization as of September 2026 open-source research. [4] [11] [5] [1] [12]</p>
+</div>
+<div class="subsection">
+<div class="subsection-title">Rebranding Risk Assessment</div>
+<p>Current signals do not suggest imminent rebranding. Qilin is at peak operational visibility and volume; conditions that historically precede rebranding (law enforcement attention, SLTT-level advisories) are present, and a suspected core member was arrested in 2026. No infrastructure has been seized and no rebrand has been seen since the arrest became public in October. [L1] The more live structural risk in 2026 is affiliate attrition rather than rebrand: the 90/10 split competitors led by The Gentlemen bid directly for Qilin's affiliate base, and the RAMP forum that once arbitrated its affiliate disputes no longer exists. August 2026's record month shows the platform absorbing that pressure so far. <strong>[ANALYST INFERENCE]</strong></p>
+</div>
+<div class="subsection">
+<div class="subsection-title">Key Intelligence Gaps</div>
+<ul class="content-list">
+<li>Real identities, locations, and organizational hierarchy of core operators and leading affiliates.</li>
+<li>Dedicated on-chain wallet attribution from TRM Labs, Chainalysis, or Elliptic.</li>
+<li>Any non-public law enforcement investigations or coordinated actions not yet disclosed.</li>
+<li>Precise ransom demand distributions, negotiation reduction rates, and aggregate revenue figures.</li>
+<li>Scope of any additional CVE exploitation chains beyond FortiOS and SAP NetWeaver vulnerabilities currently documented.</li>
+</ul>
+</div>
+</section><section class="section" id="recent-reporting">
+<div class="section-header">
+<span class="section-num"></span>
+<h2 class="section-title">Recent Reporting <span class="live-badge" style="font-size:10px;vertical-align:middle;">LIVE</span></h2>
+</div>
+<p style="font-size:13px;color:var(--gray-600);margin-bottom:4px;">
         Open-source reporting from monitored threat intelligence sources. Refreshed automatically every 8 hours via ransomware.live and major TI blog feeds. Authored analysis above is unaffected by this feed.
       </p>
-      <div class="feed-grid" id="feed-grid">
-        <div class="feed-loading" id="feed-loading">Loading recent reporting&hellip;</div>
-      </div>
-    </section>
+<div class="feed-grid" id="feed-grid">
+<div class="feed-loading" id="feed-loading">Loading recent reporting…</div>
+</div>
+</section><section class="section" id="sources">
+<div class="section-header">
+<span class="section-num">--</span>
+<h2 class="section-title">Sources</h2>
+</div>
 
-    <!-- SOURCES -->
-    <section class="section" id="sources">
-      <div class="section-header">
-        <span class="section-num">--</span>
-        <h2 class="section-title">Sources</h2>
-      </div>
-      <button class="source-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
-        &#9660; Show / hide source list
-      </button>
-      <div class="source-list">
-
-        <div class="source-category">Vendor Intelligence Reports</div>
-        <div class="source-item"><span class="source-num">[1]</span><div>Quorum Cyber. <a href="https://www.quorumcyber.com/malware-reports/agenda-ransomware-report/" target="_blank">Agenda Ransomware Report</a>.</div></div>
-        <div class="source-item"><span class="source-num">[2]</span><div>CybelAngel. <a href="https://cybelangel.com/blog/qilin-ransomware-tactics-attack/" target="_blank">Qilin Ransomware: Attack Methods and 2026 Status</a>.</div></div>
-        <div class="source-item"><span class="source-num">[3]</span><div>Thrive NextGen. <a href="https://thrivenextgen.com/the-quiet-weapon-inside-a-qilin-ransomware-attack/" target="_blank">The Quiet Weapon: Inside a Qilin Ransomware Attack</a>.</div></div>
-        <div class="source-item"><span class="source-num">[4]</span><div>SentinelOne. <a href="https://www.sentinelone.com/anthology/agenda-qilin/" target="_blank">Agenda (aka Qilin) Ransomware</a>.</div></div>
-        <div class="source-item"><span class="source-num">[5]</span><div>Blackpoint Cyber. <a href="https://blackpointcyber.com/threat-profile/qilin-ransomware/" target="_blank">Qilin (AKA Agenda) Ransomware Threat Profile</a>. May 2026.</div></div>
-        <div class="source-item"><span class="source-num">[9]</span><div>Check Point. <a href="https://www.checkpoint.com/cyber-hub/threat-prevention/ransomware/qilin-ransomware/" target="_blank">Qilin (Agenda) Ransomware: A Deep Dive</a>.</div></div>
-        <div class="source-item"><span class="source-num">[10]</span><div>Check Point (ES). <a href="https://www.checkpoint.com/es/cyber-hub/threat-prevention/ransomware/qilin-ransomware/" target="_blank">Qilin Ransomware</a>.</div></div>
-        <div class="source-item"><span class="source-num">[11]</span><div>Group-IB. <a href="https://www.group-ib.com/blog/qilin-ransomware/" target="_blank">Qilin Ransomware</a>.</div></div>
-        <div class="source-item"><span class="source-num">[12]</span><div>KELA Cyber. <a href="https://www.kelacyber.com/blog/ransomware-threat-actor-profile-qilin/" target="_blank">Ransomware Threat Actor Profile: Qilin</a>.</div></div>
-
-        <div class="source-category">Government and Regulatory Advisories</div>
-        <div class="source-item"><span class="source-num">[13]</span><div>ECUCERT (Ecuador). <a href="https://www.ecucert.gob.ec/wp-content/uploads/2022/02/AL-2024-16-Ramsonware-Qilin.pdf" target="_blank">AL-2024-16: Ransomware Qilin Advisory</a>. 2024.</div></div>
-        <div class="source-item"><span class="source-num">[CIS1]</span><div>Center for Internet Security / MS-ISAC. <a href="https://www.cisecurity.org/insights/blog/qilin-top-ransomware-threat-to-sltts-in-q2-2025" target="_blank">Qilin: Top Ransomware Threat to SLTTs in Q2 2025</a>.</div></div>
-        <div class="source-item"><span class="source-num">[8]</span><div>Industrial Cyber. <a href="https://industrialcyber.co/cisa/cisa-reaffirms-to-safeguard-us-critical-infrastructure-against-escalating-threats-from-qilin-ransomware-group/" target="_blank">CISA Reaffirms Safeguard Against Qilin Ransomware</a>.</div></div>
-
-        <div class="source-category">Incident Reporting -- Synnovis / NHS</div>
-        <div class="source-item"><span class="source-num">[B1]</span><div>HIPAA Journal. <a href="https://www.hipaajournal.com/care-disrupted-at-london-hospitals-due-to-ransomware-attack-on-pathology-vendor/" target="_blank">NHS Pathology Provider Synnovis Notifies Organizations Affected by June 2024 Ransomware Attack</a>.</div></div>
-        <div class="source-item"><span class="source-num">[B2]</span><div>BleepingComputer. <a href="https://www.bleepingcomputer.com/news/security/synnovis-notifies-of-data-breach-after-2024-ransomware-attack/" target="_blank">Synnovis Notifies of Data Breach After 2024 Ransomware Attack</a>.</div></div>
-        <div class="source-item"><span class="source-num">[B3]</span><div>SC Magazine UK. <a href="https://insight.scmagazineuk.com/synnovis-2024-attack-contributing-factor-in-patient-death" target="_blank">Synnovis 2024 Attack 'Contributing Factor' in Patient Death</a>.</div></div>
-
-        <div class="source-category">Incident Reporting -- Lee Enterprises</div>
-        <div class="source-item"><span class="source-num">[LE1]</span><div>BleepingComputer. <a href="https://www.bleepingcomputer.com/news/security/media-giant-lee-enterprises-says-data-breach-affects-39-000-people/" target="_blank">Media Giant Lee Enterprises Says Data Breach Affects 39,000 People</a>.</div></div>
-
-        <div class="source-category">Incident Reporting -- The Big Issue</div>
-        <div class="source-item"><span class="source-num">[6]</span><div>Bitdefender. <a href="https://www.bitdefender.com/en-us/blog/hotforsecurity/ransomware-hits-the-big-issue-qilin-group-leaks-confidential-data" target="_blank">Ransomware Hits The Big Issue: Qilin Group Leaks Confidential Data</a>.</div></div>
-
-        <div class="source-category">Technical Analysis</div>
-        <div class="source-item"><span class="source-num">[TM1]</span><div>Trend Micro. <a href="https://www.trendmicro.com/en_us/research/25/e/agenda-ransomware-group-adds-smokeloader-and-netxloader-to-their.html" target="_blank">Agenda Ransomware Group Adds SmokeLoader and NETXLOADER to Their Arsenal</a>. 2025.</div></div>
-        <div class="source-item"><span class="source-num">[S1]</span><div>Sophos. <a href="https://news.sophos.com/en-us/2024/08/22/qilin-ransomware-caught-stealing-credentials-stored-in-google-chrome/" target="_blank">Qilin Ransomware Caught Stealing Credentials Stored in Google Chrome</a>. August 2024.</div></div>
-        <div class="source-item"><span class="source-num">[OP1]</span><div>OP Innovate. <a href="https://op-c.net/blog/sap-cve-2025-31324-qilin-breach/" target="_blank">SAP Zero-Frostbite: How Russian RaaS Actor Qilin Exploited CVE-2025-31324 Weeks Before Public Disclosure</a>.</div></div>
-        <div class="source-item"><span class="source-num">[7]</span><div>DataRecovery.com. <a href="https://datarecovery.com/rd/qilin-ransomware-threat-analysis-rust-based-attacks-on-healthcare/" target="_blank">Qilin Ransomware Threat Analysis: Rust-Based Attacks on Healthcare</a>.</div></div>
-        <div class="source-item"><span class="source-num">[14]</span><div>XACT Cybersecurity. <a href="https://www.xactcybersecurity.com/what-you-must-know-about-qilin-ransomware-attacks/" target="_blank">What You Must Know About Qilin Ransomware Attacks</a>.</div></div>
-
-        <div class="source-category">Added September 2026: The Gentlemen Splinter and 2026 Position</div>
-        <div class="source-item"><span class="source-num">[H1]</span><div>Halcyon. <a href="https://www.halcyon.ai/blog/why-the-gentlemen-beat-qilin-a-lesson-in-ransomware-affiliate-economics" target="_blank">Why The Gentlemen Beat Qilin: A Lesson in Ransomware Affiliate Economics</a>. July 14, 2026. Affiliate migration and split differential analysis.</div></div>
-        <div class="source-item"><span class="source-num">[SR1]</span><div>SOCRadar. <a href="https://socradar.io/blog/gentlemen-ransomware-leak/" target="_blank">Inside The Gentlemen Ransomware Leak: When the Hunter Becomes the Hunted</a>. May 15, 2026. ArmCorp affiliate crew under Qilin; 2 July 2025 RAMP arbitration complaint (roughly $48,000); premeditated departure evidence.</div></div>
-        <div class="source-item"><span class="source-num">[SP1]</span><div>Silent Push. <a href="https://www.silentpush.com/blog/gentlemen-ransomware/" target="_blank">No Place to Hide: Following a Serial Ransomware Affiliate from LockBit, Black Basta, and Qilin to The Gentlemen</a>. April 22, 2026. Cobalt Strike watermark tracking of a serial affiliate across four RaaS brands.</div></div>
-        <div class="source-item"><span class="source-num">[U1]</span><div>Palo Alto Unit 42. <a href="https://unit42.paloaltonetworks.com/the-gentlemen-ransomware/" target="_blank">No Manners Here: The Ruthless Rise of The Gentlemen Ransomware</a>. July 10, 2026. Spikey Scorpius designation for Qilin; ArmCorp origin of The Gentlemen; 2026 comparative volume data.</div></div>
-        <div class="source-item"><span class="source-num">[K1]</span><div>Krebs on Security. <a href="https://krebsonsecurity.com/2026/06/who-runs-the-ransomware-group-the-gentlemen/" target="_blank">Who Runs the Ransomware Group 'The Gentlemen'?</a>. June 10, 2026. Identification of the former Qilin affiliate lead (hastalamuerte/zeta88) as Alexander Andreevich Yapaev.</div></div>
-        <div class="source-item"><span class="source-num">[ATF1]</span><div>SecurityWeek. <a href="https://www.securityweek.com/atf-confirms-cyber-incident-after-ransomware-group-claims-attack/" target="_blank">ATF Confirms Cyber Incident After Ransomware Group Claims Attack</a>. August 2026.</div></div>
-        <div class="source-item"><span class="source-num">[ATF2]</span><div>Cybernews. <a href="https://cybernews.com/cybercrime/atf-qilin-ransomware-cyberattack-data-leak-investigations/" target="_blank">Qilin hackers leak stolen ATF investigation files</a>. September 2026. 6.3GB publication contents.</div></div>
-        <div class="source-item"><span class="source-num">[L1]</span><div>SecurityWeek. <a href="https://www.securityweek.com/qilin-ransomware-suspect-arrested-in-japan-extradited-to-germany/" target="_blank">Qilin Ransomware Suspect Arrested in Japan, Extradited to Germany</a>. October 7, 2026.</div></div>
-        <div class="source-item"><span class="source-num">[L2]</span><div>BreachNews. <a href="https://breachnews.com/threat-actors/suspected-qilin-ransomware-leader-arrested-in-japan-and-extradited-to-germany/" target="_blank">Suspected Qilin Ransomware Leader Arrested in Japan and Extradited to Germany</a>. October 7, 2026. German ministers' statements, months of access, ransom amount.</div></div>
-        <div class="source-item"><span class="source-num">[L3]</span><div>ZeroHour. <a href="https://zerohour.day/story/31227eb1ce886b7c1df4e9da53f008504c9a3392" target="_blank">Alleged Qilin ransomware member extradited from Japan to Germany</a>. October 2026. Outlets disagree on the handover date.</div></div>
-        <div class="source-item"><span class="source-num">[L4]</span><div>Krebs on Security. <a href="https://krebsonsecurity.com/2026/11/who-runs-the-ransomware-group-qilin/" target="_blank">Who Runs the Ransomware Group Qilin?</a>. November 11, 2026.</div></div>
-        <div class="source-item"><span class="source-num">[L5]</span><div>EDP Monthly. <a href="https://research.therenoproject.org/briefs/edp-monthly-2026-11" target="_blank">November 2026</a>. Claim counts for October and November.</div></div>
-      </div>
-    </section>
-
-  </div><!-- /content -->
-
-  <div class="page-footer">
-    Ransomware EDP &bull; Threat Actor Library &bull; Qilin Profile &bull; Last updated <span id="footer-last-updated">4 September 2026</span> &bull; Open-source intelligence only &bull; <a href="https://therenoproject.org" style="color:var(--blue)">therenoproject.org</a>
-    <span class="reno-credit">Developed by RENO</span>
-  </div>
-
-</main>
-</div><!-- /layout -->
-
+<details class="src"><summary>Show all 34 sources</summary><div class="source-list">
+<div class="source-category">Vendor Intelligence Reports</div>
+<div class="source-item"><span class="source-num">[1]</span><div>Quorum Cyber. <a href="https://www.quorumcyber.com/malware-reports/agenda-ransomware-report/" target="_blank">Agenda Ransomware Report</a>.</div></div>
+<div class="source-item"><span class="source-num">[2]</span><div>CybelAngel. <a href="https://cybelangel.com/blog/qilin-ransomware-tactics-attack/" target="_blank">Qilin Ransomware: Attack Methods and 2026 Status</a>.</div></div>
+<div class="source-item"><span class="source-num">[3]</span><div>Thrive NextGen. <a href="https://thrivenextgen.com/the-quiet-weapon-inside-a-qilin-ransomware-attack/" target="_blank">The Quiet Weapon: Inside a Qilin Ransomware Attack</a>.</div></div>
+<div class="source-item"><span class="source-num">[4]</span><div>SentinelOne. <a href="https://www.sentinelone.com/anthology/agenda-qilin/" target="_blank">Agenda (aka Qilin) Ransomware</a>.</div></div>
+<div class="source-item"><span class="source-num">[5]</span><div>Blackpoint Cyber. <a href="https://blackpointcyber.com/threat-profile/qilin-ransomware/" target="_blank">Qilin (AKA Agenda) Ransomware Threat Profile</a>. May 2026.</div></div>
+<div class="source-item"><span class="source-num">[9]</span><div>Check Point. <a href="https://www.checkpoint.com/cyber-hub/threat-prevention/ransomware/qilin-ransomware/" target="_blank">Qilin (Agenda) Ransomware: A Deep Dive</a>.</div></div>
+<div class="source-item"><span class="source-num">[10]</span><div>Check Point (ES). <a href="https://www.checkpoint.com/es/cyber-hub/threat-prevention/ransomware/qilin-ransomware/" target="_blank">Qilin Ransomware</a>.</div></div>
+<div class="source-item"><span class="source-num">[11]</span><div>Group-IB. <a href="https://www.group-ib.com/blog/qilin-ransomware/" target="_blank">Qilin Ransomware</a>.</div></div>
+<div class="source-item"><span class="source-num">[12]</span><div>KELA Cyber. <a href="https://www.kelacyber.com/blog/ransomware-threat-actor-profile-qilin/" target="_blank">Ransomware Threat Actor Profile: Qilin</a>.</div></div>
+<div class="source-category">Government and Regulatory Advisories</div>
+<div class="source-item"><span class="source-num">[13]</span><div>ECUCERT (Ecuador). <a href="https://www.ecucert.gob.ec/wp-content/uploads/2022/02/AL-2024-16-Ramsonware-Qilin.pdf" target="_blank">AL-2024-16: Ransomware Qilin Advisory</a>. 2024.</div></div>
+<div class="source-item"><span class="source-num">[CIS1]</span><div>Center for Internet Security / MS-ISAC. <a href="https://www.cisecurity.org/insights/blog/qilin-top-ransomware-threat-to-sltts-in-q2-2025" target="_blank">Qilin: Top Ransomware Threat to SLTTs in Q2 2025</a>.</div></div>
+<div class="source-item"><span class="source-num">[8]</span><div>Industrial Cyber. <a href="https://industrialcyber.co/cisa/cisa-reaffirms-to-safeguard-us-critical-infrastructure-against-escalating-threats-from-qilin-ransomware-group/" target="_blank">CISA Reaffirms Safeguard Against Qilin Ransomware</a>.</div></div>
+<div class="source-category">Incident Reporting -- Synnovis / NHS</div>
+<div class="source-item"><span class="source-num">[B1]</span><div>HIPAA Journal. <a href="https://www.hipaajournal.com/care-disrupted-at-london-hospitals-due-to-ransomware-attack-on-pathology-vendor/" target="_blank">NHS Pathology Provider Synnovis Notifies Organizations Affected by June 2024 Ransomware Attack</a>.</div></div>
+<div class="source-item"><span class="source-num">[B2]</span><div>BleepingComputer. <a href="https://www.bleepingcomputer.com/news/security/synnovis-notifies-of-data-breach-after-2024-ransomware-attack/" target="_blank">Synnovis Notifies of Data Breach After 2024 Ransomware Attack</a>.</div></div>
+<div class="source-item"><span class="source-num">[B3]</span><div>SC Magazine UK. <a href="https://insight.scmagazineuk.com/synnovis-2024-attack-contributing-factor-in-patient-death" target="_blank">Synnovis 2024 Attack 'Contributing Factor' in Patient Death</a>.</div></div>
+<div class="source-category">Incident Reporting -- Lee Enterprises</div>
+<div class="source-item"><span class="source-num">[LE1]</span><div>BleepingComputer. <a href="https://www.bleepingcomputer.com/news/security/media-giant-lee-enterprises-says-data-breach-affects-39-000-people/" target="_blank">Media Giant Lee Enterprises Says Data Breach Affects 39,000 People</a>.</div></div>
+<div class="source-category">Incident Reporting -- The Big Issue</div>
+<div class="source-item"><span class="source-num">[6]</span><div>Bitdefender. <a href="https://www.bitdefender.com/en-us/blog/hotforsecurity/ransomware-hits-the-big-issue-qilin-group-leaks-confidential-data" target="_blank">Ransomware Hits The Big Issue: Qilin Group Leaks Confidential Data</a>.</div></div>
+<div class="source-category">Technical Analysis</div>
+<div class="source-item"><span class="source-num">[TM1]</span><div>Trend Micro. <a href="https://www.trendmicro.com/en_us/research/25/e/agenda-ransomware-group-adds-smokeloader-and-netxloader-to-their.html" target="_blank">Agenda Ransomware Group Adds SmokeLoader and NETXLOADER to Their Arsenal</a>. 2025.</div></div>
+<div class="source-item"><span class="source-num">[S1]</span><div>Sophos. <a href="https://news.sophos.com/en-us/2024/08/22/qilin-ransomware-caught-stealing-credentials-stored-in-google-chrome/" target="_blank">Qilin Ransomware Caught Stealing Credentials Stored in Google Chrome</a>. August 2024.</div></div>
+<div class="source-item"><span class="source-num">[OP1]</span><div>OP Innovate. <a href="https://op-c.net/blog/sap-cve-2025-31324-qilin-breach/" target="_blank">SAP Zero-Frostbite: How Russian RaaS Actor Qilin Exploited CVE-2025-31324 Weeks Before Public Disclosure</a>.</div></div>
+<div class="source-item"><span class="source-num">[7]</span><div>DataRecovery.com. <a href="https://datarecovery.com/rd/qilin-ransomware-threat-analysis-rust-based-attacks-on-healthcare/" target="_blank">Qilin Ransomware Threat Analysis: Rust-Based Attacks on Healthcare</a>.</div></div>
+<div class="source-item"><span class="source-num">[14]</span><div>XACT Cybersecurity. <a href="https://www.xactcybersecurity.com/what-you-must-know-about-qilin-ransomware-attacks/" target="_blank">What You Must Know About Qilin Ransomware Attacks</a>.</div></div>
+<div class="source-category">Added September 2026: The Gentlemen Splinter and 2026 Position</div>
+<div class="source-item"><span class="source-num">[H1]</span><div>Halcyon. <a href="https://www.halcyon.ai/blog/why-the-gentlemen-beat-qilin-a-lesson-in-ransomware-affiliate-economics" target="_blank">Why The Gentlemen Beat Qilin: A Lesson in Ransomware Affiliate Economics</a>. July 14, 2026. Affiliate migration and split differential analysis.</div></div>
+<div class="source-item"><span class="source-num">[SR1]</span><div>SOCRadar. <a href="https://socradar.io/blog/gentlemen-ransomware-leak/" target="_blank">Inside The Gentlemen Ransomware Leak: When the Hunter Becomes the Hunted</a>. May 15, 2026. ArmCorp affiliate crew under Qilin; 2 July 2025 RAMP arbitration complaint (roughly $48,000); premeditated departure evidence.</div></div>
+<div class="source-item"><span class="source-num">[SP1]</span><div>Silent Push. <a href="https://www.silentpush.com/blog/gentlemen-ransomware/" target="_blank">No Place to Hide: Following a Serial Ransomware Affiliate from LockBit, Black Basta, and Qilin to The Gentlemen</a>. April 22, 2026. Cobalt Strike watermark tracking of a serial affiliate across four RaaS brands.</div></div>
+<div class="source-item"><span class="source-num">[U1]</span><div>Palo Alto Unit 42. <a href="https://unit42.paloaltonetworks.com/the-gentlemen-ransomware/" target="_blank">No Manners Here: The Ruthless Rise of The Gentlemen Ransomware</a>. July 10, 2026. Spikey Scorpius designation for Qilin; ArmCorp origin of The Gentlemen; 2026 comparative volume data.</div></div>
+<div class="source-item"><span class="source-num">[K1]</span><div>Krebs on Security. <a href="https://krebsonsecurity.com/2026/06/who-runs-the-ransomware-group-the-gentlemen/" target="_blank">Who Runs the Ransomware Group 'The Gentlemen'?</a>. June 10, 2026. Identification of the former Qilin affiliate lead (hastalamuerte/zeta88) as Alexander Andreevich Yapaev.</div></div>
+<div class="source-item"><span class="source-num">[ATF1]</span><div>SecurityWeek. <a href="https://www.securityweek.com/atf-confirms-cyber-incident-after-ransomware-group-claims-attack/" target="_blank">ATF Confirms Cyber Incident After Ransomware Group Claims Attack</a>. August 2026.</div></div>
+<div class="source-item"><span class="source-num">[ATF2]</span><div>Cybernews. <a href="https://cybernews.com/cybercrime/atf-qilin-ransomware-cyberattack-data-leak-investigations/" target="_blank">Qilin hackers leak stolen ATF investigation files</a>. September 2026. 6.3GB publication contents.</div></div>
+<div class="source-item"><span class="source-num">[L1]</span><div>SecurityWeek. <a href="https://www.securityweek.com/qilin-ransomware-suspect-arrested-in-japan-extradited-to-germany/" target="_blank">Qilin Ransomware Suspect Arrested in Japan, Extradited to Germany</a>. October 7, 2026.</div></div>
+<div class="source-item"><span class="source-num">[L2]</span><div>BreachNews. <a href="https://breachnews.com/threat-actors/suspected-qilin-ransomware-leader-arrested-in-japan-and-extradited-to-germany/" target="_blank">Suspected Qilin Ransomware Leader Arrested in Japan and Extradited to Germany</a>. October 7, 2026. German ministers' statements, months of access, ransom amount.</div></div>
+<div class="source-item"><span class="source-num">[L3]</span><div>ZeroHour. <a href="https://zerohour.day/story/31227eb1ce886b7c1df4e9da53f008504c9a3392" target="_blank">Alleged Qilin ransomware member extradited from Japan to Germany</a>. October 2026. Outlets disagree on the handover date.</div></div>
+<div class="source-item"><span class="source-num">[L4]</span><div>Krebs on Security. <a href="https://krebsonsecurity.com/2026/11/who-runs-the-ransomware-group-qilin/" target="_blank">Who Runs the Ransomware Group Qilin?</a>. November 11, 2026.</div></div>
+<div class="source-item"><span class="source-num">[L5]</span><div>EDP Monthly. <a href="https://research.therenoproject.org/briefs/edp-monthly-2026-11" target="_blank">November 2026</a>. Claim counts for October and November.</div></div>
+</div></details>
+</section></div></div>
+</div></main>
+<footer><div class="wrap"><div>The biggest little threat intel project in the world. By RENO.</div><div><a href="https://therenoproject.org/contact.html">Contact and citation</a><a href="https://endkrysha.com/">End Krysha</a></div></div></footer>
+<div hidden><span id="topbar-live"></span><span id="topbar-refresh-label"></span><span id="footer-last-updated"></span><button id="theme-toggle"></button></div>
 <script>
 // ---------------------------------------------------------------
 // DARK MODE
 // ---------------------------------------------------------------
-(function initTheme() {
-  const root = document.documentElement;
-  const saved = localStorage.getItem('reno-theme');
-  if (saved === 'dark') root.setAttribute('data-theme', 'dark');
 
-  function updateToggle() {
-    const btn = document.getElementById('theme-toggle');
-    if (!btn) return;
-    const isDark = root.getAttribute('data-theme') === 'dark';
-    btn.innerHTML = isDark ? '&#9728; Light' : '&#9790; Dark';
-  }
-
-  updateToggle();
-
-  document.getElementById('theme-toggle').addEventListener('click', function() {
-    const isDark = root.getAttribute('data-theme') === 'dark';
-    root.setAttribute('data-theme', isDark ? 'light' : 'dark');
-    localStorage.setItem('reno-theme', isDark ? 'light' : 'dark');
-    updateToggle();
-  });
-})();
 
 // ---------------------------------------------------------------
 // LIVE DATA LOADER
@@ -1542,9 +813,6 @@ const observer = new IntersectionObserver((entries) => {
 
 sections.forEach(section => observer.observe(section));
 </script>
-
 <script src="groups-data.js"></script>
-<script src="nav.js"></script>
-<script src="../assets/node-library.js?v=7"></script>
-</body>
-</html>
+<script src="/assets/profile.js?v=1"></script>
+</body></html>
