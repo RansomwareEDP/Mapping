@@ -102,7 +102,7 @@ nodes: [
   // ── Cryptex / UAPS ──────────────────────────────────────────────────────
   { id:"cryptex", label:"Cryptex / PM2BTC", type:"exchange", network:"cryptex_uaps", seed:"cryptex",
     first:"2018-01", approx:true, last:"2024-09", status:"seized",
-    notes:"Operation Final Exchange, 26 Sep 2024: cryptex.net and cryptex.one seized (US + Dutch), $7M+ in crypto seized, OFAC designations, Sergey Ivanov and Timur Shakhmametov indicted (EDVA). Ivanov subsequently arrested in Russia (house arrest, Oct 2024, domestic prosecution); Shakhmametov at large, $10M RFJ reward standing. NO VERIFIED SUCCESSOR as of Sep 2026. The 'Cryptex rebranded as Bytnex' claim concerns cryptex.to, an unrelated investment scheme, and is rejected. Residual risk is unbranded reconstitution through the UAPS/PinPays payment network, not a visible exchange." },
+    notes:"Operation Final Exchange, 26 Sep 2024: cryptex.net and cryptex.one seized (US + Dutch), $7M+ in crypto seized, OFAC designations, Sergey Ivanov and Timur Shakhmametov indicted (EDVA). Ivanov arrested in Russia in Oct 2024 and last reported in pre-trial detention in Dec 2024; Shakhmametov at large, $10M RFJ reward standing. NO VERIFIED SUCCESSOR as of Dec 2026. The 'Cryptex rebranded as Bytnex' claim concerns cryptex.to, an unrelated investment scheme, and is rejected. Residual risk is unbranded reconstitution through the UAPS/PinPays payment network, not a visible exchange." },
 
   // ── Garantex / A7 network ───────────────────────────────────────────────
   { id:"garantex", label:"Garantex", type:"exchange", network:"garantex_a7", seed:"garantex",
@@ -111,7 +111,7 @@ nodes: [
 
   { id:"grinex", label:"Grinex", type:"exchange", network:"garantex_a7", seed:"garantex",
     first:"2025-03", last:"2026-04", status:"suspended",
-    notes:"Direct operational successor to Garantex, per OFAC: created by Garantex employees, customer deposits transferred, balances restored via A7A5. Registered in Kyrgyzstan Dec 2024, BEFORE the takedown (pre-positioned continuity). Users saw blocked Garantex funds reappear in Grinex accounts by 12 Mar 2025 (Global Ledger). OFAC-designated 14 Aug 2025, UK 20 Aug 2025. Suspended operations 16 Apr 2026 after ~$13.7M (1B ruble) theft it blamed on 'Western special services' (unverified). No independently verified relaunch as of Sep 2026: brand present, trading not demonstrated." },
+    notes:"Direct operational successor to Garantex, per OFAC: created by Garantex employees, customer deposits transferred, balances restored via A7A5. Registered in Kyrgyzstan Dec 2024, BEFORE the takedown (pre-positioned continuity). Users saw blocked Garantex funds reappear in Grinex accounts by 12 Mar 2025 (Global Ledger). OFAC-designated 14 Aug 2025, UK 20 Aug 2025. Suspended operations 16 Apr 2026 after ~$13.7M (1B ruble) theft it blamed on 'Western special services' (unverified). No independently verified relaunch as of Dec 2026: brand present, trading not demonstrated." },
 
   { id:"meer", label:"Meer / TengriCoin", type:"exchange", network:"garantex_a7", seed:"meer",
     first:"2025-04", last:null, status:"sanctioned_active",
@@ -133,23 +133,23 @@ nodes: [
   // ── Post-Garantex void fillers (Elliptic, Feb 2026) ─────────────────────
   { id:"bitpapa", label:"Bitpapa", type:"exchange", network:"void_fillers", seed:"bitpapa",
     first:"2019-01", last:null, status:"sanctioned_active",
-    notes:"UAE-registered P2P exchange serving RU users. OFAC-designated 25 Mar 2024; Ukraine sanctions 6 Jul 2025; UK A7 package 26 May 2026 (Bitpapa IC FZC). Elliptic (Feb 2026): ~9.7% of outgoing flows to OFAC-sanctioned targets, constant wallet rotation to defeat monitoring." },
+    notes:"UAE-registered P2P exchange serving RU users. OFAC-designated 25 Mar 2024; Ukraine sanctions 6 Jul 2025; UK A7 package 26 May 2026 (Bitpapa IC FZC); EU transaction ban in force 23 Aug 2026. Elliptic (Feb 2026): ~9.7% of outgoing flows to OFAC-sanctioned targets, constant wallet rotation to defeat monitoring." },
 
   { id:"abcex", label:"ABCeX", type:"exchange", network:"void_fillers", seed:"abcex",
     first:"2023-01", approx:true, last:null, status:"sanctioned_active",
-    notes:"Order-book + P2P ruble venue operating from Federation Tower, the ex-Garantex offices. Elliptic: $11B+ processed. Knocked offline by DDoS around the Garantex takedown, resumed 31 Jul 2025. UK-designated 26 May 2026 (Nueva Cryptologia SAS de CV), with UK citing links to Garantex co-founder Sergey Mendeleev. Largest unsanctioned platform in Elliptic's Feb 2026 report; sanctioned three months later." },
+    notes:"Order-book + P2P ruble venue operating from Federation Tower, the ex-Garantex offices. Elliptic: $11B+ processed. Knocked offline by DDoS around the Garantex takedown, resumed 31 Jul 2025. UK-designated 26 May 2026 (Nueva Cryptologia SAS de CV), with UK citing links to Garantex co-founder Sergey Mendeleev. Largest unsanctioned platform in Elliptic's Feb 2026 report; sanctioned three months later. EU transaction ban in force 23 Aug 2026; Ukraine 11 Oct 2026." },
 
   { id:"aexbit", label:"AEXbit", type:"exchange", network:"void_fillers", seed:"",
     first:"2025-04", approx:true, last:null, status:"active",
     notes:"Appeared post-takedown with a UI identical to ABCeX and promotion in Garantex-linked channels. TRM: co-spending from shared hot wallets makes common control with ABCeX near-certain. Unsanctioned as of Sep 2026: the pre-built spare of the void-filler set. CANDIDATE for the S12 roster." },
 
   { id:"exmo_me", label:"Exmo.me", type:"exchange", network:"void_fillers", seed:"exmo",
-    first:"2022-06", approx:true, last:null, status:"sanctioned_active",
-    notes:"The Russia-facing service carrying the EXMO brand (parent brand founded 2014, claimed to exit Russia in 2022 by selling the regional business). Elliptic: $1M+ sent directly to Garantex; wider reporting ~$19.5M in direct transactions with Garantex, Grinex and Chatex. UK A7 package 26 May 2026 designated Exmo Exchange Limited operating Exmo.com (UK ref RUS3602, per the Exchange Deep Dive profile); also under Ukraine sanctions since Jul 2025; not OFAC-designated; platform still active." },
+    first:"2022-06", approx:true, last:"2026-07", status:"defunct",
+    notes:"The Russia-facing service carrying the EXMO brand (parent brand founded 2014, claimed to exit Russia in 2022 by selling the regional business). Elliptic: $1M+ sent directly to Garantex; wider reporting ~$19.5M in direct transactions with Garantex, Grinex and Chatex. UK A7 package 26 May 2026 designated Exmo Exchange Limited operating Exmo.com (UK ref RUS3602, per the Exchange Deep Dive profile); also under Ukraine sanctions since Jul 2025; no OFAC designation found. EXMO.com announced a wind-down on 14 Jul 2026 and Exmo.me stopped operating on 25 Jul 2026, both citing sanctions. EU transaction ban in force 23 Aug 2026; Canada listing 5 Nov 2026. No successor found as of Dec 2026." },
 
   { id:"rapira", label:"Rapira", type:"exchange", network:"void_fillers", seed:"rapira",
-    first:"2023-01", approx:true, last:null, status:"sanctioned_active",
-    notes:"Georgia-incorporated (Rapira Group LLC), Moscow office and cash desks. Elliptic: $72M+ in direct flows with Grinex; Moscow office reportedly raided in a capital-flight investigation. UK A7 package 26 May 2026." },
+    first:"2023-01", approx:true, last:"2026-12", status:"suspended",
+    notes:"Georgia-incorporated (Rapira Group LLC), Moscow office and cash desks. Elliptic: $72M+ in direct flows with Grinex; Moscow office reportedly raided in a capital-flight investigation. UK A7 package 26 May 2026; EU transaction ban in force 23 Aug; Ukraine 11 Oct; Canada 5 Nov. Reported suspended in Dec 2026 after Russian police detained a man described as its owner on 16 Dec (press reporting; he denies the charges)." },
 
   { id:"aifory", label:"Aifory Pro", type:"exchange", network:"void_fillers", seed:"",
     first:"2023-01", approx:true, last:null, status:"sanctioned_active",
