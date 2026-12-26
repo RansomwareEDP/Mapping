@@ -7,6 +7,8 @@
 // Generated 2026-08-02 from data/scoreboard.json (v1.1) and the ecosystem map monthly record.
 // Refreshed 2026-10-11 (v1.1): open clocks re-checked against public reporting; episodes E42-E48 added from
 // scoreboard v1.2 (rows 35-40), the Aug-Sep map monthly record and Refresh_2026-09/10 scope decisions.
+// 2026-12-26: E34 StealC clock closed at 114 days (Stadia, 16 Oct). Nothing else re-checked, so asOf is unchanged.
+// reconstitution.html carries its own copy of this data: change both.
 
 window.RECONSTITUTION = {
   "meta": {
@@ -1129,9 +1131,12 @@ window.RECONSTITUTION = {
         {
           "lane": "stealers",
           "target": "StealC",
-          "class": "censored",
-          "evidence": "No verified re-emergence in public reporting or the EDP monthly passes (Aug, Sep) to 11 Oct 2026 (109 days)",
-          "confidence": "Confirmed (event); no reconstitution Credible (absence of reporting)"
+          "class": "closed",
+          "replacementDays": 114,
+          "migrationDays": 114,
+          "approx": true,
+          "evidence": "Seller returned on 16 Oct 2026 with a new tool, Stadia, built on StealC code (Varonis). German police say StealC itself was also moved to new infrastructure and brought back online before a second seizure in Nov 2026; the exact date is not public, so 114 days is the longest it could have taken",
+          "confidence": "Confirmed (return); interval Credible"
         },
         {
           "lane": "loaders",
@@ -1141,7 +1146,7 @@ window.RECONSTITUTION = {
           "confidence": "Confirmed (event); no reconstitution Credible (absence of reporting)"
         }
       ],
-      "commentary": "Fourth Endgame phase; window open."
+      "commentary": "Fourth Endgame phase. StealC came back (entry updated 26 Dec 2026); no return found for Amadey or SocGholish as of 11 Oct 2026. No arrests were announced."
     },
     {
       "id": "E35",

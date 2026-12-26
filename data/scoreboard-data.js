@@ -1163,10 +1163,10 @@ window.SCOREBOARD = {
   },
   {
    "n": 9,
-   "finding": "Top groups are now being hit, but none has been stopped",
-   "evidence": "Akira: more than 300 servers and domains seized or disrupted (Dec 2026), leak site still posting afterwards. Qilin: one alleged core member extradited from Japan to Germany (Oct 2026), group still posting. DragonForce: core untouched",
+   "finding": "Qilin and Akira, the top two groups of 2025, took their first recorded hits in late 2026, and both are still posting",
+   "evidence": "Akira: more than 300 servers and domains seized or disrupted (Dec 2026), leak site still posting afterwards. Qilin: one alleged core member extradited from Japan to Germany (Oct 2026), group still posting. DragonForce: core untouched. Earlier leaders were hit with mixed results: LockBit degraded but still active (row 8), ALPHV gone after an exit scam (row 7), 8Base/Phobos dead with its people in custody (row 12)",
    "confidence": "Confirmed",
-   "implication": "The first hits on the market leaders took servers or one person at a time. Follow with actions that take infrastructure and people together, and check the effect at 90 days"
+   "implication": "8Base/Phobos is the model: servers and people taken together. Akira lost servers and Qilin lost one alleged member, but neither has faced both"
   },
   {
    "n": 10,
