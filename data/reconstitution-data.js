@@ -1588,7 +1588,7 @@ window.RECONSTITUTION = {
           "confidence": "Confirmed (event)"
         }
       ],
-      "commentary": "Treasury states Sub-Agents also served ransomware actors; no case named."
+      "commentary": "Treasury states Sub-Agents also served ransomware actors; no case named. Separately, A7A5 token transfers collapsed after the 7 to 8 October data-center strikes. They restarted on 22 October and first passed the pre-strike daily average on 10 November, 33 days after the strike. This was not caused by the designation, so it does not stop the Sub-Agents clock."
     },
     {
       "id": "E48",
