@@ -5,9 +5,9 @@ window.ENFORCEMENT = {
   "version": "1.1",
   "asOf": "2026-12-24",
   "counts": {
-   "actions": 105,
-   "actions2526": 76,
-   "individuals": 147,
+   "actions": 106,
+   "actions2526": 77,
+   "individuals": 149,
    "atLarge": 96,
    "outcomes": 26,
    "entities": 52
@@ -834,19 +834,6 @@ window.ENFORCEMENT = {
    "source": "https://thehackernews.com/2026/01/black-basta-ransomware-hacker-leader.html"
   },
   {
-   "date": "2026-02-10",
-   "authority": "DOJ",
-   "type": "Guilty plea",
-   "operation": "",
-   "targets": "Oleksii Lytvynenko",
-   "targetType": "Individual",
-   "pages": "groups/conti.html",
-   "summary": "Conti member pleaded guilty to wire fraud conspiracy; sentencing Sept 10, 2026.",
-   "outcome": "Pleaded guilty; sentencing Sept 2026",
-   "confidence": "Confirmed",
-   "source": "https://www.justice.gov/opa/pr/ukrainian-national-pleads-guilty-wire-fraud-conspiracy-connection-conti-ransomware"
-  },
-  {
    "date": "2026-03-03",
    "authority": "DOJ (D. Md.)",
    "type": "Guilty plea",
@@ -975,6 +962,19 @@ window.ENFORCEMENT = {
    "outcome": "No ecosystem impact",
    "confidence": "Confirmed",
    "source": "https://home.treasury.gov/news/press-releases/sb0509"
+  },
+  {
+   "date": "2026-06-10",
+   "authority": "DOJ",
+   "type": "Guilty plea",
+   "operation": "",
+   "targets": "Oleksii Lytvynenko",
+   "targetType": "Individual",
+   "pages": "groups/conti.html",
+   "summary": "Conti member pleaded guilty to wire fraud conspiracy; sentencing Sept 10, 2026.",
+   "outcome": "Pleaded guilty; sentencing Sept 2026",
+   "confidence": "Confirmed",
+   "source": "https://www.justice.gov/opa/pr/ukrainian-national-pleads-guilty-wire-fraud-conspiracy-connection-conti-ransomware"
   },
   {
    "date": "2026-06-10",
@@ -1121,13 +1121,13 @@ window.ENFORCEMENT = {
   },
   {
    "date": "2026-08-05",
-   "authority": "DOJ (E.D. Va.) + Spain",
+   "authority": "DOJ (E.D. Va.) + Spain + Poland",
    "type": "Sentencing",
    "operation": "",
    "targets": "Maksim Silnikau",
    "targetType": "Individual",
    "pages": "None (no page)",
-   "summary": "Belarusian creator and administrator of the Ransom Cartel ransomware service.",
+   "summary": "Belarusian creator and administrator of the Ransom Cartel ransomware service. Arrested in Spain in 2023, recaptured in Poland, extradited in 2024.",
    "outcome": "Sentenced to 16 years",
    "confidence": "Confirmed",
    "source": "https://www.justice.gov/usao-edva/pr/belarusian-leader-international-ransomware-scheme-known-ransom-cartel-sentenced-16"
@@ -1378,6 +1378,19 @@ window.ENFORCEMENT = {
    "outcome": "Ban in force 18 December 2026",
    "confidence": "Confirmed",
    "source": "https://www.trmlabs.com/resources/blog/eu-s-22nd-sanctions-package-targets-crypto-businesses-including-kucoin-and-applies-its-third"
+  },
+  {
+   "date": "2026-12-21",
+   "authority": "DOJ (W.D. Wash.)",
+   "type": "Indictment unsealed",
+   "operation": "",
+   "targets": "Adel Zohair El Mainy; Rafael Lenoir",
+   "targetType": "Individuals",
+   "pages": "groups/shinyhunters.html",
+   "summary": "Two French men, alleged members of ShinyHunters and alleged founders of BreachForums, charged over the theft of data from more than 60 companies in 2020 and 2021. The indictment was returned in December 2025.",
+   "outcome": "Charged; both held in France",
+   "confidence": "Confirmed",
+   "source": "https://www.justice.gov/opa/pr/two-members-shinyhunters-hacking-group-and-founders-breachforums-indicted"
   }
  ],
  "individuals": [
@@ -3419,10 +3432,10 @@ window.ENFORCEMENT = {
    "sources": "Dutch Police, FBI",
    "sanctions": "None",
    "reward": "None",
-   "status": "Arrested (Netherlands) Sep 2026; pre-trial at last report",
+   "status": "In pre-trial custody (Netherlands), Dec 2026",
    "confidence": "Confirmed (arrest); role alleged",
    "pages": "groups/shinyhunters.html",
-   "sourceUrl": "https://krebsonsecurity.com/2026/09/dutch-police-arrest-reformed-hacker-in-shiny-hunters-investigation/",
+   "sourceUrl": "https://krebsonsecurity.com/2026/12/alleged-shinyhunters-members-indicted-as-murder-for-hire-details-emerge/",
    "domesticStatus": "Not checked"
   },
   {
@@ -3437,6 +3450,34 @@ window.ENFORCEMENT = {
    "confidence": "Confirmed (extradition); charges not proven",
    "pages": "groups/lynx.html",
    "sourceUrl": "https://www.justice.gov/usao-edtn/pr/alleged-member-8-digits-team-ransomware-group-extradited-italy-role-major-data",
+   "domesticStatus": "Not checked"
+  },
+  {
+   "name": "Adel Zohair El Mainy",
+   "aliases": "",
+   "category": "Operator / Leadership / Affiliate",
+   "affiliation": "ShinyHunters and BreachForums (alleged)",
+   "sources": "DOJ (W.D. Wash.)",
+   "sanctions": "None",
+   "reward": "None",
+   "status": "Charged in the US (unsealed Dec 2026); in custody in France",
+   "confidence": "Confirmed (charges); role alleged",
+   "pages": "groups/shinyhunters.html",
+   "sourceUrl": "https://www.justice.gov/opa/pr/two-members-shinyhunters-hacking-group-and-founders-breachforums-indicted",
+   "domesticStatus": "Not checked"
+  },
+  {
+   "name": "Rafael Lenoir",
+   "aliases": "",
+   "category": "Operator / Leadership / Affiliate",
+   "affiliation": "ShinyHunters and BreachForums (alleged)",
+   "sources": "DOJ (W.D. Wash.)",
+   "sanctions": "None",
+   "reward": "None",
+   "status": "Charged in the US (unsealed Dec 2026); in custody in France",
+   "confidence": "Confirmed (charges); role alleged",
+   "pages": "groups/shinyhunters.html",
+   "sourceUrl": "https://www.justice.gov/opa/pr/two-members-shinyhunters-hacking-group-and-founders-breachforums-indicted",
    "domesticStatus": "Not checked"
   }
  ],
@@ -3947,8 +3988,8 @@ window.ENFORCEMENT = {
    "page": "groups/shinyhunters.html",
    "sanctions": "No designation",
    "leActions": "Dutch arrest with FBI support (Sep 2026)",
-   "prosecutions": "Van der Stap in custody, alleged; group denies link",
-   "opStatus": "Active",
+   "prosecutions": "Van der Stap in pre-trial custody, alleged; group denies link. El Mainy and Lenoir charged in the US (Dec 2026), held in France",
+   "opStatus": "No claims collected since Sep 2026; new leak site announced a return in Nov 2026",
    "source": "https://krebsonsecurity.com/2026/09/dutch-police-arrest-reformed-hacker-in-shiny-hunters-investigation/"
   },
   {
@@ -4517,10 +4558,10 @@ window.ENFORCEMENT = {
    "entity": "ShinyHunters",
    "type": "Extortion group",
    "page": "groups/shinyhunters.html",
-   "opStatus": "Active",
+   "opStatus": "No claims collected since Sep 2026; new leak site announced a return in Nov 2026",
    "ofac": false,
    "intl": false,
-   "doj": false,
+   "doj": true,
    "takedown": false,
    "gap": false
   },
