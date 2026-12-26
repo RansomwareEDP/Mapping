@@ -636,7 +636,7 @@ window.SCOREBOARD = {
    "authorities": "Europol + Eurojust + 6 countries + private sector",
    "outcome": "Degraded (StealC rebuilt)",
    "score": 3,
-   "recovery": "StealC back online by November 2026; no return found for Amadey or SocGholish",
+   "recovery": "StealC back online by November 2026; SocGholish seen active to 21 July 2026 (rests mainly on one research source); no return found for Amadey",
    "successor": "StealC seller launched a second tool, Stadia, in October 2026",
    "personnel": "None announced",
    "impact": "326 servers + 142 domains actioned; EUR 41M crypto seized/restricted; 27M stolen credentials recovered; 14,971 SocGholish-compromised sites remediated; 100+ Evil Corp-linked servers seized; 27M credentials recovered; 14,971 SocGholish WordPress sites remediated",
