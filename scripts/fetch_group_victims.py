@@ -59,7 +59,7 @@ GROUPS = {
     "incransom": "inc",        # INC Ransom, the active brand of the INC / Lynx / Sinobi lineage
     "qilin": "qilin",
     "akira": "akira",
-    "lockbit": "lockbit",
+    "lockbit5": "lockbit",      # LockBit 5.0, the name the brand posts under since late 2025
     "direwolf": "direwolf",
     "medusa": "medusa",
     "dragonforce": "dragonforce",

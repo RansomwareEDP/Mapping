@@ -1214,13 +1214,13 @@ html { scroll-behavior: smooth; }
       const count = Array.isArray(victims) ? victims.length : (victims.count ?? null);
       if (count !== null) {
         const el = document.getElementById('kpi-victim-count');
-        if (el) el.textContent = count.toLocaleString() + '+';
+        if (el) { el.textContent = count.toLocaleString(); const lb = el.parentElement.querySelector('.kpi-label'); if (lb) lb.textContent = 'Leak-Site Claims, Last 6 Months'; }
       }
       if (Array.isArray(victims) && victims.length > 0) {
         const countries = new Set(victims.map(v => v.country).filter(Boolean));
         if (countries.size > 0) {
           const cel = document.getElementById('kpi-country-count');
-          if (cel) cel.textContent = countries.size + '+';
+          if (cel) { cel.textContent = countries.size; const lb = cel.parentElement.querySelector('.kpi-label'); if (lb) lb.textContent = 'Countries, Last 6 Months'; }
         }
         const sorted = [...victims]
           .filter(v => v.published || v.date || v.discovered || v.attackdate)

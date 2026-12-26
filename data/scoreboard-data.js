@@ -458,7 +458,7 @@ window.SCOREBOARD = {
    "score": 5,
    "recovery": "n/a",
    "successor": "DragonForce RaaS itself unaffected; cartel anchor with Qilin",
-   "personnel": "4 arrested Jul 2025; Jubair and Flowers pleaded guilty Jun 2026, awaiting sentencing; Buchanan pleaded guilty Apr 2026 (US)",
+   "personnel": "4 arrested Jul 2025 and bailed, no retail charges found as of Nov 2026; Jubair and Flowers sentenced Jul 2026 to 5.5 years each for the separate Transport for London attack; Buchanan pleaded guilty Apr 2026 (US)",
    "impact": "Western-based affiliate layer shows near-100% custody rate vs ~0% for Russia-based operators",
    "status": "Demonstrates jurisdictional leverage over the Western affiliate layer",
    "confidence": "Confirmed",
