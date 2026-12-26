@@ -2,14 +2,14 @@ window.SCOREBOARD = {
  "meta": {
   "title": "Takedown Scoreboard",
   "pillar": "Disruption",
-  "version": "1.4",
-  "asOf": "2026-11-11",
+  "version": "1.5",
+  "asOf": "2026-12-26",
   "counts": {
-   "operations": 40,
-   "avg": 3.15,
-   "kills": 15,
+   "operations": 44,
+   "avg": 3.12,
+   "kills": 14,
    "failures": 9,
-   "tbd": 6
+   "tbd": 10
   }
  },
  "scale": [
@@ -634,15 +634,15 @@ window.SCOREBOARD = {
    "pages": "None (malware supply chain)",
    "components": "Takedown + crypto freeze",
    "authorities": "Europol + Eurojust + 6 countries + private sector",
-   "outcome": "Inert (early assessment)",
-   "score": 4,
-   "recovery": "No re-emergence observed at 109 days",
-   "successor": "Unknown; StealC was the main LummaC2 beneficiary, now hit in turn",
+   "outcome": "Degraded (StealC rebuilt)",
+   "score": 3,
+   "recovery": "StealC back online by November 2026; no return found for Amadey or SocGholish",
+   "successor": "StealC seller launched a second tool, Stadia, in October 2026",
    "personnel": "None announced",
    "impact": "326 servers + 142 domains actioned; EUR 41M crypto seized/restricted; 27M stolen credentials recovered; 14,971 SocGholish-compromised sites remediated; 100+ Evil Corp-linked servers seized; 27M credentials recovered; 14,971 SocGholish WordPress sites remediated",
-   "status": "No verified StealC, Amadey or SocGholish re-emergence found in public reporting to 11 Oct 2026 (EDP monthly passes Aug and Sep; no vendor report). Absence of evidence: reassess if a vendor reports new C2",
-   "confidence": "Confirmed (event); outcome Credible (absence of reporting)",
-   "source": "https://www.europol.europa.eu/media-press/newsroom/news/global-cyber-strike-disrupts-socgholish-amadey-and-stealc-malware-networks",
+   "status": "StealC operators changed their infrastructure after the action and brought it back online, per German police; its servers were seized again in November 2026 (row 42). Rescored 4 to 3 (RENO, 26 Dec 2026)",
+   "confidence": "Confirmed",
+   "source": "https://www.europol.europa.eu/media-press/newsroom/news/global-cyber-strike-disrupts-socgholish-amadey-and-stealc-malware-networks; https://thehackernews.com/2026/11/operation-endgame-takes-down-gootloader.html",
    "monetization": ""
   },
   {
@@ -844,6 +844,86 @@ window.SCOREBOARD = {
    "confidence": "Confirmed",
    "source": "https://home.treasury.gov/news/press-releases/sb0644",
    "monetization": ""
+  },
+  {
+   "n": 41,
+   "date": "2026-10-27",
+   "operation": "Operation Omegaline (Virtualine seizure)",
+   "targets": "Virtualine (also Secury, Massgod, Spamhouse, Lanedo, Omegatech)",
+   "targetType": "Bulletproof hosting",
+   "pages": "bphs/virtualine.html",
+   "components": "Domain seizure + server seizure",
+   "authorities": "DOJ (E.D. Va.) + FBI + Dutch Police + Hessen Police + NCA",
+   "outcome": "Too recent",
+   "score": "TBD",
+   "recovery": "One network (AS209800) still announced with full visibility on 26 Dec 2026, one block of 256 IPv4 addresses",
+   "successor": "No successor brand found",
+   "personnel": "No operator named, charged or arrested",
+   "impact": "virtualine.net seized; Dutch police took dozens of physical servers and obtained records on more than 3,000 customers",
+   "status": "Operator posted an open letter on a second domain within hours. A second network (AS202412) was last seen on the day of the seizure. Score due 25 Jan 2027",
+   "confidence": "Confirmed",
+   "source": "https://www.justice.gov/usao-edva/pr/bulletproof-website-domain-seized-international-law-enforcement-operation; https://www.bitdefender.com/en-us/blog/hotforsecurity/virtualine-domain-seized-fbi-bulletproof-hosting; https://www.helpnetsecurity.com/2026/10/28/fbi-seizure-virtualine-bulletproof-hosting-domain/; https://stat.ripe.net/AS209800",
+   "monetization": ""
+  },
+  {
+   "n": 42,
+   "date": "2026-11-12",
+   "operation": "Operation Endgame, November 2026 phase",
+   "targets": "Gootloader, CastleRAT, StealC",
+   "targetType": "Malware infrastructure",
+   "pages": "None (malware supply chain)",
+   "components": "Server and domain seizure + website clean-up",
+   "authorities": "Europol + Eurojust + BKA + DOJ + Dutch Police + 6 other countries",
+   "outcome": "Too recent",
+   "score": "TBD",
+   "recovery": "No return found in public reporting to 25 Dec 2026",
+   "successor": "Unknown",
+   "personnel": "No arrests announced; Dutch police are investigating the main Gootloader suspect",
+   "impact": "235 servers and 257 domains seized; more than 6 million stolen logins identified; 681 hacked websites cleaned",
+   "status": "Second action against StealC in five months; it was rebuilt after the June 2026 action (row 30). Action ran 9 to 11 November, announced 12 November. Score due 10 Feb 2027",
+   "confidence": "Confirmed",
+   "source": "https://www.operation-endgame.com/; https://thehackernews.com/2026/11/operation-endgame-takes-down-gootloader.html; https://bleepingcomputer.com/news/security/police-dismantles-gootloader-castlerat-stealc-malware-infrastructure",
+   "monetization": ""
+  },
+  {
+   "n": 43,
+   "date": "2026-11-18",
+   "operation": "Chaos arrests and leak site seizures",
+   "targets": "Chaos (investigators believe it previously operated as BlackSuit and Royal)",
+   "targetType": "Ransomware group",
+   "pages": "groups/royal.html",
+   "components": "Arrests + leak site seizure + cash seizure",
+   "authorities": "Ukraine National Police + Prosecutor General + FBI + German LKA (Lower Saxony)",
+   "outcome": "Too recent",
+   "score": "TBD",
+   "recovery": "No claims collected in December 2026 (to 24 Dec)",
+   "successor": "None found",
+   "personnel": "Four suspects aged 24 to 34 in custody in Ukraine; at least three more identified and still free",
+   "impact": "More than $40.5 million in ransoms from at least 28 companies, per Ukrainian police; about $370,000 and 20,000 euros seized; more than 670 victims across all the names, per German police",
+   "status": "Court records name the ransomware as Chaos. German police seized leak sites in April and again in November 2026, announced in December. Score due 16 Feb 2027",
+   "confidence": "Confirmed (events); link to BlackSuit and Royal per German investigators",
+   "source": "https://www.bleepingcomputer.com/news/security/ukraine-fbi-arrest-ransomware-gang-members-tied-to-40m-in-ransoms/; https://therecord.media/germany-ransomware-blacksuit-chaos; https://www.darkreading.com/threat-intelligence/police-take-down-chaos-ransomware-arrest-4",
+   "monetization": ""
+  },
+  {
+   "n": 44,
+   "date": "2026-12-09",
+   "operation": "Operation Dystopia (Akira)",
+   "targets": "Akira",
+   "targetType": "Ransomware group",
+   "pages": "groups/akira.html",
+   "components": "Infrastructure takedown + crypto seizure + arrest of a suspected hosting provider",
+   "authorities": "DOJ + FBI + Europol + Eurojust + 12 countries",
+   "outcome": "Too recent",
+   "score": "TBD",
+   "recovery": "Leak site stayed online and posted claims after the action",
+   "successor": "No rebrand",
+   "personnel": "One person arrested in Romania, suspected of providing bulletproof hosting; no Akira member named as charged in this operation",
+   "impact": "More than 300 servers and domains seized or disrupted; more than 750 servers imaged; about $3 million in USDT seized; more than 1,650 victims notified",
+   "status": "Nine claims were dated after 9 December by the 15 December check. Claims appear about 54 days after an attack on average, so a December dip is not yet evidence of effect. Announced 14 December. Score due 9 Mar 2027",
+   "confidence": "Confirmed",
+   "source": "https://www.justice.gov/opa/pr/us-and-foreign-partners-disrupt-one-worlds-largest-ransomware-networks; https://jark.me/blog/akira-kept-naming-victims-after-13-countries-seized-its-servers/",
+   "monetization": ""
   }
  ],
  "authorities": [
@@ -861,10 +941,10 @@ window.SCOREBOARD = {
   {
    "name": "DOJ",
    "token": "DOJ",
-   "actions": 13,
+   "actions": 16,
    "kills": 4,
    "failures": 3,
-   "tbd": 3,
+   "tbd": 6,
    "avg": 3.3,
    "signature": "Phobos Aetor / Ptitsyn prosecution (score 5)",
    "note": "Indictment naming without custody did not prevent rebuild (DanaBot returned in about six months)"
@@ -872,10 +952,10 @@ window.SCOREBOARD = {
   {
    "name": "FBI",
    "token": "FBI",
-   "actions": 11,
+   "actions": 14,
    "kills": 2,
    "failures": 2,
-   "tbd": 3,
+   "tbd": 6,
    "avg": 2.88,
    "signature": "Hive covert access + Duck Hunt",
    "note": "Strong on infrastructure and covert access; custody depends on partners"
@@ -894,10 +974,10 @@ window.SCOREBOARD = {
   {
    "name": "UK NCA / CPS",
    "token": "NCA",
-   "actions": 4,
+   "actions": 5,
    "kills": 1,
    "failures": 1,
-   "tbd": 0,
+   "tbd": 1,
    "avg": 3.25,
    "signature": "Operation Cronos; retail attack prosecutions",
    "note": "Near-100% custody rate on UK-based actors"
@@ -916,21 +996,21 @@ window.SCOREBOARD = {
   {
    "name": "Europol / Eurojust",
    "token": "Europol",
-   "actions": 16,
-   "kills": 8,
+   "actions": 18,
+   "kills": 7,
    "failures": 2,
-   "tbd": 2,
-   "avg": 3.5,
+   "tbd": 4,
+   "avg": 3.43,
    "signature": "Operation Endgame (recurring phases)",
    "note": "Institutionalized mow-the-grass model since 2024"
   },
   {
    "name": "Germany (BKA / LKA / ZIT)",
    "token": "BKA",
-   "actions": 7,
+   "actions": 8,
    "kills": 3,
    "failures": 1,
-   "tbd": 0,
+   "tbd": 1,
    "avg": 3.29,
    "signature": "Hydra; eXch; Garantex servers",
    "note": "Physical seizure specialists"
@@ -938,10 +1018,10 @@ window.SCOREBOARD = {
   {
    "name": "Netherlands (Police / FIOD)",
    "token": "Dutch",
-   "actions": 9,
+   "actions": 11,
    "kills": 3,
    "failures": 1,
-   "tbd": 1,
+   "tbd": 3,
    "avg": 3.38,
    "signature": "Zservers 127 servers; Stark 800 servers",
    "note": "Physical seizures with the most durable BPH damage"
@@ -982,10 +1062,10 @@ window.SCOREBOARD = {
   {
    "name": "Ukraine (SBU / Cyberpolice)",
    "token": "Ukraine",
-   "actions": 3,
+   "actions": 4,
    "kills": 2,
    "failures": 0,
-   "tbd": 0,
+   "tbd": 1,
    "avg": 3.67,
    "signature": "XSS admin arrest; Black Basta raids",
    "note": "Key arrest jurisdiction for CIS-adjacent actors"
@@ -1056,7 +1136,7 @@ window.SCOREBOARD = {
   {
    "n": 5,
    "finding": "Demand is displaced, not destroyed (market hydraulics)",
-   "evidence": "Infostealer rotation RedLine>Lumma>Vidar/StealC (StealC now hit Jun 2026); ALPHV affiliates > RansomHub > Qilin; BPH clients migrate between providers",
+   "evidence": "Infostealer rotation RedLine>Lumma>Vidar/StealC (StealC hit Jun and Nov 2026, rebuilt in between); ALPHV affiliates > RansomHub > Qilin; BPH clients migrate between providers",
    "confidence": "Confirmed",
    "implication": "Plan for the beneficiary: pre-position collection on the likely absorber before the takedown"
   },
@@ -1083,10 +1163,10 @@ window.SCOREBOARD = {
   },
   {
    "n": 9,
-   "finding": "Top-of-market groups have zero enforcement exposure",
-   "evidence": "Qilin: #1 in 2025 (958 victims) and all of 2026 to date, no sanctions/indictments/takedowns; Akira #2 (735), same; DragonForce core untouched; streak intact through Jul 2026 while Q2 attack volume runs +30% YoY; analysts publicly flag Qilin as the likely next target",
+   "finding": "Top groups are now being hit, but none has been stopped",
+   "evidence": "Akira: more than 300 servers and domains seized or disrupted (Dec 2026), leak site still posting afterwards. Qilin: one alleged core member extradited from Japan to Germany (Oct 2026), group still posting. DragonForce: core untouched",
    "confidence": "Confirmed",
-   "implication": "The scoreboard largest gap: the current market leaders are unscored because they have never been hit"
+   "implication": "The first hits on the market leaders took servers or one person at a time. Follow with actions that take infrastructure and people together, and check the effect at 90 days"
   },
   {
    "n": 10,
@@ -1182,7 +1262,7 @@ window.SCOREBOARD = {
    "entity": "Qilin",
    "type": "Ransomware group",
    "page": "groups/qilin.html",
-   "status": "Most active RaaS of 2025-2026 (500+ victims in 2026); leading enforcement gap; cartel with LockBit 5.0 and DragonForce"
+   "status": "Most active RaaS of 2025-2026; one alleged core member extradited to Germany (Oct 2026); no action against the group; cartel with LockBit 5.0 and DragonForce"
   },
   {
    "entity": "Lynx",
