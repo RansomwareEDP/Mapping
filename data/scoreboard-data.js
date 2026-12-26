@@ -2,12 +2,12 @@ window.SCOREBOARD = {
  "meta": {
   "title": "Takedown Scoreboard",
   "pillar": "Disruption",
-  "version": "1.6",
+  "version": "1.7",
   "asOf": "2026-12-26",
   "counts": {
    "operations": 44,
-   "avg": 3.18,
-   "kills": 16,
+   "avg": 3.13,
+   "kills": 15,
    "failures": 9,
    "tbd": 6
   }
@@ -448,19 +448,19 @@ window.SCOREBOARD = {
   {
    "n": 21,
    "date": "2025-07-10",
-   "operation": "UK retail attack arrests (DragonForce deployers)",
-   "targets": "Scattered Spider-linked UK suspects",
+   "operation": "Scattered Spider arrests and prosecutions (UK and US)",
+   "targets": "Scattered Spider members and suspects (UK and US)",
    "targetType": "Affiliates / deployers",
    "pages": "groups/dragonforce.html",
-   "components": "Arrests + charges + guilty pleas (multi-phase incl. Sep 2025, Jun 2026)",
+   "components": "Arrests + charges + guilty pleas + sentences (multi-phase, Jul 2025 to Nov 2026)",
    "authorities": "NCA + CPS + DOJ",
-   "outcome": "Personnel neutralized",
-   "score": 5,
+   "outcome": "Degraded",
+   "score": 3,
    "recovery": "n/a",
-   "successor": "DragonForce RaaS itself unaffected; cartel anchor with Qilin",
-   "personnel": "4 arrested Jul 2025 and bailed, no retail charges found as of Nov 2026; Jubair and Flowers sentenced Jul 2026 to 5.5 years each for the separate Transport for London attack; Buchanan pleaded guilty Apr 2026 (US)",
-   "impact": "Western-based affiliate layer shows near-100% custody rate vs ~0% for Russia-based operators",
-   "status": "Demonstrates jurisdictional leverage over the Western affiliate layer",
+   "successor": "DragonForce unaffected by the arrests: claims peaked at 63 in Apr 2026. It has been silent since 30 Oct 2026, cause unknown",
+   "personnel": "4 arrested Jul 2025 and bailed, no retail charges found as of Nov 2026; Jubair and Flowers sentenced Jul 2026 to 5.5 years each for the separate Transport for London attack; all five defendants in the US case sentenced, including Urban (10 years, Aug 2025) and Buchanan (6 years, Nov 2026); Stokes in US custody awaiting trial",
+   "impact": "Seven members sentenced: five in the US and two in the UK. No charges found against the four retail suspects",
+   "status": "Scattered Spider heavily disrupted, not ended. Scored 3 (RENO, 26 Dec 2026), down from 5: the sentences came from other cases, not the retail attacks, and the target is not dead",
    "confidence": "Confirmed",
    "source": "https://www.nationalcrimeagency.gov.uk/news",
    "monetization": ""
@@ -942,10 +942,10 @@ window.SCOREBOARD = {
    "name": "DOJ",
    "token": "DOJ",
    "actions": 16,
-   "kills": 6,
+   "kills": 5,
    "failures": 3,
    "tbd": 3,
-   "avg": 3.46,
+   "avg": 3.31,
    "signature": "Phobos Aetor / Ptitsyn prosecution (score 5)",
    "note": "Indictment naming without custody did not prevent rebuild (DanaBot returned in about six months)"
   },
@@ -975,12 +975,12 @@ window.SCOREBOARD = {
    "name": "UK NCA / CPS",
    "token": "NCA",
    "actions": 5,
-   "kills": 1,
+   "kills": 0,
    "failures": 1,
    "tbd": 1,
-   "avg": 3.25,
-   "signature": "Operation Cronos; retail attack prosecutions",
-   "note": "Near-100% custody rate on UK-based actors"
+   "avg": 2.75,
+   "signature": "Operation Cronos; Scattered Spider prosecutions",
+   "note": "UK-based suspects can be reached: two Scattered Spider members sentenced (Jul 2026). The four retail attack suspects were bailed, with no charges found"
   },
   {
    "name": "UK OFSI / FCDO",
@@ -1115,7 +1115,7 @@ window.SCOREBOARD = {
   {
    "n": 2,
    "finding": "Arrests plus attribution outperform infrastructure seizure",
-   "evidence": "Score-5 actions all include custody (Phobos Aetor, Cryptex, UK retail cluster); DanaBot, named without custody, returned in about six months; LummaC2 (no arrests) recovered in weeks",
+   "evidence": "Score-5 actions all include custody (Phobos Aetor, Cryptex, Silnikau); DanaBot, named without custody, returned in about six months; LummaC2 (no arrests) recovered in weeks",
    "confidence": "Confirmed",
    "implication": "Prioritize actions with a custody component; naming without custody has no demonstrated suppressive effect in this record (DanaBot returned; Media Land kept routing)"
   },
@@ -1152,7 +1152,7 @@ window.SCOREBOARD = {
    "finding": "Russian safe harbor is the binding constraint",
    "evidence": "Khoroshev, Nefedov, Gallyamov, Yakubets, DanaBot 16 all at large in Russia; REvil convictions ended in time-served releases; Cryptex is the lone exception (harmed Russian interests)",
    "confidence": "Confirmed",
-   "implication": "Custody leverage exists only at the edges: Western affiliates (UK cluster), travel (Besciokov in India, Panev in Israel, Phuket four), and Russian self-interest"
+   "implication": "Custody leverage exists only at the edges: Western affiliates (UK and US Scattered Spider cases), travel (Besciokov in India, Panev in Israel, Phuket four), and Russian self-interest"
   },
   {
    "n": 8,
