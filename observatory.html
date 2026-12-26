@@ -421,7 +421,7 @@ details.meth .mb b{color:var(--text)}
  criminal groups and may include duplicates, re-posts or false claims; they are not confirmed incidents.
  Leak sites also undercount, because victims who pay quickly are often never posted, so real incident
  volume is higher than anything shown here. Dates are leak-site publication dates, the field the API calls
- attackdate, not the date the scraper saw the post and not the intrusion date. Country is missing on a
+ attackdate, not the date the scraper saw the post and not the intrusion date. The live list is the exception: it shows the date each post was first seen. Country is missing on a
  large share of records and sector on more, so both breakdowns are floors and never censuses. Rebrands
  appear as separate groups, so brand counts are a weak proxy for the number of active crews: check the
  lineage field on a profile before reading a decline as a death. Coverage before 2022 is thinner than
@@ -1516,7 +1516,7 @@ sRun();
       + (tab==='victims'?'Victim':'Incident')+'</th><th>Country</th><th>Sector</th></tr></thead><tbody>'
       + hit.map(v => {
           const g = v.group || v.gang || '';
-          const dt = String(v.published || v.attackdate || v.date || '').slice(0,10);
+          const dt = String(v.discovered || v.published || v.attackdate || v.date || '').slice(0,10);
           const nm = esc(v.victim || v.name || v.title || '');
           const link = v.url && /^https?:/.test(v.url)
             ? ' <a href="'+esc(v.url)+'" target="_blank" rel="noopener noreferrer">source</a>' : '';

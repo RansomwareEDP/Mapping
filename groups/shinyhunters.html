@@ -489,8 +489,9 @@ html { scroll-behavior: smooth; }
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/mobile.css?v=1">
 </head>
-<body>
+<body class="m-group">
 
 <!-- TOP BAR -->
 <header class="topbar">
@@ -971,13 +972,13 @@ sections.forEach(s => observer.observe(s));
       if (Array.isArray(victims) && victims.length > 0) {
         const sorted = [...victims]
           .filter(v => v.attackdate || v.discovered || v.date)
-          .sort((a, b) => new Date(b.attackdate || b.discovered || b.date) - new Date(a.attackdate || a.discovered || a.date))
+          .sort((a, b) => new Date(b.discovered || b.attackdate || b.date) - new Date(a.discovered || a.attackdate || a.date))
           .slice(0, 5);
         const strip = document.getElementById('victim-strip');
         const list  = document.getElementById('victim-list');
         if (sorted.length > 0 && strip && list) {
           sorted.forEach(v => {
-            const rawDate = v.attackdate || v.discovered || v.date;
+            const rawDate = v.discovered || v.attackdate || v.date;
             const dateStr = rawDate ? new Date(rawDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
             const row = document.createElement('div');
             row.className = 'victim-row';
