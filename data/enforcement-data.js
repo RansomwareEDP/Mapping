@@ -5,8 +5,8 @@ window.ENFORCEMENT = {
   "version": "1.1",
   "asOf": "2026-12-24",
   "counts": {
-   "actions": 104,
-   "actions2526": 75,
+   "actions": 105,
+   "actions2526": 76,
    "individuals": 147,
    "atLarge": 96,
    "outcomes": 26,
@@ -1289,7 +1289,7 @@ window.ENFORCEMENT = {
    "source": "https://home.treasury.gov/news/press-releases/sb0685"
   },
   {
-   "date": "2026-11-13",
+   "date": "2026-11-12",
    "authority": "Europol + Eurojust + nine countries",
    "type": "Infrastructure takedown",
    "operation": "Operation Endgame",
@@ -1339,6 +1339,19 @@ window.ENFORCEMENT = {
    "outcome": "Four in custody",
    "confidence": "Confirmed",
    "source": "https://bleepingcomputer.com/news/security/ukraine-fbi-arrest-ransomware-gang-members-tied-to-40m-in-ransoms"
+  },
+  {
+   "date": "2026-12-08",
+   "authority": "Germany (Lower Saxony police and prosecutors)",
+   "type": "Infrastructure seizure",
+   "operation": "",
+   "targets": "Chaos ransomware leak sites",
+   "targetType": "Group",
+   "pages": "groups/royal.html",
+   "summary": "German police announced that they seized Chaos leak sites in April and again in November 2026. They believe the group previously operated as BlackSuit and Royal, with more than 670 victims across all the names.",
+   "outcome": "Leak sites seized; at least three suspects still free",
+   "confidence": "Confirmed",
+   "source": "https://therecord.media/germany-ransomware-blacksuit-chaos"
   },
   {
    "date": "2026-12-09",
@@ -3493,7 +3506,7 @@ window.ENFORCEMENT = {
    "type": "Ransomware group",
    "page": "groups/royal.html",
    "sanctions": "No designation",
-   "leActions": "Operation Checkmate (Jul 2025): leak/negotiation sites and 4 servers seized, $1.09M crypto seized",
+   "leActions": "Operation Checkmate (Jul 2025): leak/negotiation sites and 4 servers seized, $1.09M crypto seized; Chaos leak sites seized by German police (Apr and Nov 2026)",
    "prosecutions": "Four unnamed members of the Chaos crew charged in Ukraine (Nov 2026)",
    "opStatus": "Degraded; assessed partial re-formation as Chaos",
    "source": "https://www.bleepingcomputer.com/news/security/law-enforcement-seizes-blacksuit-ransomware-leak-sites/"
