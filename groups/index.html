@@ -1,183 +1,56 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ransomware Variant Profiles | The Observatory</title>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <style>
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    :root{
-      --red:#e63946;--white:#fff;--light-gray:#d4d4d0;--mid-gray:#6b6b68;
-      --dark:#0d0d0d;--panel:#141418;--panel-2:#1b1b21;--line:#2a2a31;
-    }
-    body{font-family:'Space Grotesk',system-ui,sans-serif;background:var(--dark);color:var(--light-gray);line-height:1.5;-webkit-font-smoothing:antialiased}
-    a{color:inherit;text-decoration:none}
-
-    nav{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:12px}
-    .nav-brand{font-weight:700;letter-spacing:.02em;color:#fff;font-size:15px}
-    .nav-links{list-style:none;display:flex;gap:20px;flex-wrap:wrap;font-size:13px}
-    .nav-links a{color:var(--mid-gray);transition:color .15s}
-    .nav-links a:hover,.nav-links a.active{color:#fff}
-    .nav-links .coming{color:#3a3a40}
-
-    .page-header{padding:40px 32px 8px;max-width:1320px;margin:0 auto}
-    .page-label{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
-    .page-title{font-size:2.1rem;font-weight:700;color:#fff;margin-top:8px}
-    .page-title em{font-style:normal;color:var(--red)}
-    .page-sub{color:var(--mid-gray);margin-top:10px;max-width:780px;font-size:14px}
-    .preview-flag{max-width:1320px;margin:14px auto 0;padding:0 32px}
-    .preview-flag div{background:rgba(241,196,64,.08);border:1px solid rgba(241,196,64,.4);color:#e9d27a;font-size:12.5px;padding:10px 14px;border-radius:8px;font-family:'Space Mono',monospace}
-
-    .controls{position:sticky;top:0;z-index:20;background:rgba(13,13,13,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:14px 32px;margin-top:22px}
-    .controls-inner{max-width:1320px;margin:0 auto;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-    .controls input,.controls select{background:var(--panel-2);border:1px solid var(--line);color:var(--light-gray);padding:9px 12px;border-radius:8px;font-family:inherit;font-size:13px}
-    .controls input{flex:1;min-width:200px}
-    .controls input::placeholder{color:#55555c}
-    .count-tag{font-family:'Space Mono',monospace;font-size:12px;color:var(--mid-gray);margin-left:auto}
-
-    main{max-width:1320px;margin:0 auto;padding:20px 32px 70px}
-    .status-section{margin-top:34px}
-    .status-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-    .status-head h2{font-size:15px;font-weight:600;color:#fff;letter-spacing:.03em;display:flex;align-items:center;gap:9px}
-    .status-head .dot{width:9px;height:9px;border-radius:50%}
-    .status-head .n{font-family:'Space Mono',monospace;font-size:12px;color:var(--mid-gray)}
-    .status-head .rule{flex:1;height:1px;background:var(--line)}
-
-    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
-    .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .16s,border-color .16s,box-shadow .16s}
-    .card:hover{transform:translateY(-4px);border-color:var(--cardc);box-shadow:0 12px 30px rgba(0,0,0,.45)}
-    .card-top{height:3px;background:var(--cardc)}
-    .banner{position:relative;height:148px;overflow:hidden;background:var(--panel-2)}
-    .banner img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;filter:saturate(.92)}
-    .banner .mono-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:44px;font-weight:700;color:rgba(255,255,255,.82);background:
-      radial-gradient(120% 120% at 30% 20%, color-mix(in srgb, var(--cardc) 55%, #0d0d0d) 0%, #101014 70%)}
-    .banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,13,13,0) 45%,rgba(13,13,13,.72) 100%)}
-    .badge{position:absolute;top:10px;right:10px;z-index:2;padding:4px 10px;border-radius:20px;font-size:10.5px;font-family:'Space Mono',monospace;letter-spacing:.04em;backdrop-filter:blur(3px)}
-    .b-active{background:rgba(46,204,113,.22);color:#7be7a6;border:1px solid rgba(46,204,113,.45)}
-    .b-disrupted{background:rgba(241,196,64,.2);color:#f0d071;border:1px solid rgba(241,196,64,.45)}
-    .b-inactive{background:rgba(155,161,171,.2);color:#c3c8d0;border:1px solid rgba(155,161,171,.4)}
-    .b-defunct{background:rgba(224,82,82,.2);color:#f0908f;border:1px solid rgba(224,82,82,.45)}
-    .card-body{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
-    .g-id{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.06em;color:#55555c;text-transform:uppercase}
-    .g-name{font-size:1.08rem;font-weight:700;color:#fff;margin-top:3px;line-height:1.2}
-    .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-    .tag{font-family:'Space Mono',monospace;font-size:10.5px;color:var(--light-gray);background:var(--panel-2);border:1px solid var(--line);padding:3px 8px;border-radius:6px}
-    .g-note{color:var(--mid-gray);font-size:12.5px;margin-top:11px;flex:1}
-    .g-cta{margin-top:13px;font-family:'Space Mono',monospace;font-size:11px;color:var(--cardc);display:flex;align-items:center;gap:5px}
-    .empty{color:var(--mid-gray);padding:50px 0;text-align:center}
-    footer{border-top:1px solid var(--line);padding:26px 32px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--mid-gray)}
-    footer .footer-brand span{color:#fff;font-weight:600}
-  </style>
-</head>
-<body>
-
-  <nav>
-    <a href="https://therenoproject.org/" class="nav-brand">The Observatory</a>
-    <ul class="nav-links">
-      <li><a href="https://research.therenoproject.org/">Research Hub</a></li>
-      <li><a href="https://research.therenoproject.org/kpi/">KPI Tracker</a></li>
-      <li><a href="/observatory">Observatory</a></li>
-      <li><a href="https://research.therenoproject.org/groups" class="active">Variants</a></li>
-      <li><a href="https://research.therenoproject.org/bphs">BPHs</a></li>
-      <li><a href="https://research.therenoproject.org/exchanges">Exchanges</a></li>
-      <li><span class="coming">Roles</span></li>
-      <li><a href="https://research.therenoproject.org/library/">Library</a></li>
-    </ul>
-  </nav>
-
-  <div class="page-header">
-    <div class="page-label">Threat Actor Library</div>
-    <h1 class="page-title">Ransomware <em>Variant Profiles</em></h1>
-    <p class="page-sub">Structural profiles of Russia/CIS-linked ransomware operations, grouped by operational status. Search or filter, then open any card for the full profile.</p>
-    <div class="node-library node-library-inline"></div>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ransomware Variant Profiles | The Observatory</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Space+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/profile.css?v=2">
+</head><body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="https://therenoproject.org/">The Observatory</a>
+    <nav class="top" aria-label="Main">
+      <a href="/map">Map</a>
+      <a href="/groups">Groups</a>
+      <a href="/exchanges">Exchanges</a>
+      <a href="/bphs">Hosting</a>
+      <a href="/most-wanted.html">Most wanted</a>
+      <a href="/library/">Library</a>
+    </nav>
+    <button class="allbtn" id="all" aria-expanded="false" aria-controls="panel">All pages</button>
   </div>
-
-  <div class="controls">
-    <div class="controls-inner">
-      <input id="q" type="text" placeholder="Search name, model, lineage...">
-      <select id="fStatus">
-        <option value="">All statuses</option>
-        <option value="Active">Active</option>
-        <option value="Disrupted">Disrupted</option>
-        <option value="Inactive">Inactive</option>
-        <option value="Defunct">Defunct</option>
-      </select>
-      <select id="fModel">
-        <option value="">All models</option>
-        <option value="RaaS">RaaS</option>
-        <option value="Data Extortion">Data Extortion</option>
-        <option value="Closed Crew">Closed Crew</option>
-        <option value="Botnet">Botnet / Access</option>
-      </select>
-      <span class="count-tag" id="count"></span>
-    </div>
-  </div>
-
-  <main id="main"></main>
-
-  <footer>
-    <div class="footer-brand"><span>The Observatory</span> // Ransomware Ecosystem Network Observatory // Open Research</div>
-    <div class="footer-meta">Author: RENO &middot; Updated July 2026</div>
-  </footer>
-
-  <script src="groups-data.js"></script>
-  <script>
-    const STATUS_ORDER=[['Active','#2ecc71'],['Disrupted','#f1c40f'],['Inactive','#9ba1ab'],['Defunct','#e05252']];
-    const badgeCls={Active:'b-active',Disrupted:'b-disrupted',Inactive:'b-inactive',Defunct:'b-defunct'};
-    const D=(window.GROUPS||[]);
-    const main=document.getElementById('main'),q=document.getElementById('q'),fStatus=document.getElementById('fStatus'),fModel=document.getElementById('fModel'),count=document.getElementById('count');
-    function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-    function initials(n){return n.replace(/\/.*/,'').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();}
-    function matchModel(d,v){return !v||d.model===v||(v==='Botnet'&&d.model==='Botnet');}
-    function banner(d){
-      const mono=`<div class="mono-fallback">${initials(d.name)}</div>`;
-      if(!d.img){
-        return `<div class="banner">${mono}<span class="badge ${badgeCls[d.status]}">${d.status}</span></div>`;
-      }
-      const cands=JSON.stringify([d.img,'photos/'+d.slug+'.png','photos/'+d.slug+'.jpg','photos/'+d.slug+'.webp']);
-      return `<div class="banner"><img src="${d.img}" data-srcs='${cands}' data-i="0" alt="${esc(d.name)} branding" loading="lazy" onerror="stepImg(this)"><span class="badge ${badgeCls[d.status]}">${d.status}</span></div>`;
-    }
-    function stepImg(img){
-      const arr=JSON.parse(img.getAttribute('data-srcs'));let i=+img.getAttribute('data-i')+1;
-      if(i<arr.length){img.setAttribute('data-i',i);img.src=arr[i];}
-      else{img.onerror=null;const ini=img.alt.replace(/\/.*/,'').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();const d=document.createElement('div');d.className='mono-fallback';d.textContent=ini;img.replaceWith(d);}
-    }
-    window.stepImg=stepImg;
-    function card(d){
-      return `<div class="card" style="--cardc:${d.color}" onclick="location.href='${d.slug}.html'">
-        <div class="card-top"></div>
-        ${banner(d)}
-        <div class="card-body">
-          <div class="g-id">Group ${d.id}</div>
-          <div class="g-name">${esc(d.name)}</div>
-          <div class="tags"><span class="tag">${esc(d.model)}</span><span class="tag">${esc(d.active)}</span></div>
-          <div class="g-note">${esc(d.note)}</div>
-          <div class="g-cta">View Profile &#8599;</div>
-        </div>
-      </div>`;
-    }
-    function render(){
-      const qq=q.value.toLowerCase(),st=fStatus.value,md=fModel.value;
-      main.innerHTML='';let shown=0;
-      STATUS_ORDER.forEach(([s,color])=>{
-        if(st&&st!==s)return;
-        const items=D.filter(d=>d.status===s&&matchModel(d,md)&&(!qq||(d.name+' '+d.model+' '+d.note+' '+d.active).toLowerCase().includes(qq)));
-        if(!items.length)return;shown+=items.length;
-        const sec=document.createElement('div');sec.className='status-section';
-        sec.innerHTML=`<div class="status-head"><h2><span class="dot" style="background:${color}"></span>${s}</h2><span class="n">${items.length}</span><span class="rule"></span></div><div class="grid">${items.map(card).join('')}</div>`;
-        main.appendChild(sec);
-      });
-      count.textContent=shown+' of '+D.length+' groups';
-      if(!shown)main.innerHTML='<p class="empty">No groups match the current filters.</p>';
-    }
-    [q,fStatus,fModel].forEach(el=>el.addEventListener('input',render));
-    render();
-  </script>
-<script src="../assets/node-library.js?v=7"></script>
-</body>
-</html>
+  <div class="panel" id="panel"><div class="wrap pgrid" id="pgrid"></div></div>
+</header>
+<main><div class="wrap">
+<div class="dh"><h1>Ransomware groups</h1><p class="stand">Profiles of Russia-linked ransomware groups, and the older crews they came from, sorted by whether they are still active.</p>
+<div class="dfil"><input id="q" type="search" placeholder="Search a name or detail" aria-label="Search groups"><select id="fs" aria-label="Status"><option value="">All statuses</option><option>Active</option><option>Disrupted</option><option>Inactive</option><option>Defunct</option></select><select id="fm" aria-label="Type"><option value="">All types</option><option value="RaaS">Ransomware service</option><option value="Data Extortion">Data extortion</option><option value="Closed Crew">Closed crew</option><option value="Botnet">Botnet / access</option></select><span id="count" aria-live="polite"></span></div></div>
+<div id="list"></div>
+</div></main>
+<footer><div class="wrap"><div>The biggest little threat intel project in the world. By RENO.</div><div><a href="https://therenoproject.org/contact.html">Contact and citation</a><a href="https://endkrysha.com/">End Krysha</a></div></div></footer>
+<p id="related" hidden></p>
+<script src="groups-data.js"></script>
+<script src="/assets/profile.js?v=2"></script>
+<script>
+(function(){
+var D=window.GROUPS||[],E=function(i){return document.getElementById(i)},e=function(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')};
+var ST=[['Active','st-r'],['Disrupted','st-a'],['Inactive','st-n'],['Defunct','st-n']],MO={RaaS:'Ransomware service'};
+function draw(){
+  var q=E('q').value.trim().toLowerCase(),s=E('fs').value,m=E('fm').value,n=0,h='';
+  ST.forEach(function(r){
+    if(s&&s!==r[0])return;
+    var L=D.filter(function(d){return d.status===r[0]&&(!m||d.model===m)&&(!q||(d.name+' '+d.model+' '+d.note+' '+d.active).toLowerCase().indexOf(q)>-1)});
+    if(!L.length)return;n+=L.length;
+    h+='<section class="dsec"><h2>'+r[0]+' <span>'+L.length+'</span></h2><div class="dgrid">'+L.map(function(d){
+      return '<a class="dcard" href="'+d.slug+'">'+(d.img?'<img class="logo" src="'+d.img+'" alt="" loading="lazy" onerror="this.remove()">':'')+'<div><h3>'+e(d.name)+'</h3><div class="dst"><span class="'+r[1]+'">'+d.status+'</span><span>'+e(MO[d.model]||d.model)+'</span><span>'+e(d.active)+'</span></div><p>'+e(d.note)+'</p></div></a>'
+    }).join('')+'</div></section>';
+  });
+  E('list').innerHTML=h||'<p class="dnone">No groups match that. Clear the search or pick another status.</p>';
+  E('count').textContent=n+' of '+D.length+' groups';
+}
+['q','fs','fm'].forEach(function(i){E(i).addEventListener('input',draw)});draw();
+})();
+</script>
+</body></html>

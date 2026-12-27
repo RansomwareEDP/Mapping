@@ -1,203 +1,67 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en"><head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Post-Garantex Sanctions-Evasion Network: Link Analysis</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Space+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/profile.css?v=2">
 <style>
-:root {
-  --bg-primary: #0d1117;
-  --bg-secondary: #161b22;
-  --bg-tertiary: #1c2128;
-  --bg-card: #21262d;
-  --border: #30363d;
-  --border-muted: #21262d;
-  --text-primary: #e6edf3;
-  --text-secondary: #8b949e;
-  --text-muted: #6e7681;
-  --accent-red: #f85149;
-  --accent-orange: #d29922;
-  --accent-blue: #58a6ff;
-  --accent-green: #3fb950;
-  --accent-purple: #bc8cff;
-  --accent-yellow: #e3b341;
-  --badge-confirmed-bg: #0d4429;
-  --badge-confirmed-text: #3fb950;
-  --badge-confirmed-border: #238636;
-  --badge-credible-bg: #172b4d;
-  --badge-credible-text: #58a6ff;
-  --badge-credible-border: #1f6feb;
-  --badge-inference-bg: #2d1b69;
-  --badge-inference-text: #bc8cff;
-  --badge-inference-border: #6e40c9;
-  --badge-single-bg: #3b1f1f;
-  --badge-single-text: #f85149;
-  --badge-single-border: #b91c1c;
-  --header-height: 56px;
-  --panel-width: 380px;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; }
-body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-  background: var(--bg-primary); color: var(--text-primary);
-  line-height: 1.55; font-size: 14px; overflow: hidden;
-}
-a { color: var(--accent-blue); text-decoration: none; }
-a:hover { text-decoration: underline; }
-
-/* HEADER */
-.site-header {
-  position: fixed; top: 0; left: 0; right: 0; height: var(--header-height);
-  background: var(--bg-secondary); border-bottom: 1px solid var(--border);
-  display: flex; align-items: center; padding: 0 20px; z-index: 100; gap: 14px;
-}
-.site-header .logo {
-  font-size: 13px; font-weight: 700; color: var(--text-secondary);
-  letter-spacing: 0.08em; text-transform: uppercase;
-}
-.site-header .divider { color: var(--border); }
-.site-header .profile-title { font-size: 14px; font-weight: 600; color: var(--text-primary); }
-.site-header .node-type-tag {
-  font-size: 11px; color: var(--text-muted); background: var(--bg-tertiary);
-  border: 1px solid var(--border); border-radius: 4px; padding: 2px 8px; letter-spacing: 0.04em;
-}
-.header-meta { margin-left: auto; font-size: 11px; color: var(--text-muted); }
-
-/* LAYOUT */
-.stage {
-  position: fixed; top: var(--header-height); left: 0; right: var(--panel-width); bottom: 0;
-  overflow: hidden;
-}
-#graph { width: 100%; height: 100%; cursor: grab; }
-#graph.dragging { cursor: grabbing; }
-
-/* LEGEND */
-.legend {
-  position: absolute; left: 16px; bottom: 16px; z-index: 20;
-  background: rgba(22,27,34,0.92); border: 1px solid var(--border); border-radius: 8px;
-  padding: 12px 14px; font-size: 11px; max-width: 280px;
-}
-.legend h4 { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 8px; }
-.legend-row { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; color: var(--text-secondary); }
-.lg-line { width: 30px; height: 0; border-top-style: solid; flex-shrink: 0; }
-.lg-dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.25); }
-.legend .sep { height: 1px; background: var(--border-muted); margin: 8px 0; }
-
-.hint {
-  position: absolute; right: 16px; top: 16px; z-index: 20;
-  font-size: 11px; color: var(--text-muted); background: rgba(22,27,34,0.85);
-  border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px;
-}
-
-/* SIDE PANEL */
-.panel {
-  position: fixed; top: var(--header-height); right: 0; bottom: 0; width: var(--panel-width);
-  background: var(--bg-secondary); border-left: 1px solid var(--border);
-  overflow-y: auto; padding: 20px; z-index: 50;
-}
-.panel-intro h2 { font-size: 16px; margin-bottom: 8px; }
-.panel-intro p { font-size: 12.5px; color: var(--text-secondary); margin-bottom: 10px; }
-.panel-empty { color: var(--text-muted); font-size: 12px; font-style: italic; margin-top: 12px; }
-
-.node-detail .nd-name { font-size: 17px; font-weight: 700; margin-bottom: 2px; }
-.node-detail .nd-sub { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; }
-.kv { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; padding: 5px 0; border-bottom: 1px solid var(--border-muted); }
-.kv .k { color: var(--text-muted); }
-.kv .v { color: var(--text-secondary); font-weight: 600; text-align: right; max-width: 65%; }
-.nd-section-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin: 16px 0 8px; }
-
-.edge-item {
-  background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px;
-  padding: 10px 12px; margin-bottom: 8px; cursor: pointer; transition: border-color 0.15s;
-}
-.edge-item:hover { border-color: var(--accent-blue); }
-.edge-item .ei-route { font-size: 12.5px; font-weight: 600; color: var(--text-primary); margin-bottom: 5px; }
-.edge-item .ei-fig { font-size: 11.5px; color: var(--accent-yellow); margin-bottom: 6px; }
-.edge-item .ei-badges { display: flex; flex-wrap: wrap; gap: 4px; }
-
-.edge-detail .ed-route { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
-.edge-detail .ed-fig { font-size: 13px; color: var(--accent-yellow); margin-bottom: 12px; }
-.edge-detail p { font-size: 12.5px; color: var(--text-secondary); margin-bottom: 10px; }
-.tier-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; margin-bottom: 8px; }
-.tier-box .tb-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 5px; }
-.src-line { font-size: 11px; color: var(--text-muted); margin-top: 10px; }
-.src-line strong { color: var(--text-secondary); }
-
-.btn-back {
-  display: inline-block; font-size: 11px; color: var(--accent-blue); cursor: pointer;
-  margin-bottom: 14px; background: none; border: none; padding: 0;
-}
-.btn-back:hover { text-decoration: underline; }
-
-/* BADGES */
-.badge {
-  display: inline-block; font-size: 9px; font-weight: 800; text-transform: uppercase;
-  letter-spacing: 0.06em; padding: 2px 6px; border-radius: 3px; border: 1px solid; white-space: nowrap;
-}
-.badge-confirmed { background: var(--badge-confirmed-bg); color: var(--badge-confirmed-text); border-color: var(--badge-confirmed-border); }
-.badge-credible { background: var(--badge-credible-bg); color: var(--badge-credible-text); border-color: var(--badge-credible-border); }
-.badge-inference { background: var(--badge-inference-bg); color: var(--badge-inference-text); border-color: var(--badge-inference-border); }
-.badge-single { background: var(--badge-single-bg); color: var(--badge-single-text); border-color: var(--badge-single-border); }
-.badge-active { background: #2d1b00; color: #d29922; border: 1px solid #78350f; }
-.badge-struct { background: #172033; color: #58a6ff; border: 1px solid #1f4068; }
-.badge-incid  { background: #1a1a2e; color: #94a3b8; border: 1px solid #334155; }
-
-.status-pill {
-  display: inline-block; font-size: 9px; font-weight: 800; text-transform: uppercase;
-  letter-spacing: 0.06em; padding: 2px 7px; border-radius: 3px; border: 1px solid;
-}
-.st-sanctioned { background: #2d1b00; color: #d29922; border-color: #78350f; }
-.st-disrupted  { background: #3b1f1f; color: #f85149; border-color: #7f1d1d; }
-.st-active     { background: #2d1b69; color: #bc8cff; border-color: #6e40c9; }
-.st-operator   { background: #172b4d; color: #58a6ff; border-color: #1f6feb; }
-
-/* SVG node text */
-.node-label { font-size: 11px; font-weight: 700; fill: var(--text-primary); pointer-events: none; }
-.node-sub { font-size: 9px; fill: var(--text-muted); pointer-events: none; }
-.node-g { cursor: pointer; }
-.node-g circle, .node-g rect, .node-g polygon { transition: stroke-width 0.12s, opacity 0.12s; }
-.dim { opacity: 0.12; }
-.edge-line { transition: opacity 0.12s; }
+body.net{overflow:hidden}.net .stage{position:fixed;top:67px;left:0;right:430px;bottom:0;overflow:hidden}.net #graph{width:100%;height:100%;cursor:grab;display:block}.net #graph.dragging{cursor:grabbing}
+.npanel{position:fixed;top:67px;right:0;bottom:0;width:430px;background:var(--bg2);border-left:1px solid var(--rule2);overflow-y:auto;padding:26px 28px 40px}
+.npanel h1{font-size:38px;margin:10px 0 6px}.npanel p{font-size:16.5px;color:var(--text-secondary);margin-bottom:12px}.npanel .upd,.panel-empty{color:var(--faint)!important}
+.legend{border-top:1px solid var(--rule2);margin:18px 0;padding:14px 0 0;font-size:15px;color:var(--dim)}.legend h4{font:500 17px var(--serif);color:var(--cream);margin-bottom:6px}.legend-row{display:flex;align-items:center;gap:10px;padding:2px 0}.lg-line{width:30px;height:0;border-top-style:solid;flex:none}.lg-dot{width:12px;height:12px;border-radius:50%;flex:none}.legend .sep{height:10px}
+.hint{position:absolute;right:18px;top:16px;font-size:15px;color:var(--faint)}
+.nd-name,.ed-route{font:500 27px/1.2 var(--serif)}.nd-sub{color:var(--faint);font-size:16px;margin:4px 0 8px}.kv{display:flex;justify-content:space-between;gap:16px;font-size:16px;padding:8px 0;border-bottom:1px solid var(--rule)}.kv .k{color:var(--faint)}.kv .v{text-align:right;max-width:66%}
+.nd-section-label{font:500 20px var(--serif);margin:22px 0 8px}.edge-item{border-top:1px solid var(--rule2);padding:12px 0;cursor:pointer}.edge-item:hover .ei-route{color:var(--ember)}.ei-route{font-weight:500}.ei-fig,.ed-fig{color:var(--amber);font-size:16px;margin:2px 0 4px}.ei-badges{display:flex;flex-wrap:wrap;gap:2px 16px}
+.tier-box{border-top:1px solid var(--rule2);padding:10px 0}.tb-label{color:var(--faint);font-size:15.5px}.src-line{color:var(--faint);font-size:15.5px;margin-top:10px}.btn-back{font:500 16px var(--sans);color:var(--ember);background:none;border:0;padding:6px 0;margin-bottom:10px;cursor:pointer}
+.badge-active{color:var(--amber)}.badge-struct{color:#8fc4f0}.badge-incid{color:var(--dim)}.status-pill{font-weight:500;font-size:16px}.st-sanctioned{color:#ffb454}.st-disrupted{color:#ff8f7d}.st-active{color:#c9b0f5}.st-operator{color:#8fc4f0}
+.node-label{font:500 15px var(--sans);fill:var(--cream);pointer-events:none;paint-order:stroke;stroke:#15120e;stroke-width:4px}.node-g{cursor:pointer}.dim{opacity:.12}
+@media(max-width:900px){body.net{overflow:auto}.net .stage,.npanel{position:static;width:auto}.npanel{border:0;padding:24px 20px 40px}.net .stage{overflow-x:auto}.net #graph{width:820px;max-width:none;height:560px}.hint{display:none}.kv .v{overflow-wrap:anywhere}}
 </style>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-</head>
-<body>
-
-<header class="site-header">
-  <span class="logo">Ransomware EDP</span>
-  <span class="divider">/</span>
-  <span class="profile-title">Post-Garantex Sanctions-Evasion Network</span>
-  <span class="node-type-tag">Network Link Analysis</span>
-  <span class="header-meta">Updated December 2026 &middot; click any node or edge</span>
+</head><body class="net">
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="https://therenoproject.org/">The Observatory</a>
+    <nav class="top" aria-label="Main">
+      <a href="/map">Map</a>
+      <a href="/groups">Groups</a>
+      <a href="/exchanges">Exchanges</a>
+      <a href="/bphs">Hosting</a>
+      <a href="/most-wanted.html">Most wanted</a>
+      <a href="/library/">Library</a>
+    </nav>
+    <button class="allbtn" id="all" aria-expanded="false" aria-controls="panel">All pages</button>
+  </div>
+  <div class="panel" id="panel"><div class="wrap pgrid" id="pgrid"></div></div>
 </header>
-
+<main>
 <div class="stage">
   <svg id="graph"></svg>
   <div class="hint">Drag nodes to reposition &middot; drag background to pan</div>
-  <div class="legend">
-    <h4>Edge weight = transaction confidence</h4>
-    <div class="legend-row"><span class="lg-line" style="border-top-width:4px;border-top-color:#3fb950;"></span> Confirmed (forensic / official)</div>
-    <div class="legend-row"><span class="lg-line" style="border-top-width:2.5px;border-top-color:#58a6ff;"></span> Credible (single strong source)</div>
-    <div class="legend-row"><span class="lg-line" style="border-top-width:1.5px;border-top-color:#bc8cff;"></span> Analyst inference (network-level)</div>
-    <div class="legend-row"><span class="lg-line" style="border-top-width:2px;border-top-color:#f85149;border-top-style:dashed;"></span> Dashed = single source</div>
-    <div class="sep"></div>
-    <h4>Node status</h4>
-    <div class="legend-row"><span class="lg-dot" style="background:#d29922;"></span> Sanctioned</div>
-    <div class="legend-row"><span class="lg-dot" style="background:#f85149;"></span> Disrupted</div>
-    <div class="legend-row"><span class="lg-dot" style="background:#bc8cff;"></span> Active / high-risk</div>
-    <div class="legend-row"><span class="lg-dot" style="background:#58a6ff;"></span> Operator (individual)</div>
-  </div>
+  
 </div>
 
-<aside class="panel" id="panel">
+<aside class="npanel" id="npanel">
   <div class="panel-intro" id="panelIntro">
-    <h2>Post-Garantex Network</h2>
+    <a class="up" href="/exchanges">All exchange profiles</a><h1>Post-Garantex network</h1><p class="upd">Updated December 2026. Click any node or edge.</p>
     <p>Link analysis of the Russia / CIS sanctions-evasion exchange cluster that absorbed flows after the March 2025 Garantex takedown. Every edge shown is sourced; weight encodes transaction confidence and dashed lines flag single-source claims.</p>
     <p>The center is the Garantex laundromat and its sanctioned successors. The first ring is the UK-designated five-pack (26 May 2026). Outer nodes are peripheral or single-source links.</p>
-    <div class="node-library" style="margin:14px 0;border-top:1px solid rgba(255,255,255,.1);border-bottom:none;padding:12px 0 0"></div>
+    <div class="legend">
+    <h4>Edge weight = transaction confidence</h4>
+    <div class="legend-row"><span class="lg-line" style="border-top-width:4px;border-top-color:#8fcf9b;"></span> Confirmed (forensic / official)</div>
+    <div class="legend-row"><span class="lg-line" style="border-top-width:2.5px;border-top-color:#8fc4f0;"></span> Credible (single strong source)</div>
+    <div class="legend-row"><span class="lg-line" style="border-top-width:1.5px;border-top-color:#c9b0f5;"></span> Analyst inference (network-level)</div>
+    <div class="legend-row"><span class="lg-line" style="border-top-width:2px;border-top-color:#ff8f7d;border-top-style:dashed;"></span> Dashed = single source</div>
+    <div class="sep"></div>
+    <h4>Node status</h4>
+    <div class="legend-row"><span class="lg-dot" style="background:#ffb454;"></span> Sanctioned</div>
+    <div class="legend-row"><span class="lg-dot" style="background:#ff8f7d;"></span> Disrupted</div>
+    <div class="legend-row"><span class="lg-dot" style="background:#c9b0f5;"></span> Active / high-risk</div>
+    <div class="legend-row"><span class="lg-dot" style="background:#8fc4f0;"></span> Operator (individual)</div>
+  </div>
     <div id="enforcement-module"></div>
     <script src="../scripts/enforcement-module.js" data-page="exchanges/post-garantex-network.html" defer></script>
     <p class="panel-empty">Select a node to see its links, or an edge to see the two-tier assessment and source.</p>
@@ -205,6 +69,9 @@ a:hover { text-decoration: underline; }
   <div id="panelDetail" style="display:none;"></div>
 </aside>
 
+</main>
+<p id="related" hidden></p>
+<script src="/assets/profile.js?v=2"></script>
 <script>
 // ---------- DATA ----------
 const NODES = [
@@ -334,8 +201,8 @@ const svg = document.getElementById("graph");
 const SVGNS = "http://www.w3.org/2000/svg";
 let W = svg.clientWidth, H = svg.clientHeight;
 
-const statusColor = { sanctioned:"#d29922", disrupted:"#f85149", active:"#bc8cff", operator:"#58a6ff" };
-const statusFill  = { sanctioned:"#2d1b00", disrupted:"#3b1f1f", active:"#241b3a", operator:"#10233f" };
+const statusColor = { sanctioned:"#ffb454", disrupted:"#ff8f7d", active:"#c9b0f5", operator:"#8fc4f0" };
+const statusFill  = { sanctioned:"#3a2a12", disrupted:"#3d1f19", active:"#2c2440", operator:"#1b2c3c" };
 
 // seeded deterministic layout
 let seed = 7;
@@ -382,7 +249,7 @@ simulate(400);
 
 // defs (arrow markers)
 const defs = document.createElementNS(SVGNS,"defs");
-[["arrow-confirmed","#3fb950"],["arrow-credible","#58a6ff"],["arrow-inference","#bc8cff"]].forEach(([id,c])=>{
+[["arrow-confirmed","#8fcf9b"],["arrow-credible","#8fc4f0"],["arrow-inference","#c9b0f5"]].forEach(([id,c])=>{
   const m=document.createElementNS(SVGNS,"marker");
   m.setAttribute("id",id); m.setAttribute("viewBox","0 0 10 10"); m.setAttribute("refX","9"); m.setAttribute("refY","5");
   m.setAttribute("markerWidth","7"); m.setAttribute("markerHeight","7"); m.setAttribute("orient","auto-start-reverse");
@@ -396,7 +263,7 @@ svg.appendChild(viewport);
 const edgeLayer = document.createElementNS(SVGNS,"g"); viewport.appendChild(edgeLayer);
 const nodeLayer = document.createElementNS(SVGNS,"g"); viewport.appendChild(nodeLayer);
 
-const confColor = { confirmed:"#3fb950", credible:"#58a6ff", inference:"#bc8cff" };
+const confColor = { confirmed:"#8fcf9b", credible:"#8fc4f0", inference:"#c9b0f5" };
 const confWidth = { confirmed:4, credible:2.5, inference:1.5 };
 
 const edgeEls = links.map(l=>{
@@ -431,7 +298,7 @@ const nodeEls = NODES.map(n=>{
 
   const label=document.createElementNS(SVGNS,"text");
   label.setAttribute("class","node-label"); label.setAttribute("text-anchor","middle");
-  label.setAttribute("dy", (n._r||16)+13); label.textContent=n.label;
+  label.setAttribute("dy", (n._r||16)+18); label.textContent=n.label;
   g.appendChild(label);
 
   g.addEventListener("click",ev=>{ ev.stopPropagation(); showNode(n); });
@@ -495,7 +362,7 @@ function showNode(n){
       <div style="margin-bottom:12px;">${stPill[n.status]}</div>
       ${n.facts.map(f=>`<div class="kv"><span class="k">${f[0]}</span><span class="v">${f[1]}</span></div>`).join("")}
       <div class="nd-section-label">Assessment</div>
-      <p style="font-size:12.5px;color:var(--text-secondary);">${n.note}</p>
+      <p class="nd-note">${n.note}</p>
       <div class="nd-section-label">Links (${myEdges.length})</div>
       ${edgesHtml}
     </div>`;
@@ -570,5 +437,4 @@ svg.addEventListener("wheel",e=>{
 window.addEventListener("resize",()=>{ W=svg.clientWidth; H=svg.clientHeight; });
 </script>
 <script src="../assets/node-library.js?v=7"></script>
-</body>
-</html>
+</body></html>
