@@ -102,6 +102,7 @@ jobs:
       # the public chains whether those wallets still move money. Keyless.
       - name: Collect sanctioned wallet activity
         if: always()
+        timeout-minutes: 60     # normally 15 to 25; a stall must not lose the whole run
         run: python3 scripts/collect_wallets.py
 
       # Reports how old the hand-maintained evidence is. Dates, not inferences.

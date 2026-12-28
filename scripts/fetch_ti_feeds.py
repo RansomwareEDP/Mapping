@@ -14,6 +14,10 @@ Output format (groups/data/ti-feed.json):
 """
 
 import json
+import signal
+import socket
+import sys
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -212,6 +216,30 @@ KEYWORDS = {
 MAX_PER_GROUP = 10          # max articles to keep per group
 MAX_ENTRIES_PER_FEED = 50   # how many entries to scan per feed fetch
 
+# feedparser sets no network timeout of its own, so one silent server used to
+# hang the whole job until GitHub killed it after six hours (Dec 2026).
+SOCKET_TIMEOUT = 20         # seconds of silence allowed on a connection
+FEED_TIME_LIMIT = 45        # hard ceiling per feed, covers slow trickles
+
+
+@contextmanager
+def time_limit(seconds):
+    """Raise TimeoutError if the block runs longer than `seconds`."""
+    if not hasattr(signal, "SIGALRM"):      # Windows: socket timeout only
+        yield
+        return
+
+    def on_alarm(signum, frame):
+        raise TimeoutError(f"gave up after {seconds}s")
+
+    previous = signal.signal(signal.SIGALRM, on_alarm)
+    signal.alarm(seconds)
+    try:
+        yield
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, previous)
+
 
 def parse_date(entry):
     """Return a UTC ISO8601 string from a feedparser entry, or empty string."""
@@ -257,7 +285,8 @@ def fetch_feeds():
     all_entries = []
     for url in FEEDS:
         try:
-            feed = feedparser.parse(url, agent=USER_AGENT)
+            with time_limit(FEED_TIME_LIMIT):
+                feed = feedparser.parse(url, agent=USER_AGENT)
             feed_title = getattr(feed.feed, "title", url)
             count = 0
             for entry in feed.entries[:MAX_ENTRIES_PER_FEED]:
@@ -273,6 +302,9 @@ def fetch_feeds():
 
 
 def main():
+    sys.stdout.reconfigure(line_buffering=True)   # show progress live in the log
+    socket.setdefaulttimeout(SOCKET_TIMEOUT)
+
     output_path = Path("groups/data/ti-feed.json")
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
