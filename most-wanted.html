@@ -78,7 +78,6 @@
   .ref{padding:8px 14px 0;font-size:11.5px;color:var(--muted)}
   .ref a{color:var(--accent);text-decoration:none;border-bottom:1px dotted #5b6675}
   .ref a:hover{border-bottom-color:var(--accent)}
-  .nophoto{font-size:10px;color:#5b6675;margin-top:6px;max-width:78px}
   footer{padding:24px 32px;border-top:1px solid var(--line);color:var(--muted);font-size:11.5px}
   code{background:var(--panel2);padding:1px 5px;border-radius:4px;font-size:11px}
 </style>
@@ -586,13 +585,12 @@ function card(d){
   const refHTML=refs.length?`<div class="ref">Reference: ${refs.map(r=>`<a href="${r[1]}" target="_blank" rel="noopener">${esc(r[0])}</a>`).join(', ')}</div>`:'';
   const stamp=d.captured?`<div class="stamp">${esc(d.captured.label)}${d.captured.detail?`<small>${esc(d.captured.detail)}</small>`:''}</div>`:'';
   const fam=(d.family&&d.family!=='No public familial information.')?`<div class="fam"><b>Family / associations:</b> ${esc(d.family)}</div>`:'';
-  const nophoto=!d.photo?`<div class="nophoto">photo: drop photos/${d.slug}.jpg</div>`:'';
   const aliasHTML=(d.alias&&d.alias!=='-')?`<div class="alias">${esc(d.alias)}</div>`:'';
   const rewardBadge=(d.reward&&d.reward!=='-')?`<span class="b reward">${esc(d.reward.split('(')[0].trim())}</span>`:'';
   return `<div class="card ${c.cls}${d.captured?' captured':''}">
     ${stamp}
     <div class="chead">
-      <div>${photoHTML(d)}${nophoto}</div>
+      <div>${photoHTML(d)}</div>
       <div class="hbody">
         <div class="name">${esc(d.name)}</div>
         <div class="slug">${d.slug}</div>

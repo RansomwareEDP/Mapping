@@ -22,10 +22,10 @@ MAP_PACKS.coverage = {
     loaders: {
       posture: 'COLLECT-THEN-ACT',
       collectability: 'HIGH',
-      decisionSummary: 'Loader C2 monitoring should run continuously as a persistent background operation. Pre-encryption warning it produces is the highest-value victim protection mechanism in the EDP collection architecture — collection should never be traded for a tactical disruption gain.',
+      decisionSummary: 'Loader C2 monitoring should run continuously as a persistent background operation. Pre-encryption warning it produces is the highest-value victim protection mechanism in the EDP collection architecture: collection should never be traded for a tactical disruption gain.',
       methods: ['C2 Infrastructure Enumeration and Monitoring','Malware Sample Analysis','Botnet Monitoring and Sinkholing','Forum and Dark Market Monitoring'],
       preActionIndicators: ['Known loader C2 traffic detected in a specific victim network','Loader operator withdrawing forum presence or infrastructure shutdown signals','New loader family with no existing C2 fingerprint appearing in samples'],
-      collectObjectives: ['Full victim pool enumeration for active campaigns','Operator attribution confirmed — handles, infrastructure, payment wallets','Distribution infrastructure mapped (SEO networks, IoT C2 layers, drive-by domains)','Successor loader infrastructure identified and under collection']
+      collectObjectives: ['Full victim pool enumeration for active campaigns','Operator attribution confirmed: handles, infrastructure, payment wallets','Distribution infrastructure mapped (SEO networks, IoT C2 layers, drive-by domains)','Successor loader infrastructure identified and under collection']
     },
     crypters: {
       posture: 'COLLECT-ONLY',
@@ -46,8 +46,8 @@ MAP_PACKS.coverage = {
     iab: {
       posture: 'COLLECT-THEN-ACT',
       collectability: 'HIGH',
-      decisionSummary: 'IAB listing monitoring should run continuously and indefinitely. The 19-day window is operational — not a historical artifact — and every unprocessed listing is a victim notification failure. Market infrastructure disruption should only occur once victim notification pipeline is fully operational.',
-      methods: ['Forum and Market Listing Monitoring','Listing-to-DLS Correlation','Stealer Log Cross-Reference','HUMINT — Informant Development from IAB Layer'],
+      decisionSummary: 'IAB listing monitoring should run continuously and indefinitely. The 19-day window is operational, not a historical artifact, and every unprocessed listing is a victim notification failure. Market infrastructure disruption should only occur once victim notification pipeline is fully operational.',
+      methods: ['Forum and Market Listing Monitoring','Listing-to-DLS Correlation','Stealer Log Cross-Reference','HUMINT: Informant Development from IAB Layer'],
       preActionIndicators: ['IAB listing volume spike for a specific sector (healthcare, energy, financial)','Known high-value organization appears in IAB listing','Boutique IAB operator shifting from public forum to invite-only or direct communication'],
       collectObjectives: ['Victim notification pipeline fully operational and tested','Listing-to-DLS correlation pipeline processing in under 24 hours','Boutique operator financial designation package complete with blockchain tracing','Forum section takedown coordinated with Node 07 action plan']
     },
@@ -55,14 +55,14 @@ MAP_PACKS.coverage = {
       posture: 'COLLECT-ONLY',
       collectability: 'MEDIUM',
       decisionSummary: 'Exploit broker monitoring is a permanent defensive intelligence collection program. No action trigger exists at this node because disruption produces no lasting impact. The entire value of collection here is feeding patching prioritization and AV/EDR vendor coordination continuously.',
-      methods: ['Forum and Market Listing Monitoring','Malware Sample Exploit Code Cross-Reference','HUMINT — Market Participant Reporting'],
+      methods: ['Forum and Market Listing Monitoring','Malware Sample Exploit Code Cross-Reference','HUMINT: Market Participant Reporting'],
       preActionIndicators: ['Critical infrastructure product CVE appearing in criminal market listing within 7 days of disclosure','Mass purchase of a specific CVE exploit by multiple forum actors simultaneously','Known exploit broker advertising new zero-day before NVD publication'],
       collectObjectives: []
     },
     raas: {
       posture: 'COLLECT-THEN-ACT',
       collectability: 'HIGH',
-      decisionSummary: 'Passive collection — DLS monitoring, TOR enumeration, on-chain analytics, malware sample analysis, forum monitoring — should run continuously against all identified platforms. The operator node is the highest-value collection target. Premature disruption eliminates visibility while producing only temporary degradation.',
+      decisionSummary: 'Passive collection (DLS monitoring, TOR enumeration, on-chain analytics, malware sample analysis, forum monitoring) should run continuously against all identified platforms. The operator node is the highest-value collection target. Premature disruption eliminates visibility while producing only temporary degradation.',
       methods: ['TOR Infrastructure Enumeration','Affiliate Recruitment Channel Monitoring','Cryptocurrency Wallet Tracking','Leak Site and Victim Pipeline Monitoring','Malware Sample Analysis and Build Tracking'],
       preActionIndicators: ['Reduction in DLS posting frequency without corresponding victim volume decrease','Forum recruitment posting withdrawal or account suspension','Operator switching to new cryptocurrency receiving wallets without known campaign activity'],
       collectObjectives: ['Full affiliate network mapped by handle with geographic distribution assessed','All active TOR infrastructure fingerprinted and linked to operator','Admin wallet cluster documented for designation package','Successor infrastructure identified and under collection before primary action']
@@ -70,18 +70,18 @@ MAP_PACKS.coverage = {
     leaksite: {
       posture: 'COLLECT-THEN-ACT',
       collectability: 'VERY HIGH',
-      decisionSummary: 'DLS monitoring is a permanent background process that should never be suspended. LOW burn risk on DLS action reflects that DLS infrastructure is separate from core RaaS platform — disrupting a DLS does not affect the operator\'s ability to attack victims, only the extortion pressure mechanism.',
+      decisionSummary: 'DLS monitoring is a permanent background process that should never be suspended. LOW burn risk on DLS action reflects that DLS infrastructure is separate from core RaaS platform; disrupting a DLS does not affect the operator\'s ability to attack victims, only the extortion pressure mechanism.',
       methods: ['Continuous DLS Monitoring','DLS Infrastructure Enumeration','IAB Listing-to-DLS Correlation'],
-      preActionIndicators: ['DLS countdown timer acceleration without victim payment confirmation','High-value victim (critical infrastructure, healthcare) posted to DLS','Multi-brand DLS hosted on same backbone — single action can hit multiple brands'],
+      preActionIndicators: ['DLS countdown timer acceleration without victim payment confirmation','High-value victim (critical infrastructure, healthcare) posted to DLS','Multi-brand DLS hosted on same backbone: single action can hit multiple brands'],
       collectObjectives: ['Infrastructure fingerprint database current and updated within 24 hours of change','Covert access assessed and authorized if Hive model applies','All victim notifications processed from current DLS victim list','Successor hosting infrastructure identified']
     },
     bph: {
       posture: 'COLLECT-THEN-ACT',
       collectability: 'HIGH',
-      decisionSummary: 'Passive BPH collection — BGP monitoring, passive DNS, IOC feed integration, forum monitoring — should run continuously and indefinitely against all identified infrastructure. This baseline collection costs little and produces continuous customer-roster and infrastructure-mapping intelligence.',
+      decisionSummary: 'Passive BPH collection (BGP monitoring, passive DNS, IOC feed integration, forum monitoring) should run continuously and indefinitely against all identified infrastructure. This baseline collection costs little and produces continuous customer-roster and infrastructure-mapping intelligence.',
       methods: ['BGP and ASN Monitoring','IP Range and Passive DNS Monitoring','IOC Feed Integration','Abuse Database and Registry Monitoring','Forum Monitoring'],
       preActionIndicators: ['Sudden decrease in forum advertising for a specific provider (aware of LE attention)','New shell company registrations in same jurisdiction as known BPH entity','BPH provider acquiring significant new ASN block or IP ranges'],
-      collectObjectives: ['Full entity chain mapped — all legal entities and beneficial ownership chain traced','Complete criminal customer roster documented for the target provider','Upstream ISP depeering partners identified and engaged prior to action','Successor provider infrastructure identified and under collection']
+      collectObjectives: ['Full entity chain mapped: all legal entities and beneficial ownership chain traced','Complete criminal customer roster documented for the target provider','Upstream ISP depeering partners identified and engaged prior to action','Successor provider infrastructure identified and under collection']
     },
     forums: {
       posture: 'COLLECT-ONLY',
@@ -97,23 +97,23 @@ MAP_PACKS.coverage = {
       decisionSummary: 'Passive on-chain monitoring against known mixer addresses runs continuously and requires no action decision. Designation is preferred over seizure because it terminates the criminal use case while allowing continued passive monitoring of funds that remain in the mixer.',
       methods: ['On-Chain Analytics Against Known Mixer Addresses','Smart Contract Analysis (Decentralized Mixers)','Mixer Infrastructure OSINT (Centralized Services)'],
       preActionIndicators: ['Mixer transaction volume spike correlating with a major ransomware campaign','Mixer operator announcing new features or expanded capacity','New decentralized mixer protocol launching with anonymity features exceeding Tornado Cash'],
-      collectObjectives: ['Criminal customer wallet cluster map complete — all major RaaS wallets using the mixer documented','Entity chain behind centralized mixer reconstructed for designation package','Successor mixer infrastructure identified and on-chain monitoring established','Financial chain traces from mixer output to OTC/exchange endpoints documented']
+      collectObjectives: ['Criminal customer wallet cluster map complete: all major RaaS wallets using the mixer documented','Entity chain behind centralized mixer reconstructed for designation package','Successor mixer infrastructure identified and on-chain monitoring established','Financial chain traces from mixer output to OTC/exchange endpoints documented']
     },
     otc: {
       posture: 'COLLECT-THEN-ACT',
       collectability: 'MEDIUM',
-      decisionSummary: 'Passive OTC broker monitoring — forum and Telegram advertising, on-chain analytics — should run continuously. The designation decision is governed by criminal customer documentation completeness and entity chain reconstruction quality, not transaction volume alone.',
+      decisionSummary: 'Passive OTC broker monitoring (forum and Telegram advertising, on-chain analytics) should run continuously. The designation decision is governed by criminal customer documentation completeness and entity chain reconstruction quality, not transaction volume alone.',
       methods: ['Forum and Telegram Channel Monitoring','On-Chain Analytics Against Known Broker Wallets','Exchange Cooperation and KYC Data'],
-      preActionIndicators: ['OTC broker transaction volume spike following a major ransomware campaign','Broker advertising minimum transaction floor drop (accepting smaller amounts — market thinning)','Broker transferring large volumes to new wallets without corresponding customer activity'],
-      collectObjectives: ['Criminal customer wallet set documented — all major RaaS operator clusters transacting with the broker','Entity chain reconstructed for OFAC designation package','T3 Financial Crime Unit USDT blacklisting action coordinated for simultaneous execution','Successor OTC infrastructure identified and monitoring established']
+      preActionIndicators: ['OTC broker transaction volume spike following a major ransomware campaign','Broker advertising minimum transaction floor drop (accepting smaller amounts: market thinning)','Broker transferring large volumes to new wallets without corresponding customer activity'],
+      collectObjectives: ['Criminal customer wallet set documented: all major RaaS operator clusters transacting with the broker','Entity chain reconstructed for OFAC designation package','T3 Financial Crime Unit USDT blacklisting action coordinated for simultaneous execution','Successor OTC infrastructure identified and monitoring established']
     },
     exchl: {
       posture: 'COLLECT-THEN-ACT',
       collectability: 'MEDIUM',
-      decisionSummary: 'On-chain payment chain tracing and corporate registry monitoring run continuously as analytical programs. The action decision is governed by prosecution package completeness — whether the chain from ransomware proceeds to real-world assets is sufficiently documented to support asset forfeiture.',
+      decisionSummary: 'On-chain payment chain tracing and corporate registry monitoring run continuously as analytical programs. The action decision is governed by prosecution package completeness, whether the chain from ransomware proceeds to real-world assets is sufficiently documented to support asset forfeiture.',
       methods: ['On-Chain Payment Chain Tracing','Corporate Registry and Financial OSINT','Financial Institution Cooperation'],
       preActionIndicators: ['Identified launderer entity acquiring significant real estate in an accessible jurisdiction','Shell company chain approaching a jurisdiction with an extradition treaty','Financial institution SAR cluster identifying a launderer entity linked to 10+ transactions'],
-      collectObjectives: ['Payment chain traced from ransom wallet through mixing and OTC layers to launderer entity','Asset map complete — real estate, vehicles, business interests in accessible jurisdictions documented','Physical enforcement partners engaged in relevant host jurisdictions','Beneficial ownership exposure package ready for simultaneous public release']
+      collectObjectives: ['Payment chain traced from ransom wallet through mixing and OTC layers to launderer entity','Asset map complete: real estate, vehicles, business interests in accessible jurisdictions documented','Physical enforcement partners engaged in relevant host jurisdictions','Beneficial ownership exposure package ready for simultaneous public release']
     },
     ruexch: {
       posture: 'COLLECT-THEN-ACT',
@@ -142,16 +142,16 @@ MAP_PACKS.coverage = {
     mules: {
       posture: 'COLLECT-THEN-ACT',
       collectability: 'MEDIUM',
-      decisionSummary: 'SAR coordination and recruitment monitoring run continuously. Individual mule arrests without coordinator prosecution are low-value — they replace one mule with another. The collection objective is coordinator identification, which supports the prosecution package that dismantles the management layer.',
+      decisionSummary: 'SAR coordination and recruitment monitoring run continuously. Individual mule arrests without coordinator prosecution are low-value; they replace one mule with another. The collection objective is coordinator identification, which supports the prosecution package that dismantles the management layer.',
       methods: ['Financial Institution SAR Coordination','Mule Recruitment Advertising Monitoring','Mule Cooperation and Informant Development'],
       preActionIndicators: ['SAR clustering identifies a coordinator entity linked to 10+ mule accounts','Mule recruitment advertising surge correlated with a major ransomware campaign','Mule coordinator shifting to a new recruitment platform or communication channel'],
-      collectObjectives: ['Coordinator-level attribution at legal standard supported by mule cooperation and financial records','Mule network map complete — coordinator, sub-coordinators, and active account holders documented','Real-time payment network intervention plan ready with partner financial institutions','Recruitment advertising platform notifications coordinated for simultaneous disruption']
+      collectObjectives: ['Coordinator-level attribution at legal standard supported by mule cooperation and financial records','Mule network map complete: coordinator, sub-coordinators, and active account holders documented','Real-time payment network intervention plan ready with partner financial institutions','Recruitment advertising platform notifications coordinated for simultaneous disruption']
     },
     negot: {
       posture: 'COLLECT-ONLY',
       collectability: 'MEDIUM',
       decisionSummary: 'Collection against criminal negotiation services is a permanent intelligence program. Disrupting negotiation services is counterproductive: it collapses the negotiation process, increases probability of victim data publication without resolution, and eliminates a multi-operator intelligence source. The layer is not only a source: the April 22, 2026 sentencings of US incident-response and negotiation insiders who moonlighted as ALPHV affiliates (with a third plea April 20) document an insider-compromise vector inside the victim-side layer (Confirmed). The collect-only argument therefore carries a vetting requirement: OFAC screening and insider-risk controls for commercial negotiation firms, and treatment of negotiation-side telemetry as a potential adversary collection channel.',
-      methods: ['Victim Cooperation — Negotiation Communication Sharing','TOR Portal Monitoring and Cover Engagement','Ransom Note Corpus Analysis'],
+      methods: ['Victim Cooperation; Negotiation Communication Sharing','TOR Portal Monitoring and Cover Engagement','Ransom Note Corpus Analysis'],
       preActionIndicators: ['Negotiation service linguistic signature appearing under a new operator brand (confirms rebrand)','Same negotiation service detected across 3+ active RaaS operators simultaneously','Negotiation service adopting new communication channel or encryption protocol'],
       collectObjectives: []
     },

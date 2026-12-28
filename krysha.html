@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KRYSHA — ransomware ecosystem disruption planner</title>
+<title>KRYSHA: ransomware ecosystem disruption planner</title>
 <style>
 /* ============================================================
-   ENGINE STYLES — intel-console aesthetic, continuity with the
+   ENGINE STYLES: intel-console aesthetic, continuity with the
    existing tools. NO game facts live here. Layer/vector colours
    come from the content pack at runtime via inline styles.
    ============================================================ */
@@ -624,7 +624,7 @@ select:focus{border-color:var(--accent)}
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="KRYSHA — ransomware ecosystem disruption planner">
+  <meta property="og:title" content="KRYSHA; ransomware ecosystem disruption planner">
   <meta property="og:description" content="KRYSHA: a playable ransomware-ecosystem disruption simulator. Spend action points on real pressure levers; the ecosystem adapts.">
   <meta property="og:url" content="https://research.therenoproject.org/krysha.html">
   <meta property="og:image" content="https://research.therenoproject.org/og-card.png">
@@ -643,7 +643,7 @@ select:focus{border-color:var(--accent)}
     <p id="load-msg">Reading <code>content-pack-v1.json</code>.</p>
     <div id="drop" class="drop hidden">
       <b>Drag the data file(s) here</b>, or click to choose them.<br>
-      Required: <code>content-pack-v1.json</code>. Optional (for the full lever set): <code>krysha-levers-addon.json</code> — drop both together.
+      Required: <code>content-pack-v1.json</code>. Optional (for the full lever set): <code>krysha-levers-addon.json</code>; drop both together.
       <input type="file" id="filepick" accept=".json,application/json" class="hidden" multiple>
     </div>
     <div id="load-err" class="load-err"></div>
@@ -657,7 +657,7 @@ select:focus{border-color:var(--accent)}
   <div class="tag" id="title-tag"></div>
   <button class="btn primary" id="title-resume" style="display:none;margin-top:14px"></button>
 
-  <!-- DOOR SELECT — the default landing: two doors, one job each -->
+  <!-- DOOR SELECT: the default landing: two doors, one job each -->
   <div id="door-select">
     <div class="doors">
       <button class="door-card door-a" id="door-a-btn">
@@ -681,7 +681,7 @@ select:focus{border-color:var(--accent)}
     </div>
   </div>
 
-  <!-- DOOR A — the game: walkthrough (default), sandbox, historical back-tests -->
+  <!-- DOOR A: the game: walkthrough (default), sandbox, historical back-tests -->
   <div id="door-game" class="hidden">
     <button class="btn ghost door-back" id="door-a-back">‹ Back to start</button>
     <div class="section-label">New here? Start with the walkthrough</div>
@@ -753,7 +753,7 @@ select:focus{border-color:var(--accent)}
     <div class="pl-modetabs" id="pl-modetabs">
       <button data-mode="compare" class="active">Compare plans</button>
       <button data-mode="robust">Stress one plan</button>
-      <button data-mode="portfolio" title="Concurrent operations — several ops on one board under a shared budget">Concurrent ops</button>
+      <button data-mode="portfolio" title="Concurrent operations: several ops on one board under a shared budget">Concurrent ops</button>
     </div>
     <button class="btn ghost" id="pl-tour" style="margin-left:auto">▸ Guided tour</button>
     <button class="btn ghost" id="pl-guide">❔ What is this?</button>
@@ -792,7 +792,7 @@ select:focus{border-color:var(--accent)}
 
 <script>
 /* ============================================================================
-   ENGINE — knows how to READ the content pack and apply generic rules.
+   ENGINE: knows how to READ the content pack and apply generic rules.
    It contains NO group names, node names, numbers-of-record, scenarios, or
    analysis. Every such fact is pulled from PACK at runtime. Tunable numbers
    come from PACK.config (with internal fallbacks only so an older pack loads).
@@ -805,7 +805,7 @@ let PACK=null;
 /* ---- headless evaluation (Planning Mode) ----
    When HEADLESS is true the engine runs with NO DOM or persistence side effects,
    so a plan can be simulated many times to build an outcome distribution. The
-   adaptation/scoring math is untouched — only rendering, autosave and feed output
+   adaptation/scoring math is untouched, only rendering, autosave and feed output
    are short-circuited. Feed events are captured into HEADLESS_EVENTS for the
    structural critique. See the PLANNING MODE block near the end of this file.   */
 let HEADLESS=false;
@@ -814,7 +814,7 @@ let HEADLESS_EVENTS=null;
 /* ---- declared uncertainty sources (Planner decomposition) ----
    The teaching game has exactly ONE stochastic element: the operational-backfire
    coin. To stop the Planner's "outcome distribution" from being one coin flipped,
-   the Planner adds a SECOND, declared source: ADVERSARY-RESPONSE uncertainty —
+   the Planner adds a SECOND, declared source: ADVERSARY-RESPONSE uncertainty; 
    reactions the teaching game resolves deterministically (does the krysha harden
    when you go loud; does a successor step in when a brand is knocked down) become
    probabilistic draws. These two flags let the evaluator run each source in
@@ -990,7 +990,7 @@ function endTurn(){
     const prob=cfg("backfire_probability")[a.backfire_risk] ?? 0;
     if(PL_BF && Math.random() < prob){
       pushEvent("blunder",
-        `<b>${a.name}</b> backfired. The move drew attention before it bit — no pressure applied this quarter. ` +
+        `<b>${a.name}</b> backfired. The move drew attention before it bit: no pressure applied this quarter. ` +
         `<span style="color:var(--muted)">(backfire risk: ${a.backfire_risk})</span>`);
       return;
     }
@@ -1010,13 +1010,13 @@ function endTurn(){
 
   if(landing.length===0) pushEvent("info", `Quarter passes. No operations matured this turn.`);
 
-  // causal KPI feedback — one line tying the turn's dial movement to what happened
+  // causal KPI feedback: one line tying the turn's dial movement to what happened
   const after=computeScores();
   scoreDeltaLine(before, after);
 
-  // scenario win condition — ends the campaign early in victory the moment it's met
+  // scenario win condition: ends the campaign early in victory the moment it's met
   if(scenarioWinMet() && !S.ended){
-    pushEvent("triumph", `<b>Objective met.</b> You imposed the win condition — you beat history.`);
+    pushEvent("triumph", `<b>Objective met.</b> You imposed the win condition; you beat history.`);
     S.ap=S.apMax; renderAll(); document.getElementById('feed').scrollTop=0;
     endCampaign("win"); return;
   }
@@ -1034,7 +1034,7 @@ function scoreDeltaLine(before, after){
   const parts=[];
   [["A","a"],["B","b"],["C","c"]].forEach(([Lbl,k])=>{ const v=after[k]-before[k]; if(v) parts.push(`${Lbl} ${v>0?'+':''}${v}`); });
   if(before.grade!==after.grade) parts.push(`grade → <b>${after.grade}</b>`);
-  if(parts.length) pushEvent("info", `<span style="color:var(--muted)">KPI shift —</span> ${parts.join(" · ")}`);
+  if(parts.length) pushEvent("info", `<span style="color:var(--muted)">KPI shift: </span> ${parts.join(" · ")}`);
 }
 
 /* ===================== ADAPTATION ENGINE (Phase 3) =====================
@@ -1072,11 +1072,11 @@ function reconstitutionDelay(){
 function resolveAdaptation(landed){
   const A=cfg("adaptation"), H=S.hub, dims=H.dims;
 
-  // P1 — protection_reflex: going loud while protected hardens the krysha
+  // P1: protection_reflex: going loud while protected hardens the krysha
   if(H.loudPending && H.protection==="INTACT"){ H.loudPending=false;
     // ADVERSARY-RESPONSE draw: the krysha USUALLY closes ranks when you go loud while
     // protected (the protection-reflex), but a real patron does not reflex every time.
-    // advReact() returns true (always hardens) in the teaching game — unchanged there.
+    // advReact() returns true (always hardens) in the teaching game: unchanged there.
     if(advReact(0.75)){ H.protection="HARDENED"; S.protectionRevealed=true; fireDataEvent("ev_protection_harden"); } }
 
   // tick any in-progress reconstitution
@@ -1089,7 +1089,7 @@ function resolveAdaptation(landed){
     }
   }
 
-  // P2 — identity_kills_brands × franchises_bend_hierarchies_break.
+  // P2: identity_kills_brands × franchises_bend_hierarchies_break.
   // Hardened protection (you went loud while it was intact) shields reconstitution:
   // exposure no longer kills/degrades the brand. You must SEVER protection first.
   const closed = H.structure==="closed_hierarchy";
@@ -1098,10 +1098,10 @@ function resolveAdaptation(landed){
   if(H.outcome!=="BRAND_DEAD"){
     if(idHigh && shielded){
       if(!H.hardenNoted){ H.hardenNoted=true;
-        pushEvent("blunder", `Identities are exposed — but you hardened the protection first, so the state shields reconstitution and the brand survives. <span style="color:var(--muted)">(sever protection BEFORE going loud — that's the trap)</span>`); }
+        pushEvent("blunder", `Identities are exposed, but you hardened the protection first, so the state shields reconstitution and the brand survives. <span style="color:var(--muted)">(sever protection BEFORE going loud; that's the trap)</span>`); }
     } else if(idHigh && closed){
       // ADVERSARY-RESPONSE draw (decided once per run, then sticky): how cohesive is THIS
-      // instantiation of the closed hierarchy under exposure — does it actually collapse,
+      // instantiation of the closed hierarchy under exposure: does it actually collapse,
       // or does a core hold it together. advReact() always collapses in the teaching game.
       if(H._breakRoll===undefined) H._breakRoll=advReact(0.80);
       if(H._breakRoll){ H.outcome="BRAND_DEAD"; fireDataEvent("ev_brand_death"); }
@@ -1111,11 +1111,11 @@ function resolveAdaptation(landed){
       // degraded survival, or does it absorb the hit this time. Deterministic in the game.
       if(H._degradeRoll===undefined) H._degradeRoll=advReact(0.78);
       if(H._degradeRoll){ H.outcome="DEGRADED";
-        pushEvent("triumph", `Identity exposure forces <b>degraded survival</b> on the franchise — it limps on at a fraction of capacity but does not die. <span style="color:var(--muted)">(franchises bend; only closed hierarchies break)</span>`); }
+        pushEvent("triumph", `Identity exposure forces <b>degraded survival</b> on the franchise; it limps on at a fraction of capacity but does not die. <span style="color:var(--muted)">(franchises bend; only closed hierarchies break)</span>`); }
     }
   }
 
-  // P3 — reconstitution start (infra_alone_fails / trust_needs_pairing / rebrand)
+  // P3: reconstitution start (infra_alone_fails / trust_needs_pairing / rebrand)
   if(H.outcome!=="BRAND_DEAD" && H.outcome!=="DEGRADED"){
     const hit = landed.some(a=>{ const d=(a.adaptation&&a.adaptation.dimensions)||{};
       return d.infrastructure||d.trust||d.identity||(a.adaptation&&a.adaptation.removes_operator); });
@@ -1128,7 +1128,7 @@ function resolveAdaptation(landed){
     }
   }
 
-  // P4 — substitution (proxy): disruption without coordinated financial pressure lets a successor in
+  // P4: substitution (proxy): disruption without coordinated financial pressure lets a successor in
   if((H.outcome==="RECONSTITUTING"||H.outcome==="BRAND_DEAD") && !H.substitutionFired){
     if(dims.financial < A.macro_two_of_three.financial_coordinated_point){
       // ADVERSARY-RESPONSE draw: whether a successor is already staged to absorb the
@@ -1139,7 +1139,7 @@ function resolveAdaptation(landed){
     }
   }
 
-  // P5 — macro_needs_two_of_three (and whether it is HELD over time → S grade)
+  // P5: macro_needs_two_of_three (and whether it is HELD over time → S grade)
   const M=A.macro_two_of_three;
   const conds=[ dims.trust>=M.trust_cascade_point, H.outcome==="BRAND_DEAD", dims.financial>=M.financial_coordinated_point ];
   const metNow=conds.filter(Boolean).length>=M.needed;
@@ -1148,7 +1148,7 @@ function resolveAdaptation(landed){
     S.macro.heldTurns=(S.macro.heldTurns||0)+1;
   } else { S.macro.heldTurns=0; }
 
-  // WAIS — score any arrest(s) that landed, using the post-resolution hub state
+  // WAIS: score any arrest(s) that landed, using the post-resolution hub state
   const arrests=landed.filter(a=>a.adaptation && a.adaptation.removes_operator);
   if(arrests.length){
     const w=computeWAIS();
@@ -1156,7 +1156,7 @@ function resolveAdaptation(landed){
     w.total=Math.min(w.total,12); w.band=waisBand(w.total); w.turn=S.turn;
     S.wais.push(w);
     pushEvent("confirm",
-      `<b>WAIS ${w.total}/12 — ${w.band}.</b> Criticality ${w.crit}, cooperation ${w.coop}, trust cascade ${w.trust}, reconstitution ${w.recon}.` +
+      `<b>WAIS ${w.total}/12: ${w.band}.</b> Criticality ${w.crit}, cooperation ${w.coop}, trust cascade ${w.trust}, reconstitution ${w.recon}.` +
       (w.coordinated?` <span style="color:var(--accent2)">+coordination bonus</span>`:``) +
       (w.band==="HIGH"?` <span style="color:var(--accent2)">⭐ No real arrest has ever reached the HIGH band.</span>`:``));
   }
@@ -1170,7 +1170,7 @@ function unlockAchievement(id){
   const a=(PACK.achievements||[]).find(x=>x.id===id); if(!a) return;
   S.achievements.push(id);
   showToast(a.name, a.desc);
-  pushEvent("triumph", `<b>Achievement — ${a.name}:</b> ${a.desc}`);
+  pushEvent("triumph", `<b>Achievement: ${a.name}:</b> ${a.desc}`);
 }
 function checkAchievements(landed){
   if(landed && landed.length>=3) unlockAchievement("ach_endgame");
@@ -1189,7 +1189,7 @@ function showToast(name, desc){
   setTimeout(()=>{ t.style.transition='opacity .4s'; t.style.opacity='0'; setTimeout(()=>t.remove(),400); }, 5200);
 }
 
-/* ===================== CODEX (Phase 6) — glossary + reference, all from the pack ===================== */
+/* ===================== CODEX (Phase 6): glossary + reference, all from the pack ===================== */
 let codexTab="glossary", codexSearch="";
 function codexItems(tab){
   const lname=id=>{ const l=L.layersById[String(L.layerMap[id])]; return l?l.name:""; };
@@ -1204,7 +1204,7 @@ function codexItems(tab){
     case "jurisdictions": return (PACK.jurisdictions||[]).map(j=>({title:j.name, meta:j.posture+(j.arrest_available?" · arrests available":" · no arrests"),
       plain:j.note, analyst:["Enforcement: "+j.enforcement, "Leverage: "+j.leverage].join("  ·  ")}));
     case "sources": { const m=PACK.pack_meta; return [
-      {title:"KRYSHA", meta:"CREDIT", plain:"Developed by "+(m.author||"—")+". Built on the Ransomware Ecosystem Disruption Framework.", analyst:""},
+      {title:"KRYSHA", meta:"CREDIT", plain:"Developed by "+(m.author||"-")+". Built on the Ransomware Ecosystem Disruption Framework.", analyst:""},
       {title:"Source corpus", meta:m.content_version, plain:m.source_corpus, analyst:(m.source_documents||[]).join("  ·  ")},
       ...Object.entries(m.confidence_legend||{}).map(([k,v])=>({title:k.replace(/_/g," "), meta:"CONFIDENCE LABEL", plain:v, analyst:""}))]; }
   }
@@ -1221,7 +1221,7 @@ function renderCodexItems(){
 function renderCodex(){
   const tabs=[["glossary","Glossary"],["nodes","Nodes"],["actions","Actions"],["rules","Adaptation"],["jurisdictions","Jurisdictions"],["sources","Sources"]];
   document.getElementById('codex-modal').innerHTML=`
-    <div class="codex-head"><h2>Codex</h2><span class="eyebrow">${ANALYST?'analyst layer ON':'plain language — toggle Analyst (top bar) for source depth'}</span></div>
+    <div class="codex-head"><h2>Codex</h2><span class="eyebrow">${ANALYST?'analyst layer ON':'plain language: toggle Analyst (top bar) for source depth'}</span></div>
     <div class="codex-tabs">${tabs.map(([k,l])=>`<button class="codex-tab ${k===codexTab?'active':''}" data-tab="${k}">${l}</button>`).join("")}</div>
     <div class="codex-body"><input type="text" class="codex-search" id="cx-search" placeholder="Search the codex…" value="${codexSearch}"><div id="cx-list"></div></div>
     <div class="codex-foot"><span class="eyebrow">All content read from the pack · ${PACK.pack_meta.content_version}</span><span class="spacer"></span><button class="btn primary" id="cx-close">Close</button></div>`;
@@ -1337,11 +1337,11 @@ function brandName(){ return (S.mode.kind==="scenario" && S.mode.def.target) ? S
 function hubOutcomeSummary(){
   const H=S.hub, b=brandName();
   switch(H.outcome){
-    case "BRAND_DEAD": return `You forced <b>brand death</b> on ${b} — no reconstitution under the same name.`;
-    case "DEGRADED":   return `You imposed <b>degraded survival</b> on ${b} — it limps on at a fraction of capacity.`;
+    case "BRAND_DEAD": return `You forced <b>brand death</b> on ${b}: no reconstitution under the same name.`;
+    case "DEGRADED":   return `You imposed <b>degraded survival</b> on ${b}; it limps on at a fraction of capacity.`;
     case "RECONSTITUTING": return `${b} was knocked offline but is <b>reconstituting</b> (relaunch in ${H.reconTimer}).`;
     default: return H.rebrandCount>0
-        ? `${b} absorbed the hits, rebranded, and kept operating — <b>brand churn only</b>.`
+        ? `${b} absorbed the hits, rebranded, and kept operating: <b>brand churn only</b>.`
         : `${b} is largely <b>intact</b>. Little durable pressure was imposed.`;
   }
 }
@@ -1369,7 +1369,7 @@ function showAfterAction(){
   // second axis: legitimacy & blowback of the course actually played (weakest-link)
   const aarLegit = (typeof pl_planLegit==="function") ? pl_planLegit({steps:S.history.map(h=>({actionId:h.id, turn:h.turn}))}, S.mode) : null;
   const legitSec = aarLegit ? `<section><h4>Legitimacy &amp; blowback (second axis)</h4>
-      <p><b style="color:${LEGIT_COLOR[aarLegit.band]}">${aarLegit.band}</b> — effectiveness and legitimacy are separate axes: a course can grade well on effect yet be hard to authorize or defend. Your band is set, weakest-link, by ${aarLegit.draggers.map(d=>d.action.name+' ('+legitNorm(d.leg.band)+')').join(', ')}.</p></section>` : "";
+      <p><b style="color:${LEGIT_COLOR[aarLegit.band]}">${aarLegit.band}</b>: effectiveness and legitimacy are separate axes: a course can grade well on effect yet be hard to authorize or defend. Your band is set, weakest-link, by ${aarLegit.draggers.map(d=>d.action.name+' ('+legitNorm(d.leg.band)+')').join(', ')}.</p></section>` : "";
 
   let cmp="";
   if(scn){
@@ -1378,7 +1378,7 @@ function showAfterAction(){
         <div class="col you"><h5>Your run</h5><p>${hubOutcomeSummary()}</p></div>
         <div class="col"><h5>What really happened</h5><p>${scn.history_outcome||scn.open_outcome||""}</p></div>
       </div>
-      <div class="aar-verdict ${won?'win':'loss'}">${won?"▲ You beat history.":"▼ History repeated — the missed levers below were the difference."}</div>
+      <div class="aar-verdict ${won?'win':'loss'}">${won?"▲ You beat history.":"▼ History repeated: the missed levers below were the difference."}</div>
       </section>
       ${scn.beat_history_win?`<section><h4>The win condition</h4><p>${scn.beat_history_win}</p></section>`:""}
       ${missed.length?`<section><h4>Levers the real operation missed</h4><ul class="aar-list">${missed.map(m=>`<li>○ ${m}</li>`).join('')}</ul></section>`:""}
@@ -1386,9 +1386,9 @@ function showAfterAction(){
   }
 
   const waisHtml = bestW
-    ? `<span class="band-${bestW.band}">WAIS ${bestW.total}/12 — ${bestW.band}</span> (criticality ${bestW.crit} · cooperation ${bestW.coop} · trust ${bestW.trust} · reconstitution ${bestW.recon}).
-       ${bestW.band==="HIGH"?"<b>You reached the HIGH band — something no real-world arrest ever has.</b>":"The HIGH band (10–12) needs a severed protector, a collapsed trust network, and a dead brand <i>before</i> the arrest — by design, almost unreachable, mirroring the real impunity finding."}`
-    : `No arrests were made. (Arrests are only as valuable as the exposure you build first — that's what WAIS measures.)`;
+    ? `<span class="band-${bestW.band}">WAIS ${bestW.total}/12: ${bestW.band}</span> (criticality ${bestW.crit} · cooperation ${bestW.coop} · trust ${bestW.trust} · reconstitution ${bestW.recon}).
+       ${bestW.band==="HIGH"?"<b>You reached the HIGH band: something no real-world arrest ever has.</b>":"The HIGH band (10–12) needs a severed protector, a collapsed trust network, and a dead brand <i>before</i> the arrest, by design, almost unreachable, mirroring the real impunity finding."}`
+    : `No arrests were made. (Arrests are only as valuable as the exposure you build first; that's what WAIS measures.)`;
 
   document.getElementById('aar-modal').innerHTML=`
     <div class="aar-hero">
@@ -1396,7 +1396,7 @@ function showAfterAction(){
       <div>
         <div class="sub">After-Action Report · ${scn?scn.name:"Sandbox"} ${scn?("→ "+scn.target):""} · ${S.turn} ${cfg("turn_unit")}${S.turn===1?'':'s'}${S.result==="win"?' · <b style="color:#22c55e">OBJECTIVE MET</b>':S.result==="clock"?' · clock expired':''}</div>
         <h2>${hubOutcomeSummary().replace(/<[^>]+>/g,"")}</h2>
-        <div class="cap">Grade ${sc.grade} — ${gradeCaption(sc.grade)}</div>
+        <div class="cap">Grade ${sc.grade}: ${gradeCaption(sc.grade)}</div>
       </div>
     </div>
     <div class="aar-body">
@@ -1406,13 +1406,13 @@ function showAfterAction(){
           <div class="d"><div class="dv" style="color:#a855f7">${sc.b}</div><div class="dl">FSB / RIS Strife</div></div>
           <div class="d"><div class="dv" style="color:#29d3e0">${sc.c}</div><div class="dl">Ecosystem Economics</div></div>
         </div></section>
-      <section><h4>WAIS — arrest impact</h4><div class="aar-wais">${waisHtml}</div></section>
+      <section><h4>WAIS: arrest impact</h4><div class="aar-wais">${waisHtml}</div></section>
       ${legitSec}
       ${cmp}
       <section><h4>What you did</h4><ul class="aar-list">${did.length?did.map(d=>`<li>✓ ${d}</li>`).join(''):"<li>Nothing committed.</li>"}</ul></section>
       <section><h4>Achievements</h4><div class="ach-grid">${
         (PACK.achievements||[]).map(a=>{ const got=S.achievements.includes(a.id);
-          return `<div class="ach-row ${got?'':'locked'}"><span class="ach-ic">${got?'★':'☆'}</span><span><span class="an">${a.name}</span> — <span class="ad">${a.desc}</span></span></div>`;
+          return `<div class="ach-row ${got?'':'locked'}"><span class="ach-ic">${got?'★':'☆'}</span><span><span class="an">${a.name}</span>: <span class="ad">${a.desc}</span></span></div>`;
         }).join('')}</div></section>
     </div>
     <div class="aar-credit">KRYSHA · developed by <b>RENO</b> · ${PACK.pack_meta.content_version}</div>
@@ -1449,7 +1449,7 @@ function pushEvent(tone, html, toneOverride){
 /* ===================== JURISDICTION (data-driven gate) =====================
    An action is jurisdiction-relevant if its target nodes carry jurisdiction_tags,
    OR it declares a required capability (e.g. arrests need arrest_available).
-   The engine reads arrest_available etc. straight from the pack — it never
+   The engine reads arrest_available etc. straight from the pack; it never
    hard-codes that "Russia has no arrests"; that is data on the jurisdiction.   */
 function jurisdictionOptions(action){
   const tags=new Set();
@@ -1459,7 +1459,7 @@ function jurisdictionOptions(action){
   });
   let opts=PACK.jurisdictions.filter(j=>tags.has(j.id));
   // capability-gated action with no geographic target (e.g. targets the operator/raas):
-  // the actor can be pursued in any jurisdiction they travel to — offer all.
+  // the actor can be pursued in any jurisdiction they travel to: offer all.
   if(action.requires_jurisdiction_capability && opts.length===0){
     opts=PACK.jurisdictions.slice();
   }
@@ -1493,9 +1493,9 @@ function renderKPI(){
     {k:"C", name:"Economics",   v:sc.c, color:"#29d3e0"}
   ];
   // Before the campaign ends with nothing imposed, show "I" (incomplete/in progress)
-  // rather than a discouraging F — F is only a real verdict once the campaign is over.
+  // rather than a discouraging F: F is only a real verdict once the campaign is over.
   const dg = (sc.grade==="F" && !S.ended) ? "I" : sc.grade;
-  const dcap = dg==="I" ? "in progress — nothing imposed yet" : gradeCaption(sc.grade);
+  const dcap = dg==="I" ? "in progress: nothing imposed yet" : gradeCaption(sc.grade);
   const ring=(v,color)=>{ const R=20,C=2*Math.PI*R,off=C*(1-v/100);
     return `<svg width="52" height="52" viewBox="0 0 52 52">
       <circle cx="26" cy="26" r="${R}" fill="none" stroke="#1b2a3c" stroke-width="5"/>
@@ -1508,7 +1508,7 @@ function renderKPI(){
       <div class="kpi-grade-meta"><span class="gcap">${dcap}</span>
         <span class="gsub">composite grade${S.macro.achieved?' · <b style="color:var(--accent2)">macro held</b>':''}</span></div>
     </div>
-    <div class="kpi-dials">${themes.map(t=>`<div class="kpi-dial" title="${t.k} — ${t.name}">${ring(t.v,t.color)}<span class="kn">${t.name}</span></div>`).join('')}</div>`;
+    <div class="kpi-dials">${themes.map(t=>`<div class="kpi-dial" title="${t.k}: ${t.name}">${ring(t.v,t.color)}<span class="kn">${t.name}</span></div>`).join('')}</div>`;
 }
 
 function renderHUD(){
@@ -1710,13 +1710,13 @@ function renderInspector(id){
       <div class="kv"><span class="k">Pressure</span><span class="v">${st.pressure}</span></div>
       <div class="kv"><span class="k">What breaks</span></div>
       <p style="color:var(--muted);font-size:11px;margin-top:4px">${n.what_breaks||''}</p>`;
-    if(n.flag) html+=`<div class="flag-badge"><b>⚠ ${n.flag.split('—')[0].trim()}</b><br>${n.flag.includes('—')?n.flag.split('—').slice(1).join('—').trim():''}</div>`;
+    if(n.flag) html+=`<div class="flag-badge"><b>⚠ ${n.flag.split(':')[0].trim()}</b><br>${n.flag.includes(':')?n.flag.split(':').slice(1).join(':').trim():''}</div>`;
     if(ANALYST) html+=`<div class="analyst-block"><span class="eyebrow">Analyst layer</span>
-      <p><b>Enables:</b> ${n.what_it_enables||'—'}</p>
-      <p><b>Disruption:</b> ${n.disruption_method||'—'}</p>
-      <p><b>Notes:</b> ${n.analyst_notes||'—'}</p>
-      <div class="kv"><span class="k">Owner</span><span class="v" style="font-size:10px;text-align:right">${n.primary_owner||'—'}</span></div>
-      <div class="kv"><span class="k">KPI links</span><span class="v">${(n.kpi_links&&n.kpi_links.length)?n.kpi_links.join(', '):'—'}</span></div></div>`;
+      <p><b>Enables:</b> ${n.what_it_enables||'-'}</p>
+      <p><b>Disruption:</b> ${n.disruption_method||'-'}</p>
+      <p><b>Notes:</b> ${n.analyst_notes||'-'}</p>
+      <div class="kv"><span class="k">Owner</span><span class="v" style="font-size:10px;text-align:right">${n.primary_owner||'-'}</span></div>
+      <div class="kv"><span class="k">KPI links</span><span class="v">${(n.kpi_links&&n.kpi_links.length)?n.kpi_links.join(', '):'-'}</span></div></div>`;
   } else if(sp){
     const revealed = !(id===L.protectionId && !S.protectionRevealed);
     html+=`<h3>${revealed?sp.name:'Protection Layer'}</h3>
@@ -1725,7 +1725,7 @@ function renderInspector(id){
     if(id===L.protectionId && revealed){
       const pc={INTACT:'var(--muted)',HARDENED:'var(--bad)',SEVERED:'var(--accent)'}[S.hub.protection];
       html+=`<div class="kv"><span class="k">Status</span><span class="v" style="color:${pc}">${S.hub.protection}</span></div>
-        <p style="font-size:11px;color:var(--muted)">${S.hub.protection==='HARDENED'?'You went loud while it was intact. Disruption against the shielded operator is now less effective.':S.hub.protection==='SEVERED'?'Officer exposure cut the krysha loose — brand-death outcomes are now reachable on disruption.':'Intact. Going loud now (public attribution / extradition) would harden it. Sever it first.'}</p>`;
+        <p style="font-size:11px;color:var(--muted)">${S.hub.protection==='HARDENED'?'You went loud while it was intact. Disruption against the shielded operator is now less effective.':S.hub.protection==='SEVERED'?'Officer exposure cut the krysha loose: brand-death outcomes are now reachable on disruption.':'Intact. Going loud now (public attribution / extradition) would harden it. Sever it first.'}</p>`;
     }
     if(id===L.raasId){
       const H=S.hub;
@@ -1734,7 +1734,7 @@ function renderInspector(id){
         <div class="kv"><span class="k">Status</span><span class="v" style="color:${oc}">${H.outcome.replace('_',' ')}${H.outcome==='RECONSTITUTING'?' ('+H.reconTimer+')':''}</span></div>
         <div class="kv"><span class="k">Protection</span><span class="v">${H.protection}</span></div>
         <div style="margin:8px 0 4px"><span class="k" style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)">Brand exposure</span></div>
-        ${['identity','trust','financial','infrastructure'].map(d=>`<div class="kv"><span class="k">${d}</span><span class="v">${'▮'.repeat(Math.min(H.dims[d],6))||'—'} ${H.dims[d]}</span></div>`).join('')}`;
+        ${['identity','trust','financial','infrastructure'].map(d=>`<div class="kv"><span class="k">${d}</span><span class="v">${'▮'.repeat(Math.min(H.dims[d],6))||'-'} ${H.dims[d]}</span></div>`).join('')}`;
       if(S.mode.kind==='sandbox'){
         html+=`<div style="margin-top:10px"><span class="k" style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)">Sandbox: structure</span>
           <div style="display:flex;gap:6px;margin-top:6px">
@@ -1759,7 +1759,7 @@ function openActionModal(action){
   const opts=jurisdictionOptions(action);
   // Default to a jurisdiction where the action can actually proceed (e.g. an arrest
   // defaults to an arrest-available country, not a blocked one). Blocked options stay
-  // selectable on purpose — choosing them is how the player learns the protection lesson.
+  // selectable on purpose, choosing them is how the player learns the protection lesson.
   let defId = opts.length? opts[0].id : null;
   const cap=action.requires_jurisdiction_capability;
   if(cap){ const ok=opts.find(j=>j[cap]); if(ok) defId=ok.id; }
@@ -1773,11 +1773,11 @@ function openActionModal(action){
   if(opts.length){
     jurisHtml=`<div class="juris-row">
       <div class="mlabel">Jurisdiction ${action.requires_jurisdiction_capability?`· requires <b style="color:var(--accent2)">${action.requires_jurisdiction_capability.replace('_',' ')}</b>`:''}</div>
-      <select id="juris-sel">${opts.map(j=>`<option value="${j.id}" ${j.id===modalState.jurisId?'selected':''}>${j.name} — ${j.posture}</option>`).join('')}</select>
+      <select id="juris-sel">${opts.map(j=>`<option value="${j.id}" ${j.id===modalState.jurisId?'selected':''}>${j.name}: ${j.posture}</option>`).join('')}</select>
       <div class="juris-note" id="juris-note"></div></div>`;
   } else {
     jurisHtml=`<div class="juris-row"><div class="mlabel">Jurisdiction</div>
-      <div class="juris-note">No geographic constraint — this lever operates globally / non-territorially.</div></div>`;
+      <div class="juris-note">No geographic constraint; this lever operates globally / non-territorially.</div></div>`;
   }
 
   m.innerHTML=`
@@ -1856,7 +1856,7 @@ function showHelp(){
     <div class="help-body">
       <section>
         <p>In front of you is a living map of a criminal ransomware ecosystem: the people and services
-        that break into companies, extort them, and launder the money — all shielded by a mostly-hidden
+        that break into companies, extort them, and launder the money, all shielded by a mostly-hidden
         <b>protection layer</b>. Your job is to break it.</p>
       </section>
       <section>
@@ -1868,14 +1868,14 @@ function showHelp(){
       <section>
         <h4>How a turn works</h4>
         <ul class="steps">
-          <li><span class="num">1</span><span>Each turn is one <b>${unit}</b> — a block of game-time, not money. You get <b>${ap} Action Points</b> to spend, and the campaign runs <b>${turns} turns (${unit}s)</b>.</span></li>
-          <li><span class="num">2</span><span>Pick an action from the tray at the bottom. Each one shows its <b>AP cost</b>, its <b>lag</b> (how many turns/${unit}s until it takes effect), its <b>backfire risk</b>, and — for some — which <b>jurisdiction</b> you're operating in.</span></li>
+          <li><span class="num">1</span><span>Each turn is one <b>${unit}</b>: a block of game-time, not money. You get <b>${ap} Action Points</b> to spend, and the campaign runs <b>${turns} turns (${unit}s)</b>.</span></li>
+          <li><span class="num">2</span><span>Pick an action from the tray at the bottom. Each one shows its <b>AP cost</b>, its <b>lag</b> (how many turns/${unit}s until it takes effect), its <b>backfire risk</b>, and, for some, which <b>jurisdiction</b> you're operating in.</span></li>
           <li><span class="num">3</span><span>Hit <b>End Turn</b>. Time moves forward, your committed actions land after their lag, and the <b>intel feed</b> on the right tells you what happened.</span></li>
         </ul>
       </section>
       <section>
         <h4>The catch</h4>
-        <p>The machine fights back. The most visible targets are usually the wrong ones — smash a brand on
+        <p>The machine fights back. The most visible targets are usually the wrong ones: smash a brand on
         its own and it rebrands in a week; reach for an arrest where the target is state-protected and you
         make things worse. You learn how the ecosystem really works by trying to break it. There's no single
         right answer; <b>experiment.</b></p>
@@ -1888,7 +1888,7 @@ function showHelp(){
     <div class="help-foot">
       <label><input type="checkbox" id="help-dismiss"> Don't show this automatically again</label>
       <span class="spacer"></span>
-      <button class="btn primary" id="help-close">Got it — let me in</button>
+      <button class="btn primary" id="help-close">Got it: let me in</button>
     </div>`;
   document.getElementById('help-scrim').classList.remove('hidden');
   document.getElementById('help-close').onclick=()=>{
@@ -1911,7 +1911,7 @@ function wtSteps(){
   const nvec=(PACK.vectors||[]).length, njur=(PACK.jurisdictions||[]).length;
   return [
     {tag:"1 · THE IDEA", h:"The protection is the real target.",
-      body:`<p><b>Krysha</b> is Russian for “roof” — the state protection that shields ransomware
+      body:`<p><b>Krysha</b> is Russian for “roof”: the state protection that shields ransomware
         operators from arrest. This game is a living map of the Russia/CIS ransomware ecosystem.</p>
         <p>The core lesson up front: hitting the visible criminals rarely works while the <b>protection
         layer</b> stays intact. You learn how the machine really works by trying to break it.</p>`},
@@ -1924,13 +1924,13 @@ function wtSteps(){
       body:`<p>Each turn is one <b>${unit}</b>. You get <b>${ap} Action Points</b> and the campaign runs
         <b>${turns} ${unit}s</b>.</p>
         <ol class="steps">
-          <li><span class="num">1</span><span>Pick a lever from the tray — each shows its <b>AP cost</b>, its <b>lag</b> (${unit}s until it lands), its <b>backfire risk</b>, and which of ${njur} <b>jurisdictions</b> you're operating in.</span></li>
+          <li><span class="num">1</span><span>Pick a lever from the tray: each shows its <b>AP cost</b>, its <b>lag</b> (${unit}s until it lands), its <b>backfire risk</b>, and which of ${njur} <b>jurisdictions</b> you're operating in.</span></li>
           <li><span class="num">2</span><span>Hit <b>End Turn</b>. Time advances, committed actions resolve after their lag, and the <b>intel feed</b> reports what happened.</span></li>
         </ol>`},
     {tag:"4 · THE CATCH", h:"The obvious move backfires.",
       body:`<p>The machine adapts. Smash a brand on its own and it <b>rebrands in a week</b>. Reach for an
         arrest where the target is state-protected and you <b>harden the roof</b> and make things worse.</p>
-        <p>Pressure has to be <b>paired and sequenced</b> across the ${nvec} vectors — sever protection
+        <p>Pressure has to be <b>paired and sequenced</b> across the ${nvec} vectors: sever protection
         <i>before</i> going loud, pair infrastructure hits with financial pressure. There is no single right
         answer; experiment.</p>`},
     {tag:"5 · SCORING", h:"You get a graded, sourced verdict.",
@@ -1982,16 +1982,16 @@ function tutScript(){
   return [
   // ---------- PHASE A: the mistake ----------
   {eyebrow:'Welcome', h:'Let’s break the machine.',
-   body:'This is the Russia/CIS ransomware ecosystem. Money and services flow <b>left → right</b>. Your job is to disrupt it — but first, let’s watch the mistake almost everyone makes.',
+   body:'This is the Russia/CIS ransomware ecosystem. Money and services flow <b>left → right</b>. Your job is to disrupt it, but first, let’s watch the mistake almost everyone makes.',
    await:'next', cta:'Show me ›', target:null},
   {eyebrow:'Step 1 · the brand', h:'Meet the visible criminal.',
-   body:'The big square in the middle is the <b>RaaS hub</b> — the ransomware brand. It’s the obvious target. <b>Click it.</b>',
+   body:'The big square in the middle is the <b>RaaS hub</b>; the ransomware brand. It’s the obvious target. <b>Click it.</b>',
    await:'node:raas', target:tutNode('raas')},
   {eyebrow:'Step 2 · the obvious move', h:'Name and shame them?',
-   body:'That panel shows what the node is and what breaks if you hit it. The instinct is to go loud — publicly indict the operator. Let’s try exactly that.',
+   body:'That panel shows what the node is and what breaks if you hit it. The instinct is to go loud: publicly indict the operator. Let’s try exactly that.',
    await:'next', cta:'Try it ›', target:()=>document.getElementById('inspector')},
   {eyebrow:'Step 3 · go loud', h:'The “trap” lever.',
-   body:'In the Action Tray below, find <b>Public Indictment / Attribution</b> — note its <b>⚠ trap</b> tag. Click it.',
+   body:'In the Action Tray below, find <b>Public Indictment / Attribution</b>; note its <b>⚠ trap</b> tag. Click it.',
    await:'modal:a_indictment_public', target:tutAct('a_indictment_public')},
   {eyebrow:'Step 4 · commit', h:'Pull the trigger.',
    body:'This is a <b>loud</b> move against a state-protected operator. Hit <b>Commit</b> and we’ll see what it does.',
@@ -2000,37 +2000,37 @@ function tutScript(){
    body:'Nothing happens until the quarter resolves. Click <b>End Turn</b>.',
    await:'endturn', target:()=>document.getElementById('end-turn')},
   {eyebrow:'The catch', h:'You made it worse.', tone:'warn',
-   body:'Look at the <b>Protection Layer</b> (red ring) — it just <b>HARDENED</b>. You named him publicly, Moscow closed ranks, and the operator is now <i>harder</i> to touch. <b>Going loud while the roof is intact backfires.</b> This is the #1 lesson of the whole game.',
+   body:'Look at the <b>Protection Layer</b> (red ring); it just <b>HARDENED</b>. You named him publicly, Moscow closed ranks, and the operator is now <i>harder</i> to touch. <b>Going loud while the roof is intact backfires.</b> This is the #1 lesson of the whole game.',
    await:'next', cta:'Rewind & do it right ›', target:tutNode('protection')},
   // ---------- PHASE B: the right way ----------
   {eyebrow:'Reset', h:'Deal with the roof first.',
-   body:'Fresh board. “Krysha” means <b>roof</b> — the state protection shielding the operator. The rule: <b>cut the roof loose before you go loud.</b> That hidden node is the protection layer.',
+   body:'Fresh board. “Krysha” means <b>roof</b>: the state protection shielding the operator. The rule: <b>cut the roof loose before you go loud.</b> That hidden node is the protection layer.',
    await:'next', cta:'Let’s do it ›', target:tutNode('protection'),
    pre:function(){ startGame({kind:'sandbox', def:{name:'Sandbox'}}); }},
   {eyebrow:'Step 1 · sever', h:'Expose the protector.',
-   body:'Under <b>Protection-Layer Disruption</b> in the tray, pick <b>Officer Financial Exposure Operation</b> — it turns the protection relationship into a liability.',
+   body:'Under <b>Protection-Layer Disruption</b> in the tray, pick <b>Officer Financial Exposure Operation</b>; it turns the protection relationship into a liability.',
    await:'modal:a_officer_exposure', target:tutAct('a_officer_exposure')},
   {eyebrow:'Step 1 · commit', h:'Commit the sever.',
-   body:'Three Action Points, but worth it — this is what makes brand-death reachable. Hit <b>Commit</b>.',
+   body:'Three Action Points, but worth it; this is what makes brand-death reachable. Hit <b>Commit</b>.',
    await:'commit:a_officer_exposure', block:false, target:()=>document.getElementById('m-confirm')},
   {eyebrow:'Step 2 · pair it', h:'Now add paired pressure.',
-   body:'One lever is never enough. Pair the sever with financial pressure: pick <b>FNS Lifestyle-Inconsistency Referral</b> — it squeezes the money <i>and</i> helps cut the roof loose.',
+   body:'One lever is never enough. Pair the sever with financial pressure: pick <b>FNS Lifestyle-Inconsistency Referral</b>; it squeezes the money <i>and</i> helps cut the roof loose.',
    await:'modal:a_fns_referral', target:tutAct('a_fns_referral')},
   {eyebrow:'Step 2 · commit', h:'Commit the pair.',
    body:'That spends your last point this quarter. <b>Commit.</b> Sever + financial = the paired pressure the model rewards.',
    await:'commit:a_fns_referral', block:false, target:()=>document.getElementById('m-confirm')},
   {eyebrow:'Step 3 · end the quarter', h:'Set it in motion.',
-   body:'Click <b>End Turn</b>. These levers have <b>lag</b> — they mature over the next few quarters.',
+   body:'Click <b>End Turn</b>. These levers have <b>lag</b>; they mature over the next few quarters.',
    await:'endturn', target:()=>document.getElementById('end-turn')},
   {eyebrow:'Fast-forward', h:'Watch them land.',
    body:'Real operations take time. We’ll skip ahead a few quarters so you can see your moves mature.',
    await:'next', cta:'Fast-forward ▸', target:()=>document.getElementById('kpi'),
    run:function(){ let g=0; while(S && S.hub && S.hub.protection!=='SEVERED' && !S.ended && S.turn<S.maxTurns && g<6){ endTurn(); g++; } }},
   {eyebrow:'The payoff', h:'The roof is gone.', tone:'win',
-   body:'The Protection Layer is now <b>SEVERED</b> — the shield is cut. Brand-death is finally reachable. Same operator, opposite result: going loud first <i>hardened</i> the roof; severing first <i>opened</i> it. <b>Sequence is everything.</b>',
+   body:'The Protection Layer is now <b>SEVERED</b>; the shield is cut. Brand-death is finally reachable. Same operator, opposite result: going loud first <i>hardened</i> the roof; severing first <i>opened</i> it. <b>Sequence is everything.</b>',
    await:'next', cta:'I’ve got it ›', target:tutNode('protection')},
   {eyebrow:'Before you go · the dice', h:'Moves can backfire.', tone:'warn',
-   body:'One thing we held back while teaching: every move carries a chance of <b>backfiring</b>. Watch the feed — we commit a loud, risky move and resolve the quarter, and this time it backfires. It <b>drew attention before it bit and applied no pressure at all</b>. Riskier levers backfire more often. That uncertainty is real, and it is exactly why the Planner runs a plan <b>many times</b> instead of once.',
+   body:'One thing we held back while teaching: every move carries a chance of <b>backfiring</b>. Watch the feed; we commit a loud, risky move and resolve the quarter, and this time it backfires. It <b>drew attention before it bit and applied no pressure at all</b>. Riskier levers backfire more often. That uncertainty is real, and it is exactly why the Planner runs a plan <b>many times</b> instead of once.',
    await:'next', cta:'Makes sense ›', target:()=>document.getElementById('feed'),
    pre:function(){
      startGame({kind:'sandbox', def:{name:'Sandbox'}});
@@ -2041,7 +2041,7 @@ function tutScript(){
      Math.random=function(){ return 0.999; };   // restore the teaching suppression
    }},
   {eyebrow:'Over to you', h:'The board is yours.', tone:'win',
-   body:'That’s the core loop: <b>sever the roof, then pile on paired financial + infrastructure pressure.</b> Now a fresh sandbox — real randomness back on, no single right answer. Experiment.',
+   body:'That’s the core loop: <b>sever the roof, then pile on paired financial + infrastructure pressure.</b> Now a fresh sandbox: real randomness back on, no single right answer. Experiment.',
    await:'next', cta:'Start playing ▸', target:null}
   ];
 }
@@ -2122,7 +2122,7 @@ function tutWrap(){
   const _modal=openActionModal; openActionModal=function(a){ _modal(a); tutNotify('modal',a.id); };
   const _spend=spendAction; spendAction=function(a,j){ _spend(a,j); tutNotify('commit',a.id); };
   const _end=endTurn; endTurn=function(){ _end(); tutNotify('endturn'); };
-  // #end-turn's onclick was bound to the original endTurn at boot — rebind to the wrapped one
+  // #end-turn's onclick was bound to the original endTurn at boot: rebind to the wrapped one
   const etb=document.getElementById('end-turn'); if(etb) etb.onclick=endTurn;
   const _close=closeModal; closeModal=function(){ _close();
     if(TUT.on){ const s=TUT.steps[TUT.i]; if(s&&typeof s.await==='string'&&s.await.indexOf('commit:')===0) tutStepBack(); } };
@@ -2159,27 +2159,27 @@ function tutFinish(){ var k=TUT.kind; tutCleanup(); if(k==='game') startGame({ki
 // Launch the game's interactive tutorial (called from the Door A "Guided walkthrough" card).
 function startWalkthrough(){ tutStart(); }
 
-/* ===================== INTERACTIVE TUTORIAL — THE PLANNER =====================
+/* ===================== INTERACTIVE TUTORIAL: THE PLANNER =====================
    The Planner is the more complex surface, so it gets its own guided tour. It reuses the
    same spotlight engine, but advances by POLLING planner state (PLN.*) via each step's
-   check() — because the planner re-renders its whole DOM on every click and wires handlers
+   check(), because the planner re-renders its whole DOM on every click and wires handlers
    with inline closures that can't be function-wrapped. Arc mirrors the game (fail-first
    contrast): build a naive infra-only Plan A, then a sever+paired Plan B, Evaluate, and see
-   the model rank B above A — the same lesson, proven analytically.                       */
+   the model rank B above A: the same lesson, proven analytically.                       */
 const PL_TOUR_KEY='krysha_planner_tour_v1';
 function tutPlannerScript(){
   var sel=function(s){ return function(){ return document.querySelector(s); }; };
   var planHas=function(i,id){ return function(){ return PLN.plans[i] && PLN.plans[i].steps.some(function(s){return s.actionId===id;}); }; };
   return [
   {eyebrow:'The Planner', h:'Decision support, not a forecast.',
-    body:'This is the other side of KRYSHA. You don’t play here — you <b>bring a plan</b>, and the model runs it many times against how the ecosystem actually behaves, then grades how <b>consistent</b> it is. It tells you which course of action holds up. <b>It is not a prediction.</b>',
+    body:'This is the other side of KRYSHA. You don’t play here; you <b>bring a plan</b>, and the model runs it many times against how the ecosystem actually behaves, then grades how <b>consistent</b> it is. It tells you which course of action holds up. <b>It is not a prediction.</b>',
     await:'next', cta:'Show me ›', target:null},
   {eyebrow:'Step 1 · the coalition', h:'Who’s at the table = your capacity.',
-    body:'Your points each quarter come from <b>who joins the coalition</b>, and each partner unlocks its own levers. For this tour, bring everyone in — click <b>✦ All</b>.',
+    body:'Your points each quarter come from <b>who joins the coalition</b>, and each partner unlocks its own levers. For this tour, bring everyone in: click <b>✦ All</b>.',
     check:function(){ var m=pl_coalitionRoster().members,set=pl_coalSet(); return m.length>0&&m.every(function(x){return set.has(x.actor);}); },
     target:sel('#pl-coal-all')},
   {eyebrow:'Compare two plans', h:'A dumb plan vs a smart one.',
-    body:'You’re in <b>Compare plans</b> mode. We’ll build two courses of action and let the model rank them — the same lesson the game teaches, proven analytically.',
+    body:'You’re in <b>Compare plans</b> mode. We’ll build two courses of action and let the model rank them: the same lesson the game teaches, proven analytically.',
     await:'next', cta:'Build Plan A ›', target:sel('#pl-modetabs')},
   {eyebrow:'Plan A · the obvious move', h:'Just seize infrastructure.',
     body:'The naive plan: hit the visible infrastructure. On the map, click <b>Leak-Site Hosting Stack</b>.',
@@ -2190,7 +2190,7 @@ function tutPlannerScript(){
     check:planHas(0,'a_leaksite_takedown'),
     target:sel('.pl-chip[data-add="a_leaksite_takedown"]')},
   {eyebrow:'Plan A done', h:'Infrastructure only.',
-    body:'That’s Plan A — one infrastructure hit, nothing paired. Now a smarter Plan B to compare it against.',
+    body:'That’s Plan A; one infrastructure hit, nothing paired. Now a smarter Plan B to compare it against.',
     await:'next', cta:'Start Plan B ›', target:null},
   {eyebrow:'Plan B', h:'Add a second plan.',
     body:'Click <b>＋ plan</b> to start Plan B.',
@@ -2201,11 +2201,11 @@ function tutPlannerScript(){
     check:function(){ return PLN.selNode==='protection'; },
     target:sel('.pl-node[data-node="protection"]')},
   {eyebrow:'Plan B · sever', h:'Cut the roof loose.',
-    body:'Add <b>Officer Financial Exposure Operation</b> — this severs the protection.',
+    body:'Add <b>Officer Financial Exposure Operation</b>; this severs the protection.',
     check:planHas(1,'a_officer_exposure'),
     target:sel('.pl-chip[data-add="a_officer_exposure"]')},
   {eyebrow:'Plan B · pair it', h:'Add paired pressure.',
-    body:'From the same node, add <b>FNS Lifestyle-Inconsistency Referral</b> — financial pressure that also helps sever the roof. Sever + financial = paired.',
+    body:'From the same node, add <b>FNS Lifestyle-Inconsistency Referral</b>; financial pressure that also helps sever the roof. Sever + financial = paired.',
     check:planHas(1,'a_fns_referral'),
     target:sel('.pl-chip[data-add="a_fns_referral"]')},
   {eyebrow:'Judge them', h:'Run the model.',
@@ -2213,10 +2213,10 @@ function tutPlannerScript(){
     check:function(){ return PLN.view==='results'; },
     target:sel('#pl-run')},
   {eyebrow:'The verdict', h:'Paired pressure wins.', tone:'win',
-    body:'The model ranks <b>Plan B above Plan A</b>: severing the roof and pairing financial pressure is structurally stronger than an infrastructure-only hit — exactly what the game teaches. The grade is <b>model-consistency, not a forecast</b>, with the reasons cited from the rules.',
+    body:'The model ranks <b>Plan B above Plan A</b>: severing the roof and pairing financial pressure is structurally stronger than an infrastructure-only hit, exactly what the game teaches. The grade is <b>model-consistency, not a forecast</b>, with the reasons cited from the rules.',
     await:'next', cta:'Got it ›', target:null},
   {eyebrow:'Over to you', h:'Now bring your own plan.', tone:'win',
-    body:'That’s the Planner. Build a real course of action and stress-test it — <b>compare</b> options, <b>stress one plan</b> across different worlds, or run <b>concurrent ops</b> under a shared budget.',
+    body:'That’s the Planner. Build a real course of action and stress-test it: <b>compare</b> options, <b>stress one plan</b> across different worlds, or run <b>concurrent ops</b> under a shared budget.',
     await:'next', cta:'Finish ▸', target:null}
   ];
 }
@@ -2309,21 +2309,21 @@ function renderLegend(){
 /* ============================== TITLE / MENU ============================== */
 function buildTitle(){
   document.getElementById('title-tag').textContent =
-    "Krysha — Russian for “roof”: the state protection that shields the operators. "+
-    "A living map of the Russia/CIS ransomware ecosystem — spend limited action points on real "+
+    "Krysha: Russian for “roof”: the state protection that shields the operators. "+
+    "A living map of the Russia/CIS ransomware ecosystem: spend limited action points on real "+
     "pressure levers and learn how it works by trying to break it.";
   // resume banner if a live campaign is saved
   const rb=document.getElementById('title-resume'); const sv=loadSave();
   if(sv && sv.S && !sv.S.ended){
     rb.style.display='inline-block';
-    const m=sv.S.mode; rb.textContent=`▸ Resume — ${m.kind==='scenario'?m.def.name:'Sandbox'} · ${sv.S.mode?('Q'+sv.S.turn):''}`;
+    const m=sv.S.mode; rb.textContent=`▸ Resume: ${m.kind==='scenario'?m.def.name:'Sandbox'} · ${sv.S.mode?('Q'+sv.S.turn):''}`;
     rb.onclick=resumeGame;
   } else rb.style.display='none';
 
   // always land on the door-select (the default landing), not deep in a sub-pane
   showDoorSelect();
 
-  // DOOR A ▸ walkthrough card (the highlighted, recommended entry — default landing path)
+  // DOOR A ▸ walkthrough card (the highlighted, recommended entry: default landing path)
   const wt=document.getElementById('walkthrough-modes'); wt.innerHTML='';
   const wc=modeCard({
     title:"▸ Guided walkthrough", target:"5-minute intro to the whole model", diff:"START HERE",
@@ -2350,7 +2350,7 @@ function buildTitle(){
     }));
   });
   // NOTE: Current-ops (live-actor, open-outcome) boards now live inside The Planner
-  // as a selectable board type — see boardOpts in pl_renderBuilder.
+  // as a selectable board type: see boardOpts in pl_renderBuilder.
 }
 /* ---- door navigation (two-door front) ---- */
 function showDoorSelect(){
@@ -2370,8 +2370,8 @@ function modeCard({title,target,diff,desc,open,onpick}){
   c.onclick=onpick; return c;
 }
 
-/* Seed the board's starting state: from the scenario's `start` block, or — for
-   sandbox — from the real 2026 intel_feed so free play mirrors the current board. */
+/* Seed the board's starting state: from the scenario's `start` block, or, for
+   sandbox, from the real 2026 intel_feed so free play mirrors the current board. */
 function applyStartState(mode){
   const sev={NORMAL:0,PRESSURED:1,DEGRADED:2};
   const setNode=(id,status)=>{ const s=S.nodeState[id]; if(!s) return;
@@ -2395,7 +2395,7 @@ function applyStartState(mode){
       const status=(e.status==="DISRUPTED"||e.status==="DEGRADED")?"DEGRADED":(e.status==="RECONSTITUTING")?"PRESSURED":null;
       if(status) setNode(e.node, status);
     });
-    pushEvent("info", `Sandbox seeded from the live 2026 board (intel feed as of ${PACK.intel_feed?PACK.intel_feed.as_of:"latest"}). Several nodes start already degraded — free play from the real current state.`);
+    pushEvent("info", `Sandbox seeded from the live 2026 board (intel feed as of ${PACK.intel_feed?PACK.intel_feed.as_of:"latest"}). Several nodes start already degraded: free play from the real current state.`);
   }
 }
 
@@ -2407,7 +2407,7 @@ function startGame(mode){
   const ml=document.getElementById('mode-min');
   ml.textContent = mode.kind==='sandbox' ? "Sandbox · full ecosystem"
     : `Scenario · ${mode.def.name} → ${mode.def.target}`;
-  // objective bar (scenarios only) — shows the distinct goal so it isn't "just sandbox"
+  // objective bar (scenarios only): shows the distinct goal so it isn't "just sandbox"
   const ob=document.getElementById('objbar');
   if(mode.kind==='scenario'){
     const d=mode.def, isOpen=!!d.open_outcome;
@@ -2480,7 +2480,7 @@ function showDrop(errMsg){
   const h2=document.getElementById('load-h2'); if(h2) h2.textContent="Couldn’t load the data file";
   document.getElementById('load-msg').innerHTML=
     "The simulator needs its data file, <code>content-pack-v1.json</code>, to run. "
-    +"On the live site that loads automatically — seeing this usually means the page was opened "
+    +"On the live site that loads automatically; seeing this usually means the page was opened "
     +"straight from disk, so the browser blocked the data load.<br><br>"
     +"<b>To run it here:</b> drop the file(s) below, or re-open the page through its website / a local server.";
   document.getElementById('drop').classList.remove('hidden');
@@ -2519,7 +2519,7 @@ function readFiles(fileList){
 }
 
 /* ============================================================================
-   PLANNING MODE — "THE PLANNER"  (decision support, not a teaching game)
+   PLANNING MODE: "THE PLANNER"  (decision support, not a teaching game)
    Reuses the adaptation/scoring engine HEADLESSLY: a plan is simulated many
    times to build an outcome distribution, a rule-cited structural critique,
    KPI spread and a model-consistency grade. No engine math is duplicated here.
@@ -2580,10 +2580,10 @@ function pl_legitBadgeHtml(legit){
 function pl_legitDebriefHtml(legit){
   if(!legit) return '';
   const flagged=legit.perLever.filter(p=>(LEGIT_RANK[p.leg.band]||2)<3).sort((a,b)=>(LEGIT_RANK[a.leg.band]||2)-(LEGIT_RANK[b.leg.band]||2));
-  if(!flagged.length) return '<div class="pl-cost">Every committed lever is HIGH-legitimacy — a clean, defensible course of action.</div>';
+  if(!flagged.length) return '<div class="pl-cost">Every committed lever is HIGH-legitimacy: a clean, defensible course of action.</div>';
   const rows=flagged.map(p=>{ const c=LEGIT_COLOR[p.leg.band]||'#7a93ad'; const L=p.action.legitimacy||{};
     const note=(p.leg.flipped&&p.leg.note)?p.leg.note:(L.note||'');
-    return '<li class="pl-info"><span class="ic" style="color:'+c+'">●</span><b>'+p.action.name+'</b> — <span style="color:'+c+';font-weight:700">'+legitNorm(p.leg.band)+'</span> '
+    return '<li class="pl-info"><span class="ic" style="color:'+c+'">●</span><b>'+p.action.name+'</b>: <span style="color:'+c+';font-weight:700">'+legitNorm(p.leg.band)+'</span> '
       +'<span class="rule">auth '+(L.authority||'?')+' · blowback '+(p.leg.blow||L.blowback||'?')+' · sustain '+(L.sustainability||'?')+'</span>'
       +(note?'<div style="color:var(--muted);margin-top:2px">'+note+'</div>':'')+'</li>'; }).join('');
   return '<ul class="pl-crit">'+rows+'</ul>';
@@ -2607,7 +2607,7 @@ function pl_vectorColor(vid){const v=L.vectorsById[vid];const m=cfg('vector_colo
 /* node-first action discovery (ROADMAP §6): pick a target node, see the actions that hit it */
 function pl_nodeOptions(){
   const targetable=new Set(); PACK.actions.forEach(a=>(a.targets||[]).forEach(t=>targetable.add(t)));
-  let html='<option value="__all">▸ Any target — browse all actions</option>';
+  let html='<option value="__all">▸ Any target: browse all actions</option>';
   (PACK.board_layout.layers||[]).forEach(ly=>{
     const ids=Object.keys(L.layerMap).filter(id=>String(L.layerMap[id])===String(ly.id) && targetable.has(id));
     if(!ids.length) return;
@@ -2634,7 +2634,7 @@ function pl_boardName(boardId){const m=pl_boardMode(boardId);return m.kind==='sa
 function pl_structure(mode){return mode.kind==='scenario'?(mode.def.structure||'open_franchise'):cfg('adaptation').default_sandbox_structure;}
 function pl_baseProtection(mode){return (mode.kind==='scenario'&&mode.def.start&&mode.def.start.hub&&mode.def.start.hub.protection)||'INTACT';}
 
-/* ===== CAMPAIGN RESOURCES — coalition capacity + capability gate (planner only) =====
+/* ===== CAMPAIGN RESOURCES: coalition capacity + capability gate (planner only) =====
    Points/quarter come from WHO is at the table (the coalition), not a flat number; a
    lever is only usable if its actor is in the coalition (hard gate). Roster is data-driven
    (addon `coalition`), so an airgapped deployment can extend it without code. Surge + windows
@@ -2654,12 +2654,12 @@ function pl_coalitionRoster(){
 function pl_coalMember(actor){ return pl_coalitionRoster().members.find(m=>m.actor===actor); }
 function pl_coalSet(){ return new Set(PLN.coalition&&PLN.coalition.length?PLN.coalition:['WESTERN_LE']); }
 function pl_baseCapacity(){ let cap=0; pl_coalSet().forEach(a=>{ const m=pl_coalMember(a); cap+=m?(m.capacity||1):1; }); return cap; }
-/* PASS 2 — Phobos Quarter (surge) + planned windows feed these two hooks. */
+/* PASS 2: Phobos Quarter (surge) + planned windows feed these two hooks. */
 const DEFAULT_WINDOW_TYPES=[
-  {id:'travel',name:'Travel window',grants_actor:'ALLIED_LE',capacity:1,note:'Operator leaves protected territory — arrests become possible this quarter.'},
-  {id:'political',name:'Political crack',grants_actor:'INDUCED_RUSSIAN_SIDE',capacity:1,note:'The krysha wavers — Russian-side predation can be induced this quarter.'},
-  {id:'funding',name:'Funding / task-force surge',capacity:3,note:'Extra resources land this quarter — pure capacity.'},
-  {id:'media',name:'Media moment',grants_actor:'MEDIA',capacity:1,note:'A leak or story breaks — the press channel opens this quarter.'}
+  {id:'travel',name:'Travel window',grants_actor:'ALLIED_LE',capacity:1,note:'Operator leaves protected territory; arrests become possible this quarter.'},
+  {id:'political',name:'Political crack',grants_actor:'INDUCED_RUSSIAN_SIDE',capacity:1,note:'The krysha wavers; Russian-side predation can be induced this quarter.'},
+  {id:'funding',name:'Funding / task-force surge',capacity:3,note:'Extra resources land this quarter; pure capacity.'},
+  {id:'media',name:'Media moment',grants_actor:'MEDIA',capacity:1,note:'A leak or story breaks; the press channel opens this quarter.'}
 ];
 function pl_windowTypes(){ const w=PACK._addon&&PACK._addon.windows; return (w&&w.types&&w.types.length)?w.types:DEFAULT_WINDOW_TYPES; }
 function pl_windowType(id){ return pl_windowTypes().find(x=>x.id===id); }
@@ -2676,7 +2676,7 @@ function pl_actorsAt(t){
   pl_windowsAt(t).forEach(w=>{ if(w.grants_actor) set.add(w.grants_actor); }); // window unlocks an actor this quarter
   return set;
 }
-/* OGA authorization (the green-light): analyst-controlled — always-on toggle, or placed
+/* OGA authorization (the green-light): analyst-controlled; always-on toggle, or placed
    per quarter as an "authorization" window. The heaviest OGA levers need it. */
 function pl_authAt(t){ return !!PLN.ogaAlwaysAuth || (PLN.windows||[]).some(w=>w.type==='authorization' && +w.quarter===+(t||1)); }
 /* a lever is usable only if its actor is at the table AND (if it needs one) authorization is live.
@@ -2784,40 +2784,40 @@ function pl_critique(plan, mode, cell, world){
   const paired=dims.financial>0||dims.identity>0;
   // pairing
   if(dims.infrastructure>0 && !paired)
-    add('warn','Infrastructure pressure with no paired money or identity vector. The framework predicts reconstitution within ~90 days — a sinkhole or seizure alone never sticks.','infra_alone_fails','CONFIRMED');
+    add('warn','Infrastructure pressure with no paired money or identity vector. The framework predicts reconstitution within ~90 days: a sinkhole or seizure alone never sticks.','infra_alone_fails','CONFIRMED');
   else if(dims.infrastructure>0 && paired)
     add('good','Infrastructure pressure is paired with a money/identity vector, so disruption is slowed rather than shrugged off.','trust_needs_pairing','CONFIRMED');
   // protection / loud
   if(baseProt==='HARDENED')
-    add('warn','Protection starts hardened — until it is severed, the state shields reconstitution and identity exposure cannot kill the brand. Sever first.','protection_reflex','CONFIRMED');
+    add('warn','Protection starts hardened: until it is severed, the state shields reconstitution and identity exposure cannot kill the brand. Sever first.','protection_reflex','CONFIRMED');
   if(loudBeforeSever)
-    add('warn','A loud action (public attribution/indictment) lands while protection is still intact and unsevered. This hardens the krysha — the protection-reflex trap. Sever protection BEFORE going loud.','protection_reflex','CONFIRMED');
+    add('warn','A loud action (public attribution/indictment) lands while protection is still intact and unsevered. This hardens the krysha: the protection-reflex trap. Sever protection BEFORE going loud.','protection_reflex','CONFIRMED');
   if(baseProt==='INTACT' && totalSever>0 && totalSever<sevThr)
     add('info','Severing effort ('+totalSever+' pt) is below the threshold ('+sevThr+'). Protection is pressured but not severed, so it still shields reconstitution.','protection','CONFIRMED');
   if(totalSever>=sevThr)
-    add('good','Severing effort reaches the threshold ('+totalSever+'/'+sevThr+') — protection can be cut, making disruption stick instead of bouncing back.','protection','CONFIRMED');
+    add('good','Severing effort reaches the threshold ('+totalSever+'/'+sevThr+'): protection can be cut, making disruption stick instead of bouncing back.','protection','CONFIRMED');
   // identity vs structure
   if(dims.identity>=thr && closed)
-    add('good','Identity exposure ≥ threshold ('+dims.identity+'/'+thr+') against a closed hierarchy: the brand-death pathway is open — internal trust collapses.','identity_kills_brands','CONFIRMED');
+    add('good','Identity exposure ≥ threshold ('+dims.identity+'/'+thr+') against a closed hierarchy: the brand-death pathway is open; internal trust collapses.','identity_kills_brands','CONFIRMED');
   else if(dims.identity>=thr && !closed)
     add('info','Identity exposure ≥ threshold, but this is an open franchise: exposure forces degraded survival, not brand death. Franchises bend; only closed hierarchies break.','franchises_bend_hierarchies_break','CONFIRMED');
   else if(dims.identity>0)
-    add('info','Identity exposure ('+dims.identity+'/'+thr+') is below the brand-death threshold — no personnel-driven collapse from this plan alone.','identity_kills_brands','CONFIRMED');
+    add('info','Identity exposure ('+dims.identity+'/'+thr+') is below the brand-death threshold: no personnel-driven collapse from this plan alone.','identity_kills_brands','CONFIRMED');
   // macro two-of-three
   const conds=[dims.trust>=M.trust_cascade_point, (closed&&dims.identity>=thr), dims.financial>=M.financial_coordinated_point];
   const nConds=conds.filter(Boolean).length;
   if(nConds>=M.needed)
-    add('good','Reaches '+nConds+' of 3 macro conditions {broad trust cascade · brand dissolution · coordinated financial pressure} — an ecosystem-level move is in reach.','macro_needs_two_of_three','CONFIRMED');
+    add('good','Reaches '+nConds+' of 3 macro conditions {broad trust cascade · brand dissolution · coordinated financial pressure}: an ecosystem-level move is in reach.','macro_needs_two_of_three','CONFIRMED');
   else
-    add('info','Only '+nConds+' of '+M.needed+' macro conditions met — pressure stays localized; the ecosystem-level (two-of-three) move will not fire.','macro_needs_two_of_three','CONFIRMED');
+    add('info','Only '+nConds+' of '+M.needed+' macro conditions met: pressure stays localized; the ecosystem-level (two-of-three) move will not fire.','macro_needs_two_of_three','CONFIRMED');
   // substitution (empirical)
   if(cell.subPct>0.25)
     add('warn','No successor pre-positioned: a proxy/rebrand absorbs capacity in '+Math.round(cell.subPct*100)+'% of runs, accelerating reconstitution.','substitution','ANALYST_INFERENCE');
   // arrests / WAIS
   if(hasArrest && cell.waisHighPct>0)
-    add('good','Arrest lands into prepared exposure — WAIS HIGH reached in '+Math.round(cell.waisHighPct*100)+'% of runs (only ever achieved once in reality, via coordination).','identity_kills_brands','ANALYST_INFERENCE');
+    add('good','Arrest lands into prepared exposure: WAIS HIGH reached in '+Math.round(cell.waisHighPct*100)+'% of runs (only ever achieved once in reality, via coordination).','identity_kills_brands','ANALYST_INFERENCE');
   else if(hasArrest)
-    add('info','An arrest is planned, but WAIS impact depends on the exposure built first — an arrest alone scores only MODERATE.','identity_kills_brands','CONFIRMED');
+    add('info','An arrest is planned, but WAIS impact depends on the exposure built first: an arrest alone scores only MODERATE.','identity_kills_brands','CONFIRMED');
   // coalition / authorization / jurisdiction / capacity
   if(cell.flags.coal && cell.flags.coal.length){
     const partnerBlk=cell.flags.coal.filter(f=>f.reason!=='auth'), authBlk=cell.flags.coal.filter(f=>f.reason==='auth');
@@ -2831,7 +2831,7 @@ function pl_critique(plan, mode, cell, world){
   if(cell.flags.afford.length)
     add('warn',cell.flags.afford.length+' action(s) exceeded the coalition’s points/quarter capacity and did not fire: '+cell.flags.afford.map(f=>f.name).join(', ')+'. Add partners for more capacity, or spread them across quarters.','resource_budget','CONFIRMED');
   if(!steps.length)
-    add('info','Empty plan — nothing is committed, so the board simply runs to the clock.','','CONFIRMED');
+    add('info','Empty plan: nothing is committed, so the board simply runs to the clock.','','CONFIRMED');
   return out;
 }
 
@@ -2862,31 +2862,31 @@ function pl_compareVerdict(cells){
   if(cells.length<2) return '';
   const ranked=cells.map(c=>({name:c.label, r:c.cell.meanRank})).sort((a,b)=>b.r-a.r);
   const top=ranked[0], gap=top.r-ranked[1].r;
-  const word=gap>0.6?'clearly the stronger course':gap>0.2?'the stronger course':'marginally ahead — the plans are close';
+  const word=gap>0.6?'clearly the stronger course':gap>0.2?'the stronger course':'marginally ahead: the plans are close';
   return '<b>'+top.name+'</b> is '+word+' on this board (higher mean model-consistency across runs). This ranks structural behaviour, not real-world odds.';
 }
 function pl_robustVerdict(cells){
   const holds=cells.filter(c=>pl_isHold(c.cell)).length, n=cells.length;
   const fragile=cells.filter(c=>!pl_isHold(c.cell)).map(c=>c.label);
   let s='The plan imposes degraded survival or better in <b>'+holds+' of '+n+'</b> stressed worlds.';
-  if(holds===n) s+=' It is robust — it survives being wrong about the world.';
-  else if(holds===0) s+=' It is brittle — it collapses under every stress tested.';
+  if(holds===n) s+=' It is robust; it survives being wrong about the world.';
+  else if(holds===0) s+=' It is brittle; it collapses under every stress tested.';
   else s+=' It is conditionally robust; it collapses into reconstitution under: '+fragile.join(', ')+'.';
   return s;
 }
 
-/* ================== MODE 3 — CONCURRENT OPERATIONS (portfolio) ==================
+/* ================== MODE 3: CONCURRENT OPERATIONS (portfolio) ==================
    The one mode that needs new engine capability (spec §6). Built on the serial
    evaluator, it adds three things:
-   (1) MULTI-OPERATION RESOLUTION — several operations merged into one shared game
+   (1) MULTI-OPERATION RESOLUTION: several operations merged into one shared game
        state, so their dimensional pressure compounds and the macro two-of-three
        condition can light up across operations a serial run would miss;
-   (2) a shared finite RESOURCE BUDGET the whole portfolio draws from — without it the
+   (2) a shared finite RESOURCE BUDGET the whole portfolio draws from, without it the
        tool would always recommend doing everything; with it, adding an operation can
        starve the others, which the ledger reports;
-   (3) INTERACTION ACCOUNTING — the portfolio is compared to each operation run solo to
+   (3) INTERACTION ACCOUNTING: the portfolio is compared to each operation run solo to
        classify the joint result as COMPOUND / COLLIDE / INTERFERE, plus static
-       same-node/same-turn collision detection. Hardest to validate — labeled as such. */
+       same-node/same-turn collision detection. Hardest to validate: labeled as such. */
 function pl_portfolioBudgetDefault(){ const p=cfg('planning'); return (p&&p.portfolio_budget)||18; }
 
 function pl_collisions(ops){
@@ -2961,14 +2961,14 @@ function pl_portfolioVerdict(combined, solos, collisions){
   if(jointMacro){
     // the strongest, least ambiguous synergy: two-of-three lights up only when run together
     tag='COMPOUND';
-    body='Run together, the operations <b>compound</b>: jointly they satisfy the macro two-of-three condition that no single operation reaches alone — the ecosystem-level move a serial run would miss. Portfolio model-consistency '+cr.toFixed(2)+'/4 against best-single '+bestSolo.toFixed(2)+'.';
+    body='Run together, the operations <b>compound</b>: jointly they satisfy the macro two-of-three condition that no single operation reaches alone; the ecosystem-level move a serial run would miss. Portfolio model-consistency '+cr.toFixed(2)+'/4 against best-single '+bestSolo.toFixed(2)+'.';
   } else if(cr < bestSolo-margin){
     tag='INTERFERE';
-    body='Run together, the operations <b>interfere</b>: the portfolio ('+cr.toFixed(2)+'/4) underperforms the best single operation run alone ('+bestSolo.toFixed(2)+'). One operation’s loud/backfire effect is hardening protection and shielding the hub against another — they work against each other. Sequence them, don’t stack them.';
+    body='Run together, the operations <b>interfere</b>: the portfolio ('+cr.toFixed(2)+'/4) underperforms the best single operation run alone ('+bestSolo.toFixed(2)+'). One operation’s loud/backfire effect is hardening protection and shielding the hub against another; they work against each other. Sequence them, don’t stack them.';
   } else if(collisions.length && cr < bestSolo+0.5){
     // genuine same-node overlap with no strong synergy → diminishing returns
     tag='COLLIDE';
-    body='The operations <b>collide</b>: '+collisions.length+' same-node, same-turn overlap'+(collisions.length>1?'s':'')+' ('+collisions.slice(0,3).map(c=>c.nodeName+' T'+c.turn).join(', ')+(collisions.length>3?'…':'')+') mean two operations pay for the same effect. Marginal return over the best single operation is small ('+cr.toFixed(2)+' vs '+bestSolo.toFixed(2)+') — diminishing returns.';
+    body='The operations <b>collide</b>: '+collisions.length+' same-node, same-turn overlap'+(collisions.length>1?'s':'')+' ('+collisions.slice(0,3).map(c=>c.nodeName+' T'+c.turn).join(', ')+(collisions.length>3?'…':'')+') mean two operations pay for the same effect. Marginal return over the best single operation is small ('+cr.toFixed(2)+' vs '+bestSolo.toFixed(2)+'), diminishing returns.';
   } else if(cr>=bestSolo+margin){
     tag='COMPOUND';
     body='Run together, the operations <b>compound</b>: the portfolio reaches model-consistency '+cr.toFixed(2)+'/4, above the best single operation alone ('+bestSolo.toFixed(2)+'). Their pressure stacks rather than cancels.';
@@ -2977,7 +2977,7 @@ function pl_portfolioVerdict(combined, solos, collisions){
     body='The operations are roughly <b>additive</b>: combined model-consistency '+cr.toFixed(2)+'/4 against best-single '+bestSolo.toFixed(2)+', with no strong compounding or collision detected.';
   }
   const capBinds=combined.starved.filter(s=>s.reason==='throughput').length;
-  if(capBinds) body+=' <span style="color:var(--warn)">Capacity binds: '+capBinds+' action(s) exceeded the quarter’s points — concentrate a Phobos Quarter or widen the coalition.</span>';
+  if(capBinds) body+=' <span style="color:var(--warn)">Capacity binds: '+capBinds+' action(s) exceeded the quarter’s points; concentrate a Phobos Quarter or widen the coalition.</span>';
   return {tag, body};
 }
 
@@ -2999,19 +2999,19 @@ function pl_introHtml(){
   const step=(n,t)=>'<div class="pl-howstep"><span class="n">'+n+'</span><span>'+t+'</span></div>';
   const mode=(tag,t)=>'<div class="m"><span class="tag">'+tag+'</span>'+t+'</div>';
   return '<h2>The Planner</h2>'
-    +'<p class="lede">You bring a <b>plan</b> — a sequence of moves against the ransomware ecosystem — and the Planner runs it hundreds of times through the same model that powers the KRYSHA game. It does <b>not</b> tell you whether you “win.” It shows how the plan <b>behaves</b>: the range of likely outcomes, where it breaks the framework’s structural rules, and what it depends on being true.</p>'
+    +'<p class="lede">You bring a <b>plan</b>, a sequence of moves against the ransomware ecosystem, and the Planner runs it hundreds of times through the same model that powers the KRYSHA game. It does <b>not</b> tell you whether you “win.” It shows how the plan <b>behaves</b>: the range of likely outcomes, where it breaks the framework’s structural rules, and what it depends on being true.</p>'
     +'<h3>How to use it</h3><div class="pl-howsteps">'
-    +step(1,'<b>Pick a starting board</b> — the situation you’re planning against (today’s live ecosystem, or a historical case like LockBit or Conti).')
-    +step(2,'<b>Click a node on the map</b> — a part of the ecosystem (leak sites, the protection layer, exchanges…). The number on each node is how many actions you can take against it.')
+    +step(1,'<b>Pick a starting board</b>: the situation you’re planning against (today’s live ecosystem, or a historical case like LockBit or Conti).')
+    +step(2,'<b>Click a node on the map</b>: a part of the ecosystem (leak sites, the protection layer, exchanges…). The number on each node is how many actions you can take against it.')
     +step(3,'<b>Click an action</b> to add it to your plan, and use the −/+ to set which turn it happens.')
     +step(4,'<b>Hit Evaluate.</b> You’ll get a spread of likely outcomes, a plain-language read on your plan, and a model-consistency grade.')
     +'</div><h3>Three ways to use it</h3><div class="pl-modegrid">'
     +mode('COMPARE PLANS','Build two or more plans and see which <b>course of action</b> is structurally stronger on the same board.')
-    +mode('STRESS ONE PLAN','Take one plan and test it across four “what if we’re wrong” worlds — is it <b>robust or brittle?</b>')
-    +mode('CONCURRENT OPS','Run several operations at once under a shared budget — do they <b>compound, collide, or interfere?</b>')
+    +mode('STRESS ONE PLAN','Take one plan and test it across four “what if we’re wrong” worlds: is it <b>robust or brittle?</b>')
+    +mode('CONCURRENT OPS','Run several operations at once under a shared budget: do they <b>compound, collide, or interfere?</b>')
     +'</div>'
-    +'<div class="pl-intro-note"><b>This is decision support, not a forecast.</b> Every result is “consistency with known structural dynamics,” calibrated to about seven real historical cases — never a probability of real-world success. Reopen this guide any time with the “What is this?” button, top-right.</div>'
-    +'<button class="pl-intro-go" id="pl-intro-go">Got it — start planning ▸</button>';
+    +'<div class="pl-intro-note"><b>This is decision support, not a forecast.</b> Every result is “consistency with known structural dynamics,” calibrated to about seven real historical cases: never a probability of real-world success. Reopen this guide any time with the “What is this?” button, top-right.</div>'
+    +'<button class="pl-intro-go" id="pl-intro-go">Got it: start planning ▸</button>';
 }
 function pl_showIntro(){
   document.getElementById('pl-intro-card').innerHTML=pl_introHtml();
@@ -3057,7 +3057,7 @@ function closePlanner(){
   buildTitle();
 }
 
-/* the clickable pipeline map — columns by layer, nodes with an action-count badge */
+/* the clickable pipeline map: columns by layer, nodes with an action-count badge */
 function pl_mapHtml(){
   const tcount=id=>PACK.actions.filter(a=>(a.targets||[]).includes(id)).length;
   const byLayer={}; Object.keys(L.layerMap).forEach(id=>{const lid=String(L.layerMap[id]); (byLayer[lid]=byLayer[lid]||[]).push(id);});
@@ -3067,7 +3067,7 @@ function pl_mapHtml(){
     const col=ly.color||'#888';
     let cells='';
     ids.forEach(id=>{ const cnt=tcount(id); const sel=PLN.selNode===id;
-      const tip=cnt?(cnt+' action'+(cnt>1?'s':'')+' available against this node'):'No action in the model targets this node — shown for context only';
+      const tip=cnt?(cnt+' action'+(cnt>1?'s':'')+' available against this node'):'No action in the model targets this node; shown for context only';
       cells+='<button class="pl-node'+(cnt?'':' dim')+(sel?' sel':'')+'" '+(cnt?'data-node="'+id+'"':'disabled')+' style="--lc:'+col+'" title="'+tip+'">'
         +'<span class="pl-node-nm">'+L.shortOf(id)+'</span>'+(cnt?'<span class="pl-node-cnt">'+cnt+'</span>':'')+'</button>';
     });
@@ -3080,7 +3080,7 @@ function pl_chipsHtml(){
   if(!PLN.selNode) return '<div class="pl-chips-empty">▸ Click a node in the map above to see the actions available against it.</div>';
   const acts=PACK.actions.filter(a=>(a.targets||[]).includes(PLN.selNode));
   const maxT=pl_campaignLen();
-  const head='<div class="pl-chips-head"><b>'+L.nameOf(PLN.selNode)+'</b> — kick an action off in '
+  const head='<div class="pl-chips-head"><b>'+L.nameOf(PLN.selNode)+'</b>: kick an action off in '
      +'<span class="pl-turnpick"><button data-act="tdn" title="earlier">−</button><b id="pl-tval">Q'+PLN.activeTurn+'</b><button data-act="tup" title="later">+</button></span>'
      +' <span style="color:var(--muted);font-size:12px">(each then takes effect after its own delay)</span></div>';
   const chips=acts.map(a=>{
@@ -3106,7 +3106,7 @@ function pl_chipsHtml(){
 }
 /* the active plan's committed actions, as a turn-ordered timeline */
 function pl_timelineHtml(plan, apMax){
-  if(!plan.steps.length) return '<div class="pl-empty">No actions yet — click a node in the map, then an action.</div>';
+  if(!plan.steps.length) return '<div class="pl-empty">No actions yet: click a node in the map, then an action.</div>';
   const maxT=pl_campaignLen();
   const sorted=plan.steps.map((s,i)=>({s,i})).sort((x,y)=>x.s.turn-y.s.turn);
   let h='';
@@ -3118,7 +3118,7 @@ function pl_timelineHtml(plan, apMax){
       +'<button class="pl-x" data-act="delstep" data-si="'+i+'">✕</button></div>'; });
   const byT={}; plan.steps.forEach(s=>{ const a=pl_actionById(s.actionId); if(a) byT[s.turn]=(byT[s.turn]||0)+a.ap_cost; });
   const over=Object.keys(byT).filter(t=>byT[t]>apMax);
-  if(Object.keys(byT).length) h+='<div class="pl-ap'+(over.length?' over':'')+'">Points/quarter (coalition gives '+apMax+'): '+Object.keys(byT).sort((a,b)=>a-b).map(t=>'Q'+t+' '+byT[t]+'/'+apMax).join('  ·  ')+(over.length?'  — over capacity, some won’t fire':'')+'</div>';
+  if(Object.keys(byT).length) h+='<div class="pl-ap'+(over.length?' over':'')+'">Points/quarter (coalition gives '+apMax+'): '+Object.keys(byT).sort((a,b)=>a-b).map(t=>'Q'+t+' '+byT[t]+'/'+apMax).join('  ·  ')+(over.length?'; over capacity, some won’t fire':'')+'</div>';
   return h;
 }
 
@@ -3130,21 +3130,21 @@ function pl_surgeWindowsHtml(){
   let h='<div class="pl-campaign2">';
   // Phobos Quarter (surge)
   h+='<div class="pl-camp-block"><label>⚡ Phobos Quarter (Surge)</label>'
-    +'<div class="pl-surge-row"><select id="pl-surge-q"><option value="">— off —</option>'+qOpts(PLN.surgeQuarter)+'</select>'
+    +'<div class="pl-surge-row"><select id="pl-surge-q"><option value=""> off: </option>'+qOpts(PLN.surgeQuarter)+'</select>'
     +'<span class="pl-surge-amt">+<input type="number" id="pl-surge-amt" min="0" max="24" value="'+PLN.surge+'"> pts</span></div>'
-    +'<div class="pl-camp-hint">A one-quarter capacity surge — a coordinated push. Drop it on a window for the full Phobos play.</div></div>';
+    +'<div class="pl-camp-hint">A one-quarter capacity surge: a coordinated push. Drop it on a window for the full Phobos play.</div></div>';
   // windows
-  h+='<div class="pl-camp-block grow"><label>🪟 Planned windows — openings you time into</label>';
+  h+='<div class="pl-camp-block grow"><label>🪟 Planned windows: openings you time into</label>';
   h+='<div class="pl-win-add"><select id="pl-win-type">'+pl_windowTypes().map(w=>'<option value="'+w.id+'">'+w.name+(w.grants_actor?' (unlocks '+(ACTOR_SHORT[w.grants_actor]||w.grants_actor)+')':'')+' · +'+(w.capacity||0)+'</option>').join('')+'</select>'
     +' in <select id="pl-win-q">'+qOpts()+'</select> <button class="pl-win-addbtn" id="pl-win-add">＋ place</button></div>';
   if(PLN.windows&&PLN.windows.length){
     h+='<div class="pl-win-list">'+PLN.windows.slice().sort((a,b)=>a.quarter-b.quarter).map(w=>{ const ty=pl_windowType(w.type)||{}; const idx=PLN.windows.indexOf(w);
       return '<span class="pl-win-chip" title="'+(ty.note||'').replace(/"/g,'&quot;')+'">Q'+w.quarter+' · '+ty.name+(ty.grants_actor?' 🔓':'')+' +'+(ty.capacity||0)+'<button class="pl-win-x" data-delwin="'+idx+'">✕</button></span>'; }).join('')+'</div>';
-  } else h+='<div class="pl-camp-hint">None placed. A window unlocks a partner’s levers (and adds capacity) for one quarter — e.g. a travel window opens arrests.</div>';
-  // OGA authorization (the green-light) — only when OGA is at the table
+  } else h+='<div class="pl-camp-hint">None placed. A window unlocks a partner’s levers (and adds capacity) for one quarter, e.g. a travel window opens arrests.</div>';
+  // OGA authorization (the green-light), only when OGA is at the table
   if(pl_coalSet().has('OGA')){
     h+='<label class="pl-ogachk"><input type="checkbox" id="pl-oga-always"'+(PLN.ogaAlwaysAuth?' checked':'')+'> ⬢ OGA always authorized</label>'
-      +'<div class="pl-camp-hint" style="margin-top:2px">'+(PLN.ogaAlwaysAuth?'The heaviest OGA operations are green-lit every quarter.':'Gated — place “OGA authorization (green-light)” windows above to authorize specific quarters.')+'</div>';
+      +'<div class="pl-camp-hint" style="margin-top:2px">'+(PLN.ogaAlwaysAuth?'The heaviest OGA operations are green-lit every quarter.':'Gated: place “OGA authorization (green-light)” windows above to authorize specific quarters.')+'</div>';
   }
   h+='</div></div>';
   // capacity-by-quarter strip
@@ -3189,13 +3189,13 @@ function pl_renderBuilder(){
   html+='<div class="pl-tool-right"><button class="pl-reset" id="pl-reset" title="Clear everything and start over">↺ Reset</button><button class="pl-run" id="pl-run">'+runLbl()+'</button></div>';
   html+='</div>';
 
-  // Campaign setup — how long, and who's at the table (capacity comes from the coalition)
+  // Campaign setup: how long, and who's at the table (capacity comes from the coalition)
   html+='<div class="pl-campaign">';
   html+='<div class="pl-camp-block"><label>Campaign length</label><div class="pl-runs-row">'
     +'<input type="range" id="pl-length" min="4" max="16" step="1" value="'+PLN.lengthQ+'"><span class="pl-runs-val" id="pl-length-val">'+pl_lenLabel(PLN.lengthQ)+'</span></div></div>';
-  html+='<div class="pl-camp-block grow"><label>Coalition — <b style="color:var(--accent)">'+pl_baseCapacity()+' points / quarter</b> · click to add or drop partners</label><div class="pl-coal">';
+  html+='<div class="pl-camp-block grow"><label>Coalition: <b style="color:var(--accent)">'+pl_baseCapacity()+' points / quarter</b> · click to add or drop partners</label><div class="pl-coal">';
   { const _mem=pl_coalitionRoster().members, _allOn=_mem.length>0&&_mem.every(m=>pl_coalSet().has(m.actor));
-    html+='<button class="pl-coal-chip all'+(_allOn?' on':'')+'" id="pl-coal-all" title="Add every partner to the table — see the full ceiling of what is possible with everyone in. Click again to reset.">✦ '+(_allOn?'All in':'All')+'</button>'; }
+    html+='<button class="pl-coal-chip all'+(_allOn?' on':'')+'" id="pl-coal-all" title="Add every partner to the table: see the full ceiling of what is possible with everyone in. Click again to reset.">✦ '+(_allOn?'All in':'All')+'</button>'; }
   pl_coalitionRoster().members.forEach(m=>{ const on=pl_coalSet().has(m.actor);
     html+='<button class="pl-coal-chip'+(on?' on':'')+'" data-coal="'+m.actor+'" title="'+(m.note||'').replace(/"/g,'&quot;')+'"><span class="cap">+'+(m.capacity||1)+'</span>'+m.name+(m.enable?' ⚠':'')+'</button>'; });
   html+='</div></div>';
@@ -3220,7 +3220,7 @@ function pl_renderBuilder(){
       +'<div class="pl-timeline" id="pl-timeline">'+pl_timelineHtml(active, apMax)+'</div></div>';
   root.innerHTML=html;
 
-  // wire — toolbar
+  // wire: toolbar
   const boardSel=document.getElementById('pl-board'); boardSel.value=PLN.baseBoard; boardSel.onchange=()=>{PLN.baseBoard=boardSel.value;};
   const runEl=document.getElementById('pl-runs'); runEl.oninput=()=>{PLN.runs=+runEl.value; document.getElementById('pl-runs-val').textContent=PLN.runs; document.getElementById('pl-run').textContent=runLbl();};
   const budEl=document.getElementById('pl-budget'); if(budEl) budEl.oninput=()=>{ PLN.budget=+budEl.value; document.getElementById('pl-budget-val').textContent=PLN.budget+' pts'; };
@@ -3278,10 +3278,10 @@ function pl_renderResults(){
   if(!PLN.results){
     const h2=PLN.mode==='compare'?'Compare courses of action':PLN.mode==='portfolio'?'Run concurrent operations on one board':'Stress one plan across many worlds';
     const body=PLN.mode==='compare'
-        ? 'Build one or more plans on the left, pick a board, and hit <b>Evaluate</b>. The Planner runs each plan against the same board many times and reports how it behaves — outcome distribution, a rule-cited structural critique, KPI spread, and a model-consistency grade — then names the stronger course.'
+        ? 'Build one or more plans on the left, pick a board, and hit <b>Evaluate</b>. The Planner runs each plan against the same board many times and reports how it behaves (outcome distribution, a rule-cited structural critique, KPI spread, and a model-consistency grade), then names the stronger course.'
         : PLN.mode==='portfolio'
-        ? 'Build two or more <b>operations</b> on the left, set a shared <b>resource budget</b>, and hit <b>Evaluate</b>. The Planner runs them together on one board and reports whether they <b>compound</b> toward the macro two-of-three move, <b>collide</b> on the same node for diminishing returns, or <b>interfere</b> (one op’s backfire shielding the hub against another) — plus which operations the budget starves. This is the most experimental mode; cross-check it against the serial modes.'
-        : 'Build one plan on the left and hit <b>Evaluate</b>. The Planner runs it across four worlds — baseline, protection hardened, arrest window closed, successor pre-positioned — and reports across which worlds it still imposes degraded survival, and where it collapses into reconstitution.';
+        ? 'Build two or more <b>operations</b> on the left, set a shared <b>resource budget</b>, and hit <b>Evaluate</b>. The Planner runs them together on one board and reports whether they <b>compound</b> toward the macro two-of-three move, <b>collide</b> on the same node for diminishing returns, or <b>interfere</b> (one op’s backfire shielding the hub against another), plus which operations the budget starves. This is the most experimental mode; cross-check it against the serial modes.'
+        : 'Build one plan on the left and hit <b>Evaluate</b>. The Planner runs it across four worlds (baseline, protection hardened, arrest window closed, successor pre-positioned) and reports across which worlds it still imposes degraded survival, and where it collapses into reconstitution.';
     root.innerHTML=guard+'<div class="pl-placeholder"><h2>'+h2+'</h2><p>'+body+'</p></div>';
     return;
   }
@@ -3298,7 +3298,7 @@ function pl_renderResults(){
 
 function pl_renderPortfolioResults(){
   const root=document.getElementById('pl-results'), R=PLN.results, C=R.combined;
-  const guard='<div class="pl-guard"><b>Model result, not a probability.</b> Consistency with known structural dynamics, never a likelihood of real-world success. The spread comes from two declared sources (operational-backfire variance and adversary-response uncertainty); the breakdown under the distribution shows how much each contributes. <b>Concurrent-ops interaction modeling is the most experimental part of this tool</b> — treat the compound/collide/interfere verdict as a hypothesis to cross-check against the serial modes, not a conclusion.</div>';
+  const guard='<div class="pl-guard"><b>Model result, not a probability.</b> Consistency with known structural dynamics, never a likelihood of real-world success. The spread comes from two declared sources (operational-backfire variance and adversary-response uncertainty); the breakdown under the distribution shows how much each contributes. <b>Concurrent-ops interaction modeling is the most experimental part of this tool</b>: treat the compound/collide/interfere verdict as a hypothesis to cross-check against the serial modes, not a conclusion.</div>';
   const vcolor={COMPOUND:'var(--good)',COLLIDE:'var(--warn)',INTERFERE:'var(--bad)',ADDITIVE:'var(--accent)'}[R.verdict.tag]||'var(--accent)';
   let html='<button class="pl-edit-btn" id="pl-edit">← Edit operations</button>'+guard;
   html+='<div class="pl-verdict" style="border-color:'+vcolor+'"><b style="color:'+vcolor+';font-family:var(--mono);letter-spacing:.08em">'+R.verdict.tag+'</b> · '+R.verdict.body+'</div>';
@@ -3323,19 +3323,19 @@ function pl_renderPortfolioResults(){
   // per-operation contribution
   html+='<div class="pl-block-label">Per-operation contribution</div><ul class="pl-crit">';
   R.ops.forEach((nm,oi)=>{ const solo=R.solos[oi]; const fired=C.firedByOp[oi]||0; const total=(PLN.ops[oi]?PLN.ops[oi].steps.length:fired); const ap=C.apByOp[oi]||0;
-    html+='<li class="pl-info"><span class="ic">▸</span><b>'+nm+'</b> — alone: grade '+solo.modalGrade+' ('+solo.meanRank.toFixed(2)+'/4). In the portfolio: fired '+fired+'/'+total+' actions, drew '+ap+' pts.</li>'; });
+    html+='<li class="pl-info"><span class="ic">▸</span><b>'+nm+'</b>: alone: grade '+solo.modalGrade+' ('+solo.meanRank.toFixed(2)+'/4). In the portfolio: fired '+fired+'/'+total+' actions, drew '+ap+' pts.</li>'; });
   html+='</ul>';
   // node collisions
   if(R.collisions.length){
     html+='<div class="pl-block-label">Node collisions · same node, same turn</div><ul class="pl-crit">';
-    R.collisions.slice(0,6).forEach(c=>{ html+='<li class="pl-warn"><span class="ic">▲</span>'+c.nodeName+' contested at T'+c.turn+' by '+c.ops.map(o=>R.ops[o]||('op'+o)).join(' & ')+' — overlapping spend.</li>'; });
+    R.collisions.slice(0,6).forEach(c=>{ html+='<li class="pl-warn"><span class="ic">▲</span>'+c.nodeName+' contested at T'+c.turn+' by '+c.ops.map(o=>R.ops[o]||('op'+o)).join(' & ')+', overlapping spend.</li>'; });
     if(R.collisions.length>6) html+='<li class="pl-info"><span class="ic">○</span>+'+(R.collisions.length-6)+' more.</li>';
     html+='</ul>';
   }
   if(R.legit){ html+='<div class="pl-block-label">Legitimacy &amp; blowback · weakest-link across all operations</div>'+pl_legitBadgeHtml(R.legit)+pl_legitDebriefHtml(R.legit); }
   html+='<div class="pl-grade-wrap"><div class="pl-grade g'+C.modalGrade+'">'+C.modalGrade+'</div>'
-    +'<div class="pl-grade-note"><b>Two axes.</b> Effectiveness (grade) = model-consistency, not a forecast — portfolio mean rank '+C.meanRank.toFixed(2)+'/4 across '+C.runs+' runs.'+(R.legit?' Legitimacy (above) is the separate can-you-defend-it axis.':'')
-    +'<div style="margin-top:7px">The letter compresses these three themes — do not quote it alone:</div>'+pl_themeChips(C)
+    +'<div class="pl-grade-note"><b>Two axes.</b> Effectiveness (grade) = model-consistency, not a forecast: portfolio mean rank '+C.meanRank.toFixed(2)+'/4 across '+C.runs+' runs.'+(R.legit?' Legitimacy (above) is the separate can-you-defend-it axis.':'')
+    +'<div style="margin-top:7px">The letter compresses these three themes: do not quote it alone:</div>'+pl_themeChips(C)
     +'</div></div>';
   html+='</div></div>';
   html+='<div class="pl-card-actions"><button id="pl-export">⎙ Export one-page card</button></div>';
@@ -3357,7 +3357,7 @@ const SPREAD_COLOR={backfire:'#e0960a', adversary:'#a855f7'};
 function pl_spreadHtml(cell){
   const sp=cell.spread; if(!sp) return '';
   if(sp.degenerate)
-    return '<div class="pl-spread-note"><b style="color:var(--muted)">Near-degenerate spread.</b> This plan returns one grade in almost every run — it is barely sensitive to either uncertainty source, so the distribution above is informationally thin (little to read into the shape).</div>';
+    return '<div class="pl-spread-note"><b style="color:var(--muted)">Near-degenerate spread.</b> This plan returns one grade in almost every run; it is barely sensitive to either uncertainty source, so the distribution above is informationally thin (little to read into the shape).</div>';
   const bf=Math.round((sp.bfShare||0)*100), adv=100-bf;
   return '<div class="pl-spread"><div class="pl-block-label" style="margin-bottom:5px">What drives the spread</div>'
     +'<div class="pl-spread-bar">'
@@ -3369,10 +3369,10 @@ function pl_spreadHtml(cell){
 }
 /* plain-text spread line for the exported (print) card */
 function pl_spreadTxt(sp){ if(!sp) return '';
-  if(sp.degenerate) return 'Spread: near-degenerate — one grade in almost every run (informationally thin)';
+  if(sp.degenerate) return 'Spread: near-degenerate; one grade in almost every run (informationally thin)';
   const bf=Math.round((sp.bfShare||0)*100);
   return 'Spread sources: operational backfire '+bf+'% · adversary-response '+(100-bf)+'%'; }
-/* Fix: never let the single letter grade stand alone — surface the underlying theme
+/* Fix: never let the single letter grade stand alone; surface the underlying theme
    spread (already computed) right beside it so it cannot be quoted as a lone score. */
 function pl_themeChips(cell){
   const k=cell.kpi; if(!k) return '';
@@ -3383,14 +3383,14 @@ function pl_headline(cell){
   if(pl_holdPct(cell)>=0.5){
     const bd=cell.outc.BRAND_DEAD||0, dg=cell.outc.DEGRADED||0;
     const lead = bd>=dg ? {w:'Brand death', n:bd} : {w:'Degraded survival', n:dg};
-    if(lead.n>0) return '<b>'+lead.w+'</b> in '+lead.n+' of '+cell.runs+' runs — the dominant result.';
+    if(lead.n>0) return '<b>'+lead.w+'</b> in '+lead.n+' of '+cell.runs+' runs: the dominant result.';
     return '<b>Disruption imposed</b> in '+Math.round(pl_holdPct(cell)*100)+'% of runs.';
   }
   return 'Dominant failure mode: <b>'+OUTCOME_WORD[cell.modalOutcome]+'</b> in '+(cell.outc[cell.modalOutcome])+' of '+cell.runs+' runs.';
 }
 function pl_critHtml(crit){
   const conf=c=>c?'<span class="conf">'+c.replace('_',' ')+'</span>':'';
-  return '<ul class="pl-crit">'+crit.map(f=>'<li class="pl-'+f.sev+'"><span class="ic">'+(f.sev==='warn'?'▲':f.sev==='good'?'●':'○')+'</span>'+f.text+' <span class="rule">['+(f.rule||'—')+']</span>'+conf(f.conf)+'</li>').join('')+'</ul>';
+  return '<ul class="pl-crit">'+crit.map(f=>'<li class="pl-'+f.sev+'"><span class="ic">'+(f.sev==='warn'?'▲':f.sev==='good'?'●':'○')+'</span>'+f.text+' <span class="rule">['+(f.rule||'-')+']</span>'+conf(f.conf)+'</li>').join('')+'</ul>';
 }
 function pl_dialsHtml(cell){
   const d=(lbl,col,o)=>'<div class="pl-dial"><div class="dl">'+lbl+'</div><div class="dv" style="color:'+col+'">'+o.mean+'</div><div class="dr">'+o.min+'–'+o.max+'</div></div>';
@@ -3404,9 +3404,9 @@ function pl_cellHtml(c, mode, i){
   body+='<div class="pl-block-label">KPI movement · resource cost</div>'+pl_dialsHtml(cell);
   if(c.legit){ body+='<div class="pl-block-label">Legitimacy &amp; blowback · weakest-link</div>'+pl_legitBadgeHtml(c.legit)+pl_legitDebriefHtml(c.legit); }
   body+='<div class="pl-grade-wrap"><div class="pl-grade g'+cell.modalGrade+'">'+cell.modalGrade+'</div>'
-    +'<div class="pl-grade-note"><b>Two axes.</b> Effectiveness (the grade) = model-consistency, not a forecast — mean rank '+cell.meanRank.toFixed(2)+'/4 over '+cell.runs+' runs.'
+    +'<div class="pl-grade-note"><b>Two axes.</b> Effectiveness (the grade) = model-consistency, not a forecast: mean rank '+cell.meanRank.toFixed(2)+'/4 over '+cell.runs+' runs.'
     +(c.legit?' Legitimacy (above) is a separate axis: can you authorize and defend it.':'')
-    +'<div style="margin-top:7px">The letter compresses these three themes — do not quote it alone:</div>'+pl_themeChips(cell)
+    +'<div style="margin-top:7px">The letter compresses these three themes: do not quote it alone:</div>'+pl_themeChips(cell)
     +'</div></div>';
   return '<div class="pl-cell"><div class="pl-cell-head"><span class="nm">'+c.label+'</span><span class="wd">'+(c.sublabel||'')+'</span></div><div class="pl-cell-body">'+body+'</div></div>';
 }
@@ -3420,18 +3420,18 @@ function pl_exportCard(){
   if(R.mode==='portfolio'){
     const C=R.combined, bs=C.starved.filter(s=>s.reason==='throughput').length;
     subtitle='Concurrent operations · '+R.ops.length+' operations · '+pl_baseCapacity()+' pts/quarter coalition'+(PLN.surgeQuarter?' · Phobos Quarter Q'+PLN.surgeQuarter:'');
-    verdictStr='<b>'+R.verdict.tag+'</b> — '+strip(R.verdict.body);
+    verdictStr='<b>'+R.verdict.tag+'</b>: '+strip(R.verdict.body);
     const dist=['S','A','B','C','F'].filter(g=>C.grades[g]>0).map(g=>g+' '+C.grades[g]).join(' · ');
-    const perOp=R.ops.map((nm,oi)=>'<li>'+nm+' — alone grade '+R.solos[oi].modalGrade+' ('+R.solos[oi].meanRank.toFixed(2)+'/4); in portfolio fired '+(C.firedByOp[oi]||0)+'/'+(PLN.ops[oi]?PLN.ops[oi].steps.length:0)+', drew '+(C.apByOp[oi]||0)+' pts</li>').join('');
+    const perOp=R.ops.map((nm,oi)=>'<li>'+nm+': alone grade '+R.solos[oi].modalGrade+' ('+R.solos[oi].meanRank.toFixed(2)+'/4); in portfolio fired '+(C.firedByOp[oi]||0)+'/'+(PLN.ops[oi]?PLN.ops[oi].steps.length:0)+', drew '+(C.apByOp[oi]||0)+' pts</li>').join('');
     const coll=R.collisions.length?'<p class="di">Node collisions: '+R.collisions.map(c=>c.nodeName+' T'+c.turn).join(' · ')+'</p>':'';
     cellTxt='<div class="cc"><h3>Portfolio · all operations together</h3>'
       +'<p class="hl">'+strip(pl_headline(C))+'</p>'
       +'<p class="di">Distribution: '+dist+' (n='+C.runs+') · grade '+C.modalGrade+' (model-consistency) · joint macro '+Math.round(C.macroPct*100)+'%</p>'
       +'<p class="di">'+pl_spreadTxt(C.spread)+'</p>'
-      +'<p class="di">KPI themes (mean, range) — Enforcement '+C.kpi.a.mean+' ('+C.kpi.a.min+'–'+C.kpi.a.max+') · Strife '+C.kpi.b.mean+' ('+C.kpi.b.min+'–'+C.kpi.b.max+') · Economics '+C.kpi.c.mean+' ('+C.kpi.c.min+'–'+C.kpi.c.max+') · '+C.poolSpent+' pts committed'+(bs?' · '+bs+' starved':'')+'</p>'
+      +'<p class="di">KPI themes (mean, range): Enforcement '+C.kpi.a.mean+' ('+C.kpi.a.min+'–'+C.kpi.a.max+') · Strife '+C.kpi.b.mean+' ('+C.kpi.b.min+'–'+C.kpi.b.max+') · Economics '+C.kpi.c.mean+' ('+C.kpi.c.min+'–'+C.kpi.c.max+') · '+C.poolSpent+' pts committed'+(bs?' · '+bs+' starved':'')+'</p>'
       +'<ul>'+perOp+'</ul>'+coll+'</div>';
   } else {
-    subtitle=(R.mode==='compare'?'Course-of-action comparison':'Robustness test — '+R.plan)+' · '+R.runs+' runs/cell';
+    subtitle=(R.mode==='compare'?'Course-of-action comparison':'Robustness test: '+R.plan)+' · '+R.runs+' runs/cell';
     verdictStr=R.verdict?strip(R.verdict):'';
     cellTxt=R.cells.map(c=>{ const cell=c.cell;
       const dist=['S','A','B','C','F'].filter(g=>cell.grades[g]>0).map(g=>g+' '+cell.grades[g]).join(' · ');
@@ -3440,10 +3440,10 @@ function pl_exportCard(){
         +'<p class="hl">'+strip(pl_headline(cell))+'</p>'
         +'<p class="di">Distribution: '+dist+' (n='+cell.runs+') · grade '+cell.modalGrade+' (model-consistency)</p>'
         +'<p class="di">'+pl_spreadTxt(cell.spread)+'</p>'
-        +'<p class="di">KPI themes (mean, range) — Enforcement '+cell.kpi.a.mean+' ('+cell.kpi.a.min+'–'+cell.kpi.a.max+') · Strife '+cell.kpi.b.mean+' ('+cell.kpi.b.min+'–'+cell.kpi.b.max+') · Economics '+cell.kpi.c.mean+' ('+cell.kpi.c.min+'–'+cell.kpi.c.max+') · '+cell.apSpent+' AP</p>'
-        +(R.mode==='compare'?'<ul>'+crit.map(f=>'<li>'+(f.sev==='warn'?'▲':f.sev==='good'?'●':'○')+' '+strip(f.text)+' ['+(f.rule||'—')+'·'+(f.conf||'')+']</li>').join('')+'</ul>':'')
+        +'<p class="di">KPI themes (mean, range): Enforcement '+cell.kpi.a.mean+' ('+cell.kpi.a.min+'–'+cell.kpi.a.max+') · Strife '+cell.kpi.b.mean+' ('+cell.kpi.b.min+'–'+cell.kpi.b.max+') · Economics '+cell.kpi.c.mean+' ('+cell.kpi.c.min+'–'+cell.kpi.c.max+') · '+cell.apSpent+' AP</p>'
+        +(R.mode==='compare'?'<ul>'+crit.map(f=>'<li>'+(f.sev==='warn'?'▲':f.sev==='good'?'●':'○')+' '+strip(f.text)+' ['+(f.rule||'-')+'·'+(f.conf||'')+']</li>').join('')+'</ul>':'')
         +'</div>'; }).join('');
-    critOnce=R.mode==='robust'&&R.critique?'<div class="cc"><h3>Structural critique · '+R.plan+'</h3><ul>'+R.critique.map(f=>'<li>'+(f.sev==='warn'?'▲':f.sev==='good'?'●':'○')+' '+strip(f.text)+' ['+(f.rule||'—')+'·'+(f.conf||'')+']</li>').join('')+'</ul></div>':'';
+    critOnce=R.mode==='robust'&&R.critique?'<div class="cc"><h3>Structural critique · '+R.plan+'</h3><ul>'+R.critique.map(f=>'<li>'+(f.sev==='warn'?'▲':f.sev==='good'?'●':'○')+' '+strip(f.text)+' ['+(f.rule||'-')+'·'+(f.conf||'')+']</li>').join('')+'</ul></div>':'';
   }
   const w=window.open('','_blank'); if(!w){ alert('Allow pop-ups to export the card.'); return; }
   w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Plan Assessment Card</title><style>'
@@ -3456,7 +3456,7 @@ function pl_exportCard(){
     +'ul{margin:6px 0 0;padding-left:16px}li{margin:2px 0;font-size:11px}'
     +'.ft{color:#888;font-size:10px;margin-top:16px;border-top:1px solid #eee;padding-top:8px}'
     +'@media print{button{display:none}}</style></head><body>'
-    +'<h1>KRYSHA — Plan Assessment Card</h1>'
+    +'<h1>KRYSHA: Plan Assessment Card</h1>'
     +'<div class="sub">'+subtitle+' · Board: '+pl_boardName(R.board)+' · pack '+stamp+'</div>'
     +'<div class="guard"><b>Model result, not a probability.</b> Consistency with known structural dynamics, calibrated to ~7 historical cases, never a likelihood of real-world success. Spread = two declared sources: operational-backfire variance + adversary-response uncertainty. The letter grade compresses three themes (shown with each cell); do not quote it alone. No method fully validates a novel plan against ground truth.</div>'
     +(verdictStr?'<div class="verdict">'+verdictStr+'</div>':'')
@@ -3489,7 +3489,7 @@ function mergeLeverAddon(pack, addon){
     .then(pack=>
       fetch('krysha-levers-addon.json',{cache:'no-store'})
         .then(r=> r.ok ? r.json() : null).catch(()=>null)
-        .then(addon=>{ if(addon) mergeLeverAddon(pack, addon); else console.warn('lever add-on not found — running base 17 levers'); return pack; })
+        .then(addon=>{ if(addon) mergeLeverAddon(pack, addon); else console.warn('lever add-on not found: running base 17 levers'); return pack; })
     )
     .then(boot)
     .catch(err=>showDrop(err.message));

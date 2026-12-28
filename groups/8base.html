@@ -145,24 +145,24 @@
 <p>8Base sits at the intersection of three candidate lineage relationships, each carrying different evidentiary weight. The Phobos affiliation is prosecutorially established; the RansomHouse resemblance is a design-similarity observation; the "experienced actor rebranding" thesis is circumstantial.</p>
 <div class="pillar-grid">
 <div class="pillar-card confirmed">
-<div class="pillar-num">Pillar 1 — Confirmed</div>
+<div class="pillar-num">Pillar 1: Confirmed</div>
 <div class="pillar-title">Phobos Affiliate (Prosecutorial Finding)</div>
 <div class="pillar-body">DOJ charging documents (Feb 10, 2025) state that Berezhnoy, Glebov, and others "operated a ransomware affiliate organization, including under the names '8Base' and 'Affiliate 2803,'... through the deployment of Phobos ransomware." Europol confirmed 8Base "took advantage of Phobos' infrastructure" and developed its own variant using Phobos encryption and delivery.</div>
 </div>
 <div class="pillar-card confirmed">
-<div class="pillar-num">Pillar 2 — Confirmed (binary forensics)</div>
+<div class="pillar-num">Pillar 2: Confirmed (binary forensics)</div>
 <div class="pillar-title">Zero Code Divergence from Phobos</div>
-<div class="pillar-body">Cisco Talos (Nov 2023) compared the 8Base Phobos sample against prior Phobos variants and found "no differences between the code at the binary level at all" — only configuration data differed. VMware Carbon Black first observed Phobos samples using the <span class="mono">.8base</span> extension. Single strong primary source (Talos), corroborated by extension observation.</div>
+<div class="pillar-body">Cisco Talos (Nov 2023) compared the 8Base Phobos sample against prior Phobos variants and found "no differences between the code at the binary level at all", only configuration data differed. VMware Carbon Black first observed Phobos samples using the <span class="mono">.8base</span> extension. Single strong primary source (Talos), corroborated by extension observation.</div>
 </div>
 <div class="pillar-card credible">
-<div class="pillar-num">Pillar 3 — Low-Medium</div>
+<div class="pillar-num">Pillar 3: Low-Medium</div>
 <div class="pillar-title">RansomHouse Resemblance</div>
 <div class="pillar-body">VMware Carbon Black (Jun 28, 2023) reported a ~99% match between 8Base and RansomHouse ransom notes and leak-site welcome copy "copied word for word." No code, infrastructure, or personnel overlap has been confirmed. VMware itself did not conclude they are the same group; the tie remains uncorroborated.</div>
 </div>
 <div class="pillar-card inference">
-<div class="pillar-num">Pillar 4 — Medium (circumstantial)</div>
+<div class="pillar-num">Pillar 4: Medium (circumstantial)</div>
 <div class="pillar-title">Pre-existing Actor Continuity</div>
-<div class="pillar-body">VMware assessed 8Base's speed and maturity signalled "a well-established mature organization," not a new group. Early sample compile timestamps (Jun 2022) predate public activity by ~1 year, and DOJ dates operator activity to May 2019 — supporting the view that Berezhnoy and Glebov were long-active actors before the 8Base brand.</div>
+<div class="pillar-body">VMware assessed 8Base's speed and maturity signalled "a well-established mature organization," not a new group. Early sample compile timestamps (Jun 2022) predate public activity by ~1 year, and DOJ dates operator activity to May 2019, supporting the view that Berezhnoy and Glebov were long-active actors before the 8Base brand.</div>
 </div>
 </div>
 <div class="subsection" style="margin-top:8px;">
@@ -233,7 +233,7 @@
 <thead><tr><th>Vector</th><th>Notes</th></tr></thead>
 <tbody>
 <tr><td>Phishing (T1566)</td><td>Primary vector; used to deliver SmokeLoader via malicious attachments or links.</td></tr>
-<tr><td>SmokeLoader-embedded payload</td><td>In 8Base campaigns the Phobos payload is embedded in SmokeLoader's encrypted payloads rather than downloaded separately, and loaded directly into process memory — a documented distinction from standard Phobos distribution.</td></tr>
+<tr><td>SmokeLoader-embedded payload</td><td>In 8Base campaigns the Phobos payload is embedded in SmokeLoader's encrypted payloads rather than downloaded separately, and loaded directly into process memory: a documented distinction from standard Phobos distribution.</td></tr>
 <tr><td>Exposed RDP (T1190 / T1078)</td><td>Brute-force against exposed RDP; a standard Phobos affiliate vector per CISA AA24-060A.</td></tr>
 <tr><td>Exploit kits / drive-by</td><td>Noted by HHS HC3 as supplementary vectors.</td></tr>
 <tr><td>Initial Access Brokers</td><td>IAB-sourced access noted for some intrusions (Check Point and others).</td></tr>
@@ -268,12 +268,12 @@
 <li><strong>Per-file key:</strong> a unique random AES key per file, encrypted with a hardcoded RSA-1024 public key and appended to each file.</li>
 <li><strong>Speed optimization:</strong> full encryption below 1.5 MB; partial block encryption above 1.5 MB, with encrypted-block lists saved in file metadata.</li>
 <li><strong>File extension:</strong> <span class="mono">&lt;filename&gt;.id[&lt;VolumeSerial&gt;-&lt;ID&gt;].[&lt;operator email&gt;].8base</span></li>
-<li><strong>Config:</strong> 70+ options, AES-encrypted with a hardcoded key, including a blocklist that avoids re-encrypting <span class="mono">.8base</span> and ~80+ other Phobos variant extensions — effectively mapping the Phobos affiliate ecosystem.</li>
+<li><strong>Config:</strong> 70+ options, AES-encrypted with a hardcoded key, including a blocklist that avoids re-encrypting <span class="mono">.8base</span> and ~80+ other Phobos variant extensions, effectively mapping the Phobos affiliate ecosystem.</li>
 </ul>
 </div>
 <div class="subsection">
 <div class="subsection-title">CIS Exclusion Behavior</div>
-<div class="conf conf-confirmed">Confirmed — Cyrillic language check present in binary</div>
+<div class="conf conf-confirmed">Confirmed: Cyrillic language check present in binary</div>
 <p>Cisco Talos confirmed the Phobos binary used by 8Base checks for Cyrillic OS language settings to "prevent the malware from running in unwanted environments." HHS HC3 (Nov 2023) stated no attacks were reported against former Soviet or CIS countries, corroborated by BleepingComputer. The combination of Cyrillic kill switch and zero documented CIS victims is consistent with standard Russia-nexus criminal behavior, though no confirmed intelligence-service nexus exists (see Section 08).</p>
 </div>
 <div class="subsection">
@@ -281,7 +281,7 @@
 <div class="callout callout-success">
 <strong>CONFIRMED:</strong> On July 18, 2025, Japan's National Police Agency released a free decryptor for Phobos and 8Base, publicized with Europol and the FBI and distributed via the No More Ransom platform. It supports <span class="mono">.phobos</span>, <span class="mono">.8base</span>, <span class="mono">.elbie</span>, <span class="mono">.faust</span>, and <span class="mono">.LIZARD</span> (with additional extensions possible). BleepingComputer tested it and recovered all 150 test files encrypted by the LIZARD variant.
         </div>
-<p>Decryption is feasible because the same RSA public key is reused across all Phobos variants since 2019, so recovery of the corresponding private key — likely obtained through the law-enforcement operation and Ptitsyn's arrest — enables decryption across samples. No public decryptor existed for post-2019 Phobos variants before July 2025. No confirmed Linux or ESXi variant of 8Base is documented; it was a Windows-focused operation.</p>
+<p>Decryption is feasible because the same RSA public key is reused across all Phobos variants since 2019, so recovery of the corresponding private key, likely obtained through the law-enforcement operation and Ptitsyn's arrest, enables decryption across samples. No public decryptor existed for post-2019 Phobos variants before July 2025. No confirmed Linux or ESXi variant of 8Base is documented; it was a Windows-focused operation.</p>
 </div>
 </section><section class="section" id="defensive">
 <div class="section-header">
@@ -316,8 +316,8 @@
 <table>
 <thead><tr><th>Advisory</th><th>Date / Issuer</th><th>Defender takeaway</th></tr></thead>
 <tbody>
-<tr><td>AA24-060A — #StopRansomware: Phobos</td><td>Feb 29, 2024 • CISA / FBI / MS-ISAC</td><td>Authoritative TTP and IOC set with 8Base as primary variant operator; prioritize RDP hardening, MFA, phishing defense, and recovery protection</td></tr>
-<tr><td>HHS HC3 Analyst Note — 8Base</td><td>Nov 2023 • HHS HC3</td><td>Healthcare-sector warning; patch exposed services, segment clinical networks, protect backups</td></tr>
+<tr><td>AA24-060A: #StopRansomware: Phobos</td><td>Feb 29, 2024 • CISA / FBI / MS-ISAC</td><td>Authoritative TTP and IOC set with 8Base as primary variant operator; prioritize RDP hardening, MFA, phishing defense, and recovery protection</td></tr>
+<tr><td>HHS HC3 Analyst Note: 8Base</td><td>Nov 2023 • HHS HC3</td><td>Healthcare-sector warning; patch exposed services, segment clinical networks, protect backups</td></tr>
 <tr><td>FBI IC3 advisory (Phobos/8Base)</td><td>May 2024 • FBI IC3</td><td>Reinforces reporting channels and the Phobos/8Base intrusion pattern</td></tr>
 </tbody>
 </table>
@@ -376,7 +376,7 @@
 </div>
 <div class="subsection">
 <div class="subsection-title">Sanctions Context</div>
-<p>No OFAC sanctions have been confirmed against 8Base actors or wallets. On the same day as the 8Base takedown (February 10, 2025), OFAC sanctioned <strong>Zservers</strong>, a Russia-based bulletproof hosting provider used by LockBit affiliates — a coordinated but separate action not directed at 8Base infrastructure.</p>
+<p>No OFAC sanctions have been confirmed against 8Base actors or wallets. On the same day as the 8Base takedown (February 10, 2025), OFAC sanctioned <strong>Zservers</strong>, a Russia-based bulletproof hosting provider used by LockBit affiliates: a coordinated but separate action not directed at 8Base infrastructure.</p>
 </div>
 </section><section class="section" id="victims">
 <div class="section-header">
@@ -431,7 +431,7 @@
 <tr><td>United States</td><td>Primary target; 71 infected-machine detections (Trend Micro); majority of DOJ victims</td></tr>
 <tr><td>Brazil</td><td>Second-highest leak-site victim count</td></tr>
 <tr><td>United Kingdom, France</td><td>Consistent top-five targets</td></tr>
-<tr><td>Netherlands</td><td>35 detections (Trend Micro) — notably high for its size</td></tr>
+<tr><td>Netherlands</td><td>35 detections (Trend Micro), notably high for its size</td></tr>
 <tr><td>Canada, Australia, Germany</td><td>Documented victims (e.g., Alberta Dental Service Corp; Volkswagen claimed, disputed)</td></tr>
 <tr><td>Switzerland</td><td>17 confirmed victims (Apr 2023–Oct 2024)</td></tr>
 <tr><td>CIS / former Soviet states</td><td>Zero documented victims (HHS HC3, BleepingComputer)</td></tr>
@@ -504,7 +504,7 @@
 </div>
 <div class="subsection">
 <div class="subsection-title">Assessment: Criminal Financial Motivation, No Confirmed State Nexus</div>
-<div class="conf conf-inference">Analyst Inference — no confirmed RIS nexus</div>
+<div class="conf conf-inference">Analyst Inference: no confirmed RIS nexus</div>
 <p>No government, law-enforcement, or threat-intelligence vendor has established a connection between 8Base and Russian state intelligence (FSB, SVR, GRU) in available open-source reporting. All charging documents describe financially motivated criminal extortion, not intelligence-directed operations. The victim profile lacks the targeting patterns typical of intelligence-value collection, and the UNDP attack is consistent with opportunistic financial targeting.</p>
 </div>
 <div class="subsection">
@@ -513,13 +513,13 @@
 </div>
 <div class="subsection">
 <div class="subsection-title">Named Individuals and the Website-Developer Angle</div>
-<div class="conf conf-credible">Credible — single investigative source; subject denies involvement</div>
+<div class="conf conf-credible">Credible: single investigative source; subject denies involvement</div>
 <p>A September 2023 KrebsOnSecurity investigation (with SentinelOne) linked the 8Base leak-site code to <strong>Andrei Kolev</strong>, a full-stack developer in Chisinau, Moldova, associated with a firm called JCube Group. The site was reportedly running in development mode, leaking a true IP (a Hetzner server in Finland) and a private GitLab repository path referencing an "8base-v2" project; the site's KYC/journalist-vetting language matched repository code. Kolev denied knowledge of the connection, and within minutes of being contacted the leak site changed its error handling. This introduces a possible Moldova-based developer distinct from the Russian operators later arrested, and is best treated as a credible but single-source lead, not a confirmed attribution.</p>
 </div>
 <div class="subsection">
 <div class="subsection-title">Nationality and Intelligence Gaps</div>
 <ul class="content-list">
-<li>All named arrested individuals are Russian nationals; Berezhnoy and Glebov were in Thailand at arrest, Ptitsyn in South Korea — consistent with operating outside Russian jurisdiction to reduce arrest risk.</li>
+<li>All named arrested individuals are Russian nationals; Berezhnoy and Glebov were in Thailand at arrest, Ptitsyn in South Korea, consistent with operating outside Russian jurisdiction to reduce arrest risk.</li>
 <li><strong>Unknown:</strong> whether any arrested individual had prior contact with Russian domestic law enforcement or intelligence.</li>
 <li><strong>Unknown:</strong> whether ransom-payment data was ever shared with or accessible to Russian state actors.</li>
 <li><strong>No documented safe-harbor relationship</strong> is found in available sources.</li>
@@ -532,10 +532,10 @@
 </div>
 <div class="subsection">
 <div class="subsection-title">Disruption Impact</div>
-<div class="conf conf-confirmed">Confirmed — highly effective, multi-vector disruption</div>
+<div class="conf conf-confirmed">Confirmed: highly effective, multi-vector disruption</div>
 <ul class="content-list">
 <li>Both named operators (Berezhnoy, Glebov) plus two additional individuals in custody.</li>
-<li>Phobos administrator (Ptitsyn) arrested, extradited, and pleaded guilty — removing the ecosystem's infrastructure provider.</li>
+<li>Phobos administrator (Ptitsyn) arrested, extradited, and pleaded guilty, removing the ecosystem's infrastructure provider.</li>
 <li>100+ servers dismantled; darknet leak and negotiation sites seized.</li>
 <li>Free decryptor (July 2025) retroactively neutralizes extortion leverage over historic victims.</li>
 <li>Continued ecosystem dismantlement (Poland arrest, February 2026).</li>
@@ -543,7 +543,7 @@
 </div>
 <div class="subsection">
 <div class="subsection-title">Reemergence Indicators</div>
-<div class="conf conf-inference">Analyst Inference — no reemergence as of Jul 2026</div>
+<div class="conf conf-inference">Analyst Inference: no reemergence as of Jul 2026</div>
 <p>The last confirmed victim post is dated January 13, 2025 (Telegram channel; CREDIBLE, per the primary research). No rebranding or reemergence is documented in open-source reporting as of July 2026, and the seized sites remain dormant under the law-enforcement banner. Researchers continued to monitor for reconstitution under a new alias; none is confirmed.</p>
 </div>
 <div class="subsection">
@@ -611,9 +611,9 @@
 <div class="source-category">Threat Intelligence and Vendor Reporting</div>
 <div class="source-item"><span class="source-num">[8]</span><span>Cisco Talos: A deep dive into Phobos ransomware, recently deployed by 8Base group, Nov 17, 2023 • <a href="https://blog.talosintelligence.com/deep-dive-into-phobos-ransomware/" target="_blank">talosintelligence.com</a></span></div>
 <div class="source-item"><span class="source-num">[9]</span><span>Trend Micro: Ransomware Spotlight: 8Base, April 2024 • <a href="https://www.trendmicro.com/vinfo/us/security/news/ransomware-spotlight/ransomware-spotlight-8base" target="_blank">trendmicro.com</a></span></div>
-<div class="source-item"><span class="source-num">[10]</span><span>VMware Carbon Black (TAU): 8Base Ransomware — A Heavy Hitting Player, Jun 28, 2023 • <a href="https://blogs.vmware.com/security/2023/06/8base-ransomware-a-heavy-hitting-player.html" target="_blank">blogs.vmware.com</a></span></div>
+<div class="source-item"><span class="source-num">[10]</span><span>VMware Carbon Black (TAU): 8Base Ransomware; A Heavy Hitting Player, Jun 28, 2023 • <a href="https://blogs.vmware.com/security/2023/06/8base-ransomware-a-heavy-hitting-player.html" target="_blank">blogs.vmware.com</a></span></div>
 <div class="source-item"><span class="source-num">[11]</span><span>Palo Alto Unit 42: Threat Actor Groups tracked (Squalid Scorpius / Weary Scorpius) • <a href="https://unit42.paloaltonetworks.com/threat-actor-groups-tracked-by-palo-alto-networks-unit-42/" target="_blank">unit42.paloaltonetworks.com</a></span></div>
-<div class="source-item"><span class="source-num">[12]</span><span>SOCRadar: Dark Web Profile — 8Base Ransomware (leak-site and Telegram imagery) • <a href="https://socradar.io/blog/dark-web-profile-8base-ransomware/" target="_blank">socradar.io</a></span></div>
+<div class="source-item"><span class="source-num">[12]</span><span>SOCRadar: Dark Web Profile; 8Base Ransomware (leak-site and Telegram imagery) • <a href="https://socradar.io/blog/dark-web-profile-8base-ransomware/" target="_blank">socradar.io</a></span></div>
 <div class="source-item"><span class="source-num">[13]</span><span>Malpedia: win.8base (alias aggregation) • <a href="https://malpedia.caad.fkie.fraunhofer.de/details/win.8base" target="_blank">malpedia.caad.fkie.fraunhofer.de</a></span></div>
 <div class="source-item"><span class="source-num">[14]</span><span>SentinelOne: 8Base anthology • <a href="https://www.sentinelone.com/anthology/8base/" target="_blank">sentinelone.com</a></span></div>
 <div class="source-item"><span class="source-num">[15]</span><span>Coveware: Phobos Ransomware, A Combo of CrySiS and Dharma, January 2019 • <a href="https://www.coveware.com/blog/phobos-ransomware-distributed-dharma-crew" target="_blank">coveware.com</a></span></div>
