@@ -27,11 +27,9 @@ except ImportError:
     print("feedparser not installed. Run: pip install feedparser")
     raise
 
-# Some sites reject the default feedparser user agent; present a browser UA.
-USER_AGENT = (
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/124.0 Safari/537.36"
-)
+# Say plainly who is asking. This used to pose as an old Chrome browser, which
+# Securelist began refusing in Dec 2026; the same request under an honest name works.
+USER_AGENT = "RENO-Observatory-Feeds"
 
 # -------------------------------------------------------
 # RSS FEEDS TO MONITOR (all free / no API key)
@@ -43,9 +41,8 @@ FEEDS = [
     # Vendor research blogs
     "https://unit42.paloaltonetworks.com/feed/",
     "https://blog.talosintelligence.com/rss/",
-    "https://feeds.trendmicro.com/TrendMicroResearch",
+    "https://www.trendaisecurity.com/en-us/resources-insights/trendai-security-blog/rss.xml",
     "https://research.checkpoint.com/feed/",
-    "https://news.sophos.com/en-us/feed/",
     "https://www.welivesecurity.com/en/rss/feed/",
     "https://securelist.com/feed/",
     "https://www.microsoft.com/en-us/security/blog/feed/",
@@ -54,10 +51,12 @@ FEEDS = [
     "https://www.rapid7.com/blog/rss/",
     "https://www.group-ib.com/blog/feed/",
     "https://socradar.io/feed/",
-    "https://www.darktrace.com/blog/rss",
+    "https://www.darktrace.com/blog/rss.xml",
     "https://thedfirreport.com/feed/",
-    "https://decoded.avast.io/feed/",
+    "https://www.gendigital.com/blog/rss/v1/blogs/rss.xml/15299,15040,15041",
     "https://www.malwarebytes.com/blog/feed/index.xml",
+    "https://www.halcyon.ai/blog/rss.xml",
+    "https://cyble.com/feed/",
     # News outlets
     "https://www.bleepingcomputer.com/feed/",
     "https://therecord.media/feed",
@@ -66,12 +65,11 @@ FEEDS = [
     "https://www.darkreading.com/rss.xml",
     "https://www.infosecurity-magazine.com/rss/news/",
     "https://www.helpnetsecurity.com/feed/",
-    "https://cybernews.com/feed/",
+    "https://cyberscoop.com/feed/",
+    "https://www.theregister.com/security/headlines.atom",
     "https://krebsonsecurity.com/feed/",
     # Ransomware / breach-focused independents
     "https://databreaches.net/feed/",
-    "https://suspectfile.com/feed/",
-    "https://redpacketsecurity.com/feed/",
 ]
 
 # -------------------------------------------------------
