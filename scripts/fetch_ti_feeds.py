@@ -14,6 +14,7 @@ Output format (groups/data/ti-feed.json):
 """
 
 import json
+import re
 import signal
 import socket
 import sys
@@ -211,6 +212,14 @@ KEYWORDS = {
     ],
 }
 
+# Names that are ordinary English. They count only when the same article also
+# mentions ransomware. "The gentlemen's agreement" and "club" are excluded.
+NEEDS_CONTEXT = {
+    "thegentlemen": re.compile(
+        r"\bthe gentlemen\b(?!(?:'|\u2019|&#x2019;|&#8217;|&rsquo;)s?\s+(?:agreement|club))"),
+}
+CONTEXT_WORD = "ransomware"
+
 MAX_PER_GROUP = 10          # max articles to keep per group
 MAX_ENTRIES_PER_FEED = 50   # how many entries to scan per feed fetch
 
@@ -272,10 +281,14 @@ def entry_text(entry):
     return " ".join(parts).lower()
 
 
-def match_group(entry, keywords):
-    """Return True if the entry text contains any of the keywords."""
+def match_group(entry, keywords, group=None):
+    """Return True if the entry text contains any of the keywords, or the
+    group's plain-English name alongside the word ransomware."""
     text = entry_text(entry)
-    return any(kw in text for kw in keywords)
+    if any(kw in text for kw in keywords):
+        return True
+    name = NEEDS_CONTEXT.get(group)
+    return bool(name and CONTEXT_WORD in text and name.search(text))
 
 
 def fetch_feeds():
@@ -316,7 +329,7 @@ def main():
         matches = []
         seen_urls = set()
         for feed_title, entry in raw_entries:
-            if not match_group(entry, keywords):
+            if not match_group(entry, keywords, group):
                 continue
             url = getattr(entry, "link", "#")
             if url in seen_urls:
