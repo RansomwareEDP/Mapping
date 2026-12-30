@@ -8,13 +8,14 @@
 // Refreshed 2026-10-11 (v1.1): open clocks re-checked against public reporting; episodes E42-E48 added from
 // scoreboard v1.2 (rows 35-40), the Aug-Sep map monthly record and Refresh_2026-09/10 scope decisions.
 // 2026-12-26: E34 StealC clock closed at 114 days (Stadia, 16 Oct). Nothing else re-checked, so asOf is unchanged.
+// 2026-12-30: E46 (KillSec) and E47 (A7) re-checked and asOf moved to 30 Dec; all other entries were last checked 26 Dec (stated on the page).
 // reconstitution.html carries its own copy of this data: change both.
 
 window.RECONSTITUTION = {
   "meta": {
     "title": "Reconstitution Interval",
     "version": "1.1",
-    "asOf": "2026-12-26",
+    "asOf": "2026-12-30",
     "maturityDays": 90,
     "clockClasses": {
       "closed": "Migration evident: a dated, citable artifact shows customers moved to a replacement (or that service was never interrupted, interval 0)",
@@ -1555,9 +1556,9 @@ window.RECONSTITUTION = {
         {
           "lane": "raas",
           "target": "KillSec",
-          "class": "open",
-          "evidence": "Under 90 days (87 days); a Killsec3 label posted 46 times in the week to about 2 Oct, unresolved as successor or imitator",
-          "confidence": "Confirmed (event)"
+          "class": "censored",
+          "evidence": "No return found in public reporting to 29 Dec 2026 (90 days); newest listed victim is dated 18 Sep. Killsec3 is another tracker label for the same group",
+          "confidence": "Confirmed (event); no return Credible (absence of reporting)"
         }
       ],
       "commentary": "Western, teenager-run operation outside the RU/CIS core; tracked for the RaaS lane."
@@ -1584,11 +1585,11 @@ window.RECONSTITUTION = {
           "lane": "a7a5",
           "target": "A7 Network Sub-Agents",
           "class": "open",
-          "evidence": "Under 90 days (86 days); no final rule found by 30 Nov 2026",
+          "evidence": "90 days passed. No public data shows whether the Sub-Agents lost bank access, so this stays open; no final rule found by 30 Dec 2026",
           "confidence": "Confirmed (event)"
         }
       ],
-      "commentary": "Treasury states Sub-Agents also served ransomware actors; no case named. Separately, A7A5 token transfers collapsed after the 7 to 8 October data-center strikes. They restarted on 22 October and first passed the pre-strike daily average on 10 November, 33 days after the strike. This was not caused by the designation, so it does not stop the Sub-Agents clock."
+      "commentary": "Treasury states Sub-Agents also served ransomware actors; no case named. Separately, A7A5 token transfers collapsed after the 7 to 8 October data-center strikes. They restarted on 22 October and first passed the pre-strike daily average on 10 November, 33 days after the strike, but averaged only about 75 percent of it across November. This was not caused by the designation, so it does not stop the Sub-Agents clock."
     },
     {
       "id": "E48",
