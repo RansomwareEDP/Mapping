@@ -75,6 +75,17 @@ GROUPS = {
 }
 
 
+def public_record(v):
+    """
+    The victim record without the crew's own post text.
+
+    Crews paste stolen personal data into those descriptions (names, birth
+    dates, ID numbers). This folder is public and no page shows the text, so it
+    is dropped here and never saved.
+    """
+    return {k: x for k, x in v.items() if k != "description"}
+
+
 def month_list(now, count):
     """
     The last `count` calendar months, newest first.
@@ -134,7 +145,7 @@ def main():
     shrunk = []
     for slug, filename in GROUPS.items():
         items = sorted(
-            [v for v in unique if (v.get("group") or "").lower() == slug.lower()],
+            [public_record(v) for v in unique if (v.get("group") or "").lower() == slug.lower()],
             key=lambda x: x.get("attackdate") or "", reverse=True,
         )
         path = OUTDIR / f"{filename}.json"
