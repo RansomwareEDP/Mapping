@@ -710,6 +710,10 @@
 // ---------------------------------------------------------------
 (async function loadLiveData() {
   const BASE = './data/';
+  // Victim names and headlines come from outside sources, so show them as plain text only.
+  const safe = t => String(t ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+  const plain = t => new DOMParser().parseFromString(String(t ?? ''), 'text/html').documentElement.textContent;
+  const link = u => /^https?:\/\//i.test(u || '') ? safe(u) : '#';
 
   try {
     const [victimsRaw, lastUpdatedRaw, feedRaw] = await Promise.allSettled([
@@ -756,11 +760,11 @@
             const row = document.createElement('div');
             row.className = 'victim-row';
             row.innerHTML =
-              `<span class="victim-name">${v.post_title || v.victim || v.name || 'Unknown'}</span>` +
+              `<span class="victim-name">${safe(plain(v.post_title || v.victim || v.name || 'Unknown'))}</span>` +
               `<span class="victim-meta">` +
               (dateStr ? `<span class="victim-date">${dateStr}</span>` : '') +
-              (v.country ? `<span class="victim-country">${v.country}</span>` : '') +
-              (v.activity ? `<span class="victim-sector">${v.activity}</span>` : '') +
+              (v.country ? `<span class="victim-country">${safe(v.country)}</span>` : '') +
+              (v.activity ? `<span class="victim-sector">${safe(v.activity)}</span>` : '') +
               `</span>`;
             list.appendChild(row);
           });
@@ -816,9 +820,9 @@
           ? new Date(item.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
           : '';
         card.innerHTML =
-          `<div class="feed-title"><a href="${item.url}" target="_blank" rel="noopener">${item.title}</a></div>` +
+          `<div class="feed-title"><a href="${link(item.url)}" target="_blank" rel="noopener">${safe(plain(item.title))}</a></div>` +
           `<div class="feed-meta">` +
-          `<span class="feed-source">${item.source}</span>` +
+          `<span class="feed-source">${safe(item.source)}</span>` +
           (dateStr ? `<span class="feed-date">${dateStr}</span>` : '') +
           `</div>`;
         grid.appendChild(card);
